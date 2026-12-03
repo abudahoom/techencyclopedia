@@ -1,7 +1,7 @@
 /* The Tech Encyclopedia — offline support.
    Pages: network first (so updates show up), cached copy when offline.
    Photos from Wikimedia: cached as you view them. The PDF: cached after the first download. */
-const VERSION = 'te-v3';
+const VERSION = 'te-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './research/research.css', './research/research.js', './research/companies.tsv', './research/details.json', './research/pageviews.json', './firmindex/', './firmindex/firmindex.css', './firmindex/export.js', './firmindex/icon.svg', './firmindex/manifest.webmanifest', './assets/fonts.css', './assets/source-sans-3.woff2', './assets/encyclopedia.css', './ai/', './ai/style.css', './ai/contents.js', './ai/app.js'];
 const MAX_PHOTOS = 600;
 

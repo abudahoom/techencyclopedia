@@ -31,7 +31,7 @@
     document.querySelectorAll('[data-fi-nav]').forEach(a=>{ if(show) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     if (!show) { if (was && !initial) {const dest = document.getElementById(location.hash.slice(1)); if(dest) requestAnimationFrame(()=>dest.scrollIntoView());} return; }
     const company=location.hash.startsWith('#company-')?location.hash.slice(9):null;
-    if(state.company!==company){state.company=company;state.tab='overview';state.range='12';state.from='';state.to='';state.series='';}
+    if(state.company!==company){state.company=company;state.tab='overview';state.range='12';state.from='';state.to='';state.series='';state.grain='month';}
     render();
     if(!initial) window.scrollTo({top:0,behavior:'instant'});
     if(standalone){const button=document.getElementById('fx-export');if(button)button.disabled=!byId.has(state.company);}
@@ -103,7 +103,12 @@
     else list.sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name));
     const results=$('#fi-results');
     $('#fi-count').textContent=list.length+' of '+catalog.length+' profiles'+(state.savedOnly?' · saved only':'');
-    results.innerHTML=list.length?list.map(([,c])=>'<article class="fi-result fx-hover"><div class="fi-tags"><span class="fi-badge">'+h(c.sector)+'</span><span class="fi-badge">'+h(c.ownership)+'</span></div><div class="fx-result-title">'+(standalone?'<span class="fx-result-mark" aria-hidden="true">'+h(stamp(c))+'</span>':'')+'<h3><a href="#company-'+c.id+'">'+h(c.name)+'</a></h3></div><p class="fi-muted">'+h(c.country)+(c.ticker?' · '+h(c.ticker):'')+'</p><p>'+h(c.summary||c.products.join(' · '))+'</p></article>').join(''):'<p class="fi-panel">No companies match. Try another name, ticker, or filter.</p>';
+    results.innerHTML=list.length?list.map(([,c])=>
+      '<a class="fi-result fx-hover" href="#company-'+c.id+'" aria-label="'+h(c.name)+'">'+
+      '<div class="fi-tags"><span class="fi-badge">'+h(c.sector)+'</span><span class="fi-badge">'+h(c.ownership)+'</span></div>'+
+      '<div class="fx-result-title">'+(standalone?'<span class="fx-result-mark" aria-hidden="true">'+h(stamp(c))+'</span>':'')+'<h3>'+h(c.name)+'</h3></div>'+
+      '<p class="fi-muted">'+h(c.country)+(c.ticker?' · '+h(c.ticker):'')+'</p><p>'+h(c.summary||c.products.join(' · '))+'</p></a>'
+    ).join(''):'<p class="fi-panel">No companies match. Try another name, ticker, or filter.</p>';
   }
   function headLinks(){if(standalone) return '<nav class="fi-header-links fx-breadcrumbs" aria-label="Research navigation"><a href="#research">'+h(tr('Company directory'))+'</a>'+(state.company?'<span aria-hidden="true">›</span><span>'+h(byId.get(state.company)?.name||'Profile')+'</span>':'')+'<div class="fx-workspace"><span>'+h(tr('Split screen'))+'</span><a href="../" target="_blank" rel="noopener">'+h(tr('Tech Encyclopedia'))+'</a><a href="../ai/" target="_blank" rel="noopener">'+h(tr('AI Encyclopedia'))+'</a></div></nav>';return '<nav class="fi-header-links" aria-label="Research navigation"><a href="#cover">Encyclopedia home</a><a href="#toc">Encyclopedia topics</a><a href="#research">Company directory</a><a href="https://github.com/abudahoom/techencyclopedia">Open source on GitHub</a></nav>';}
   function directory() {
@@ -126,13 +131,123 @@
   function section(title,html){return '<section class="fi-panel"><h2>'+h(title)+'</h2>'+html+'</section>';}
   function dl(rows){return '<dl class="fi-dl">'+rows.map(([k,v])=>'<div><dt>'+h(k)+'</dt><dd>'+String(v??h(missing))+'</dd></div>').join('')+'</dl>';}
   function table(headers,rows){return '<div class="fi-scroll"><table><thead><tr>'+headers.map(k=>'<th scope="col">'+h(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
-  function plot(data,title,formatter=integer.format,invert=false) {
-    if(!data.length)return '<p class="fi-muted">No observations in this range.</p>';
-    const W=690,H=186,x0=84,x1=674,y0=16,y1=143;
-    const values=data.map(x=>x[1]), low=Math.min(0,...values), high=Math.max(1,...values), ceiling=high+(high-low)*.07; const y=v=>invert?y0+(y1-y0)*(v-low)/(ceiling-low):y1-(y1-y0)*(v-low)/(ceiling-low);
+  const dayLabel = (date, grain) => new Intl.DateTimeFormat(currentLang(), {
+    timeZone:'UTC', year:'numeric', month:'short', ...(grain==='month'?{}:{day:'numeric'})
+  }).format(new Date(date+'T00:00:00Z'));
+  const nextDay = (date, days) => new Date(Date.parse(date+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);
+  const chartLabels = {
+    'Wikipedia reads':'قراءات ويكيبيديا','Daily':'يومي','Monthly':'شهري','Date':'التاريخ','Value':'القيمة',
+    'Use ← and → to explore the chart.':'استخدم السهمين لاستكشاف الرسم البياني.',
+    'Previous observation':'القراءة السابقة','Change from previous observation':'التغيّر منذ القراءة السابقة',
+    'Reported fiscal year end':'نهاية السنة المالية المعلنة','Funding announcement':'إعلان التمويل',
+    'UTC day':'اليوم بتوقيت UTC','Available days are shown; missing days are not estimated.':'تظهر الأيام المتاحة فقط، من دون تقدير للأيام المفقودة.',
+    'Loading daily Wikimedia readings…':'جارٍ تحميل القراءات اليومية من ويكيميديا…',
+    'Daily readings could not load. Try again or switch to Monthly.':'تعذر تحميل القراءات اليومية. حاول مجددًا أو اختر العرض الشهري.',
+    'Retry daily readings':'إعادة تحميل القراءات اليومية','No daily observations in this range.':'لا توجد قراءات يومية في هذا النطاق.'
+  };
+  const ct = t => currentLang()==='ar' ? (chartLabels[t]||tr(t)) : t;
+  function plot(data,title,formatter=integer.format,invert=false,meta={}) {
+    if(!data.length)return '<p class="fi-muted">'+h(tr('No observations in this range.'))+'</p>';
+    const W=meta.width||690,H=214,x0=meta.left||66,x1=W-14,y0=16,y1=175;
+    const values=data.map(x=>x[1]), low=Math.min(invert?1:0,...values), high=Math.max(low+1,...values);
+    const y=v=>invert?y0+(y1-y0)*(v-low)/(high-low):y1-(y1-y0)*(v-low)/(high-low);
     const times=data.map(x=>Date.parse(x[0]+'T00:00:00Z'));
     const chart=data.map((p,i)=>[times[0]===times.at(-1)?(x0+x1)/2:x0+(x1-x0)*(times[i]-times[0])/(times.at(-1)-times[0]),y(p[1])]);
-    return '<svg class="fi-chart" role="img" aria-label="'+h(title)+'" viewBox="0 0 '+W+' '+H+'">'+[0,.5,1].map(t=>'<line x1="'+x0+'" x2="'+x1+'" y1="'+(y(low+(ceiling-low)*t))+'" y2="'+(y(low+(ceiling-low)*t))+'"></line><text x="'+(x0-5)+'" y="'+(y(low+(ceiling-low)*t)+4)+'" text-anchor="end">'+h(formatter(low+(ceiling-low)*t))+'</text>').join('')+'<polyline class="fi-path" points="'+chart.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')+'"></polyline>'+chart.map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4"><title>'+h(data[i][0]+': '+formatter(data[i][1]))+'</title></circle>').join('')+'<text x="'+x0+'" y="169">'+fmtDate(data[0][0])+'</text><text x="'+x1+'" y="169" text-anchor="end">'+fmtDate(data.at(-1)[0])+'</text></svg><details><summary>View exact data ('+data.length+')</summary>'+table(['Date','Value'],data.map(x=>[h(x[0]),h(formatter(x[1]))]))+'</details>';
+    const xLabels=(times[0]===times.at(-1)?[0]:(W>=480?[0,.25,.5,.75,1]:W>=320?[0,.5,1]:[0,1]));
+    const shortWindow=times.at(-1)-times[0]<100*86400000;
+    const tickDate=t=>{
+      const iso=new Date(times[0]+t*(times.at(-1)-times[0])).toISOString().slice(0,10);
+      if(times[0]===times.at(-1))return dayLabel(iso,meta.grain);
+      return new Intl.DateTimeFormat(currentLang(),{timeZone:'UTC',month:'short',...(shortWindow?{day:'numeric'}:{year:'2-digit'})}).format(new Date(iso+'T00:00:00Z'));
+    };
+    const axis=formatter;
+    const exact=meta.exact||formatter;
+    const date=(value)=>dayLabel(value,meta.grain);
+    const lines=(meta.grain==='day'? chart.reduce((runs,p,i)=>{if(i===0||times[i]-times[i-1]>86400000)runs.push([]);runs.at(-1).push(p);return runs;},[]):[chart]);
+    return '<div class="fi-chart-frame" tabindex="0" aria-label="'+h(title+'. '+ct('Use ← and → to explore the chart.'))+'">'+
+      '<svg class="fi-chart" role="img" aria-label="'+h(title)+'" viewBox="0 0 '+W+' '+H+'">'+[0,.25,.5,.75,1].map(t=>'<line x1="'+x0+'" x2="'+x1+'" y1="'+y(low+(high-low)*t)+'" y2="'+y(low+(high-low)*t)+'"></line><text x="'+(x0-6)+'" y="'+(y(low+(high-low)*t)+4)+'" text-anchor="end">'+h(axis(low+(high-low)*t))+'</text>').join('')+
+      lines.map(group=>'<polyline class="fi-path" points="'+group.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' ')+'"></polyline>').join('')+
+      chart.map((p,i)=>chart.length<=50||meta.grain==='day'&&(i===0||i===chart.length-1||
+        times[i]-times[i-1]>86400000||times[i+1]-times[i]>86400000)?'<circle cx="'+p[0].toFixed(2)+'" cy="'+p[1].toFixed(2)+'" r="3"></circle>':'').join('')+
+      xLabels.filter(t=>times[0]!==times.at(-1)||t===0).map(t=>'<text x="'+(x0+t*(x1-x0))+'" y="198" text-anchor="'+(t===0?'start':t===1?'end':'middle')+'">'+h(tickDate(t))+'</text>').join('')+
+      '<g class="fi-chart-guide" hidden aria-hidden="true"><line y1="'+y0+'" y2="'+y1+'"></line><circle r="4.5"></circle></g></svg>'+
+      '<div class="fi-chart-tip" hidden aria-hidden="true"></div><span class="fi-chart-live" role="status"></span></div>'+
+      '<details><summary>'+h(currentLang()==='ar'?'عرض البيانات الدقيقة ('+data.length+')':'View exact data ('+data.length+')')+'</summary>'+
+      table([ct('Date'),ct('Value')],data.map(x=>[h(date(x[0])),h(exact(x[1]))]))+'</details>';
+  }
+  function chartInteraction(parent,data,meta) {
+    const frame=$('.fi-chart-frame',parent);
+    if(!frame)return;
+    const svg=$('svg',frame), guide=$('.fi-chart-guide',frame), line=$('line',guide), dot=$('circle',guide), tip=$('.fi-chart-tip',frame), live=$('.fi-chart-live',frame);
+    const {width:W,left:x0,exact,grain,label}=meta;
+    const x1=W-14,y0=16,y1=175, values=data.map(x=>x[1]), low=Math.min(meta.invert?1:0,...values), high=Math.max(low+1,...values);
+    const times=data.map(p=>Date.parse(p[0]+'T00:00:00Z')), first=times[0], span=times.at(-1)-first;
+    const offset=i=>span?x0+(x1-x0)*(times[i]-first)/span:(x0+x1)/2;
+    let active=-1;
+    function hide() { active=-1;guide.setAttribute('hidden','');tip.hidden=true;live.textContent=''; }
+    function show(i, keyboard=false) {
+      const row=data[i], prev=data[i-1], x=offset(i), fraction=(row[1]-low)/(high-low), y=meta.invert?y0+(y1-y0)*fraction:y1-(y1-y0)*fraction;
+      line.setAttribute('x1',x);line.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);guide.removeAttribute('hidden');
+      if(active!==i||tip.hidden){
+        const stamp=dayLabel(row[0],grain);
+        const period=grain==='day'?ct('UTC day'):grain==='fiscal'?ct('Reported fiscal year end'):grain==='funding'?ct('Funding announcement'):'';
+        const prior=prev?(grain==='funding'?ct('Previous observation')+': '+exact(prev[1]):ct('Change from previous observation')+': '+(row[1]>prev[1]?'+':row[1]<prev[1]?'−':'')+exact(Math.abs(row[1]-prev[1])).replace(/^#/,'')+(grain==='day'&&Date.parse(row[0])-Date.parse(prev[0])>86400000?' ('+dayLabel(prev[0],grain)+')':'')):'';
+        tip.innerHTML='<strong>'+h(stamp)+'</strong><span><b>'+h(label)+':</b> '+h(exact(row[1]))+'</span>'+
+          (row[2]?'<small>'+h(row[2])+'</small>':'')+(prior?'<small>'+h(prior)+'</small>':'')+(period?'<small>'+h(period)+'</small>':'');
+        tip.hidden=false;
+      }
+      const point=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM()), box=frame.getBoundingClientRect();
+      const tipX=point.x-box.left;
+      tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,tipX+tip.offsetWidth+12>box.width?tipX-tip.offsetWidth-12:tipX+12))+'px';
+      tip.style.top=Math.max(2,Math.min(box.height-tip.offsetHeight,point.y-box.top-tip.offsetHeight-10))+'px';
+      active=i;
+      if(keyboard)live.textContent=tip.innerText;
+    }
+    function fromPointer(e) {
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      if(p.x<x0-8||p.x>x1+8||p.y<0||p.y>y1+12){hide();return;}
+      const target=first+(p.x-x0)/(x1-x0)*span;
+      let l=0,r=times.length-1;
+      while(l<r){const mid=(l+r)>>1;if(times[mid]<target)l=mid+1;else r=mid;}
+      if(l>0&&target-times[l-1]<times[l]-target)l--;
+      show(l);
+    }
+    svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')fromPointer(e);});
+    svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&document.activeElement!==frame)hide();});
+    svg.addEventListener('pointerup',e=>{if(e.pointerType==='touch')fromPointer(e);});
+    frame.addEventListener('focus',()=>{if(frame.matches(':focus-visible'))show(data.length-1,true);});
+    frame.addEventListener('blur', hide);
+    frame.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){hide();return;}
+      if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const next=e.key==='Home'?0:e.key==='End'?data.length-1:Math.max(0,Math.min(data.length-1,(active===-1?data.length-1:active)+(e.key==='ArrowRight'?1:-1)));
+      show(next,true);
+    });
+  }
+  const dailyCache=new Map();
+  function dailyUrl(c,from,to) {
+    const item=pageviews[c.id], series=item?.observations;
+    if(!series?.length||!item.article)return '';
+    const lower=from||series[0][0];
+    const latest=nextDay(shift(series.at(-1)[0],1),-1);
+    const end=to&&state.range==='custom'?to:latest;
+    const todayUTC=new Date().toISOString().slice(0,10);
+    const upper=end<todayUTC?end:nextDay(todayUTC,-1);
+    if(lower>upper)return '';
+    return 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/'+
+      encodeURIComponent(item.article.replaceAll(' ','_'))+'/daily/'+lower.replaceAll('-','')+'/'+upper.replaceAll('-','');
+  }
+  function getDaily(url) {
+    if(!dailyCache.has(url)){
+      if(dailyCache.size>=24)dailyCache.delete(dailyCache.keys().next().value);
+      dailyCache.set(url,fetch(url,{credentials:'omit',signal:AbortSignal.timeout(12000)})
+        .then(res=>{if(res.status===404)return {items:[]};if(!res.ok)throw Error('Wikimedia '+res.status);return res.json();})
+        .then(json=>json.items.filter(item=>/^\d{10}$/.test(item.timestamp)&&Number.isInteger(item.views)&&item.views>=0)
+          .map(({timestamp:t,views})=>[t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6,8),views]).sort((a,b)=>a[0].localeCompare(b[0])))
+        .catch(error=>{dailyCache.delete(url);throw error;}));
+    }
+    return dailyCache.get(url);
   }
   function rangeControls(prefix='fi'){
     return '<div class="fi-controls" role="group" aria-label="Chart date range">'+rangeOptions.map(([id,name])=>'<button type="button" data-range="'+id+'" aria-pressed="'+(id===state.range)+'">'+name+'</button>').join('')+'</div><div id="'+prefix+'-custom" class="fi-controls"'+(state.range==='custom'?'':' hidden')+'><label>From <input type="date" id="'+prefix+'-from" value="'+h(state.from)+'"></label><label>To <input type="date" id="'+prefix+'-to" value="'+h(state.to)+'"></label><button type="button" id="'+prefix+'-apply">Apply dates</button> <span id="'+prefix+'-range-error" role="status"></span></div>';
@@ -215,13 +330,43 @@
     ].filter(x=>x[2].length);
     const choice=choices.find(x=>x[0]===state.series)||choices[0];
     if(choice)state.series=choice[0];
+    const metric=choice?.[0];
     const article=pageviews[c.id]?.article?.replaceAll('_',' ');
-    const caption={attention:(article?'English Wikipedia: '+article+'. ':'')+'Article reads, not visits to the company’s website.',heat:'Public-interest score derived from Wikipedia readership'+(article?' of '+article: '')+'.',rank:'Rank among equally covered companies. Smaller is better.',revenue:'Reported annual revenue in '+revenueUnit(c)+' (billions).',funding:'Amounts in indexed public funding announcements, in USD.'};
-    const chosen=choice?.[2].filter(allowed);
-    el.innerHTML='<div class="fx-chart-title"><h2>Company performance</h2><span class="fi-badge">'+h(choice?tr(choice[1]):'Source-backed data')+'</span></div>'+
-      '<div class="fx-series" role="group" aria-label="Metric">'+choices.map(x=>'<button type="button" data-series="'+x[0]+'" aria-pressed="'+(choice&&x[0]===choice[0])+'">'+h(tr(x[1]))+'</button>').join('')+'</div>'+
-      (choice?rangeControls('chart')+plot(chosen,choice[1]+' over time',choice[3],choice[5])+'<p class="fx-range-meta">'+h(caption[choice[0]])+' '+(choice[0]==='funding'?'<button type="button" data-jump-tab="financials">'+h(tr('Sources'))+'</button>':choice[4]?link(choice[4],tr('View source')):'')+'</p>':
+    const caption={attention:(article?'English Wikipedia: '+article+' · ':'')+'Article reads, not visits to the company’s website.',heat:'Public-interest score derived from Wikipedia readership'+(article?' of '+article: '')+'.',rank:'Rank among equally covered companies. Smaller is better.',revenue:'Reported annual revenue in '+revenueUnit(c)+' (billions).',funding:'Amounts in indexed public funding announcements, in USD.'};
+    const granularity=metric==='attention'&&article;
+    const daily=granularity&&state.grain==='day';
+    const dailySource=daily?dailyUrl(c,from,to):'';
+    const source=daily?dailySource:choice?.[4];
+    const width=Math.max(200,el.clientWidth-28||690);
+    const exact=['revenue','funding'].includes(metric)
+      ?v=>new Intl.NumberFormat(currentLang(),{style:'currency',currency:metric==='funding'?'USD':revenueUnit(c),currencyDisplay:'code',maximumFractionDigits:0}).format(Math.round(v*1e9))
+      :metric==='rank'?choice[3]:new Intl.NumberFormat(currentLang()).format;
+    const meta={width,left:['revenue','funding'].includes(metric)?79:54,exact,invert:choice?.[5],label:ct(choice?.[1]||''),
+      grain:daily?'day':metric==='revenue'?'fiscal':metric==='funding'?'funding':'month'};
+    const chosen=choice?.[2].filter(allowed).map(([date,value])=>[date,value,
+      metric==='funding'?c.funding.find(row=>row[0]===date)?.[1]:c.events?.find(row=>row[0]===date)?.[1]]);
+    const grain=granularity?'<div class="fx-grain" role="group" aria-label="'+h(currentLang()==='ar'?'الفاصل الزمني':'Readership interval')+'">'+
+      [['month','Monthly'],['day','Daily']].map(([key,copy])=>'<button type="button" data-grain="'+key+'" aria-pressed="'+((state.grain||'month')===key)+'">'+h(ct(copy))+'</button>').join('')+'</div>':'';
+    el.innerHTML='<div class="fx-chart-title"><h2>Company performance</h2><span class="fi-badge">'+h(choice?ct(choice[1]):'Source-backed data')+'</span></div>'+
+      '<div class="fx-series" role="group" aria-label="Metric">'+choices.map(x=>'<button type="button" data-series="'+x[0]+'" aria-pressed="'+(choice&&x[0]===choice[0])+'">'+h(ct(x[1]))+'</button>').join('')+'</div>'+
+      (choice?'<div class="fx-chart-options">'+rangeControls('chart')+grain+'</div><div class="fx-plot">'+(daily?'<p class="fi-muted" role="status">'+h(ct(dailySource?'Loading daily Wikimedia readings…':'No daily observations in this range.'))+'</p>':plot(chosen,meta.label,choice[3],choice[5],meta))+'</div><p class="fx-range-meta">'+h(caption[metric])+' '+(metric==='funding'?'<button type="button" data-jump-tab="financials">'+h(tr('Sources'))+'</button>':source?link(source,tr('View source')):'')+'</p>':
       '<p class="fi-muted">No source-backed time series is indexed yet. The profile and source links are still available below.</p>');
+    const output=$('.fx-plot',el);
+    if(!daily&&choice)chartInteraction(output,chosen,meta);
+    if(dailySource)getDaily(dailySource).then(rows=>{
+      if(!output.isConnected)return;
+      output.innerHTML=rows.length?plot(rows,meta.label,choice[3],false,meta)+'<small class="fi-muted">'+h(ct('Available days are shown; missing days are not estimated.'))+'</small>':
+        '<p class="fi-muted" role="status">'+h(ct('No daily observations in this range.'))+'</p>';
+      chartInteraction(output,rows,meta);
+    }).catch(()=>{
+      if(!output.isConnected)return;
+      output.innerHTML='<p class="fi-muted" role="status">'+h(ct('Daily readings could not load. Try again or switch to Monthly.'))+'</p><button type="button" data-daily-retry>'+h(ct('Retry daily readings'))+'</button>';
+      $('[data-daily-retry]',output).onclick=()=>{graph(c);$('[data-grain=day]',el)?.focus({preventScroll:true});};
+    });
+    el.querySelectorAll('[data-grain]').forEach(b=>b.onclick=()=>{
+      if(state.grain===b.dataset.grain)return;
+      state.grain=b.dataset.grain; graph(c);$('[data-grain="'+state.grain+'"]',el)?.focus({preventScroll:true});
+    });
     el.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>{
       state.series=b.dataset.series;
       if(state.range!=='custom')state.range=['funding','revenue'].includes(state.series)?'max':'12';

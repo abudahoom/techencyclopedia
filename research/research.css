@@ -32,7 +32,9 @@ body.fi-mode #main>:not(#research){display:none!important}
 .fi-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
 .fi-result{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fi-result:hover{border-color:var(--fblue)}
-.fi-result h3 a{text-decoration:none}.fi-result h3 a:hover{text-decoration:underline}
+.fi a.fi-result{color:var(--ink);text-decoration:none;cursor:pointer}
+.fi a.fi-result h3{color:var(--fblue)}
+.fi-result:hover h3,.fi-result:focus-visible h3{text-decoration:underline;text-underline-offset:.15em}
 .fi-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--fsoft);color:var(--fmuted);font-size:.79rem;font-weight:700}
 .fi-muted{color:var(--fmuted)}.fi-up{color:var(--fup)}.fi-down{color:var(--fdown)}
 .fi-result p,.fi-mini p{margin:0}
@@ -50,3 +52,14 @@ body.fi-mode #main>:not(#research){display:none!important}
 .fi-header-links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .fi ul,.fi ol{padding-inline-start:22px}.fi li{margin:3px 0}.fi summary{cursor:pointer;color:var(--fblue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.fi-chart-frame{position:relative;margin-block:4px 8px;isolation:isolate;cursor:crosshair}
+.fi-chart-frame .fi-chart{max-height:none;direction:ltr;touch-action:pan-y}
+.fi-chart-frame .fi-chart .fi-path{stroke-width:2}
+.fi-chart-frame .fi-chart-guide{pointer-events:none}
+.fi-chart-frame .fi-chart-guide[hidden],.fi-chart-tip[hidden]{display:none}
+.fi-chart-frame .fi-chart-guide line{stroke:var(--fblue);stroke-dasharray:4 3;opacity:.8}
+.fi-chart-tip{position:absolute;z-index:1;display:grid;gap:4px;width:max-content;max-width:min(240px,100%);padding:8px 10px;border:1px solid var(--fline);border-radius:6px;background:var(--panel);color:var(--ink);box-shadow:0 4px 16px #0002;font-size:.88rem;line-height:1.2;pointer-events:none}
+.fi-chart-tip strong{color:var(--fblue);padding-bottom:4px;border-bottom:1px solid var(--fline)}
+.fi-chart-tip small{color:var(--fmuted);font-size:.8rem}
+.fi-chart-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -76,3 +76,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media (max-width:880px){.firmindex-app #research,.fx-bar-inner{padding-inline:12px}.fx-grid{grid-template-columns:65px minmax(0,1fr)}.fx-snapshot{grid-column:1/-1}.fx-snapshot .fi-dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.fx-workspace{margin:0}}
 @media (max-width:500px){.fx-bar-inner{height:49px}.fx-brand{font-size:1.12rem}.fx-mark{width:27px;height:27px}.fx-actions button{padding:5px 6px;font-size:.89rem}.fx-grid{grid-template-columns:51px minmax(0,1fr);gap:6px}.fx-chart-shell{padding:8px!important}.fx-metric .fx-value{font-size:clamp(.72rem,3vw,.91rem);letter-spacing:-.045em}.fx-stamp{width:39px;height:39px;font-size:.94rem}.fx-profile{padding:10px!important;gap:8px}.fx-section-nav button{padding:6px!important;font-size:.85rem}.fx-chart-title h2{font-size:1.04rem!important}.fx-footer{padding-inline:12px}.fi table{min-width:400px}}
 @media (prefers-reduced-motion:reduce){.fx-hover{background-image:none!important}}
+
+.fx-chart-options{display:flex;align-items:center;justify-content:space-between;gap:2px 8px;flex-wrap:wrap}
+.fx-chart-options .fi-controls{margin:3px 0}
+.fx-chart-options #chart-custom{order:3;flex-basis:100%}
+.fx-grain{display:inline-flex;gap:3px}
+.fx-plot>small{display:block;margin-top:6px}
