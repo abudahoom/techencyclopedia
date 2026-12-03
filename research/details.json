@@ -1,0 +1,215 @@
+{
+  "openai": {
+    "summary": "OpenAI develops artificial intelligence models and tools, including ChatGPT.",
+    "about": "Its original nonprofit was introduced in 2015. Under the structure announced in October 2025, the nonprofit OpenAI Foundation controls the for-profit OpenAI Group PBC. Funding figures below describe individual announced rounds, not public market value.",
+    "type": "Public benefit corporation",
+    "parent": "OpenAI Foundation",
+    "parentSource": "https://openai.com/our-structure/",
+    "aliases": [
+      "Open AI",
+      "ChatGPT"
+    ],
+    "contact": "https://help.openai.com/",
+    "social": {
+      "LinkedIn": "https://www.linkedin.com/company/openai/",
+      "YouTube": "https://www.youtube.com/@OpenAI"
+    },
+    "people": [
+      [
+        "Sam Altman",
+        "Co-founder and CEO",
+        "https://forum.openai.com/public/videos/event-replay-sam-altman-on-building-the-future-of-ai-2026-04-06"
+      ],
+      [
+        "Greg Brockman",
+        "Co-founder and president",
+        "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/"
+      ]
+    ],
+    "board": "https://openai.com/our-structure/",
+    "funding": [
+      [
+        "2024-10-02",
+        "Funding round",
+        6.6,
+        157,
+        null,
+        "https://openai.com/index/scale-the-benefits-of-ai/"
+      ],
+      [
+        "2025-03-31",
+        "Funding round",
+        40,
+        300,
+        null,
+        "https://openai.com/index/march-funding-updates/"
+      ],
+      [
+        "2026-03-31",
+        "Round close · committed capital",
+        122,
+        852,
+        null,
+        "https://openai.com/index/accelerating-the-next-phase-ai/"
+      ]
+    ],
+    "events": [
+      [
+        "2015-12-11",
+        "Original OpenAI organization introduced",
+        "https://openai.com/index/introducing-openai/"
+      ],
+      [
+        "2025-10-28",
+        "OpenAI Foundation and OpenAI Group PBC structure announced",
+        "https://openai.com/our-structure/"
+      ]
+    ]
+  },
+  "anthropic": {
+    "summary": "Anthropic develops the Claude family of AI models and products.",
+    "type": "Public benefit corporation",
+    "contact": "https://support.claude.com/",
+    "aliases": [
+      "Claude"
+    ],
+    "funding": [
+      [
+        "2025-03-03",
+        "Series E",
+        3.5,
+        61.5,
+        "Lightspeed Venture Partners (lead)",
+        "https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation"
+      ],
+      [
+        "2025-09-02",
+        "Series F",
+        13,
+        183,
+        "ICONIQ (lead)",
+        "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+      ],
+      [
+        "2026-02-12",
+        "Series G",
+        30,
+        380,
+        "GIC and Coatue (leads)",
+        "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+      ],
+      [
+        "2026-05-28",
+        "Series H",
+        65,
+        965,
+        "Altimeter Capital, Dragoneer, Greenoaks, Sequoia Capital (leads)",
+        "https://www.anthropic.com/news/series-h"
+      ]
+    ]
+  },
+  "nvidia": {
+    "summary": "NVIDIA designs GPUs and accelerated computing systems for gaming, AI, and data centers.",
+    "aliases": [
+      "Nvidia",
+      "GeForce"
+    ],
+    "revenue": [
+      [
+        "2024-01-28",
+        60.922
+      ],
+      [
+        "2025-01-26",
+        130.497
+      ],
+      [
+        "2026-01-25",
+        215.938
+      ]
+    ],
+    "revenueSource": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "contact": "https://www.nvidia.com/en-us/contact/"
+  },
+  "amd": {
+    "summary": "AMD designs processors, graphics chips, and data-center accelerators.",
+    "revenue": [
+      [
+        "2023-12-30",
+        22.68
+      ],
+      [
+        "2024-12-28",
+        25.785
+      ],
+      [
+        "2025-12-27",
+        34.639
+      ]
+    ],
+    "revenueSource": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/amd-20251227.htm"
+  },
+  "intel": {
+    "summary": "Intel develops processors and operates semiconductor manufacturing and foundry services.",
+    "revenue": [
+      [
+        "2023-12-30",
+        54.228
+      ],
+      [
+        "2024-12-28",
+        53.101
+      ],
+      [
+        "2025-12-27",
+        52.853
+      ]
+    ],
+    "revenueSource": "https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/intc-20251227.htm",
+    "employees": "85,100 · year-end 2025 (reported)",
+    "employeeSource": "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial"
+  },
+  "github": {
+    "parent": "Microsoft",
+    "parentId": "microsoft",
+    "parentSource": "https://news.microsoft.com/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/"
+  },
+  "red-hat": {
+    "parent": "IBM",
+    "parentId": "ibm",
+    "parentSource": "https://newsroom.ibm.com/2019-07-09-IBM-Closes-Landmark-Acquisition-of-Red-Hat-for-34-Billion-Defines-Open-Hybrid-Cloud-Future"
+  },
+  "aramco-digital": {
+    "parent": "Saudi Aramco",
+    "parentSource": "https://www.aramco.com/en/what-we-do/energy-innovation/aramco-digital"
+  },
+  "alphabet": {
+    "aliases": [
+      "Google"
+    ]
+  },
+  "meta": {
+    "aliases": [
+      "Facebook"
+    ]
+  },
+  "stc": {
+    "aliases": [
+      "Saudi Telecom",
+      "الاتصالات السعودية"
+    ]
+  },
+  "elm": {
+    "aliases": [
+      "شركة علم",
+      "علم"
+    ]
+  },
+  "humain": {
+    "aliases": [
+      "هيوماين"
+    ],
+    "parent": "Public Investment Fund",
+    "parentSource": "https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/"
+  }
+}

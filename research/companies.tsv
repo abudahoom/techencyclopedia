@@ -1,0 +1,41 @@
+openai	OpenAI	OpenAI Group PBC	US	AI research	Private	2015	https://openai.com/about/	OpenAI	ChatGPT,OpenAI API
+anthropic	Anthropic	Anthropic PBC	US	AI research	Private	2021	https://www.anthropic.com/company	Anthropic	Claude,Claude Code
+nvidia	NVIDIA	NVIDIA Corporation	US	Semiconductors	Public	1993	https://www.nvidia.com/en-us/about-nvidia/	Nvidia	GeForce,CUDA,Jetson	NVDA	1045810
+amd	AMD	Advanced Micro Devices, Inc.	US	Semiconductors	Public	1969	https://www.amd.com/en/corporate.html	Advanced_Micro_Devices	Ryzen,EPYC,Instinct	AMD	2488
+intel	Intel	Intel Corporation	US	Semiconductors	Public	1968	https://www.intel.com/content/www/us/en/company-overview/company-overview.html	Intel	Core,Xeon,Arc	INTC	50863
+apple	Apple	Apple Inc.	US	Consumer hardware	Public	1976	https://www.apple.com/	Apple_Inc.	iPhone,iPad,Mac	AAPL	320193
+microsoft	Microsoft	Microsoft Corporation	US	Software & cloud	Public	1975	https://www.microsoft.com/en-us/about	Microsoft	Windows,Azure,Microsoft 365	MSFT	789019
+alphabet	Alphabet	Alphabet Inc.	US	Internet platforms	Public	2015	https://abc.xyz/	Alphabet_Inc.	Google,YouTube,Google Cloud	GOOGL	1652044
+amazon	Amazon	Amazon.com, Inc.	US	Software & cloud	Public	1994	https://www.aboutamazon.com/about-us	Amazon_(company)	AWS,Kindle,Prime Video	AMZN	1018724
+meta	Meta	Meta Platforms, Inc.	US	Internet platforms	Public	2004	https://about.meta.com/	Meta_Platforms	Facebook,Instagram,Quest	META	1326801
+tsmc	TSMC	Taiwan Semiconductor Manufacturing Company Limited	TW	Semiconductors	Public	1987	https://www.tsmc.com/english/aboutTSMC	TSMC	Semiconductor foundry
+samsung	Samsung Electronics	Samsung Electronics Co., Ltd.	KR	Consumer hardware	Public	1969	https://www.samsung.com/global/ir/	Samsung_Electronics	Galaxy,Memory semiconductors
+asml	ASML	ASML Holding N.V.	NL	Semiconductors	Public	1984	https://www.asml.com/en/company	ASML_Holding	EUV lithography,DUV lithography
+arm	Arm	Arm Holdings plc	GB	Semiconductors	Public	1990	https://www.arm.com/company	Arm_Holdings	Arm Cortex,Neoverse
+qualcomm	Qualcomm	QUALCOMM Incorporated	US	Semiconductors	Public	1985	https://www.qualcomm.com/company	Qualcomm	Snapdragon	QCOM	804328
+broadcom	Broadcom	Broadcom Inc.	US	Semiconductors	Public		https://www.broadcom.com/company/about-us	Broadcom_Inc.	Networking silicon,VMware	AVGO	1730168
+micron	Micron	Micron Technology, Inc.	US	Semiconductors	Public	1978	https://www.micron.com/about	Micron_Technology	DRAM,NAND	MU	723125
+dell	Dell Technologies	Dell Technologies Inc.	US	Enterprise hardware	Public	1984	https://www.dell.com/en-us/lp/dt/about-dell-technologies	Dell_Technologies	PowerEdge,Latitude	DELL	1571996
+lenovo	Lenovo	Lenovo Group Limited	CN	Consumer hardware	Public	1984	https://www.lenovo.com/us/en/about/	Lenovo	ThinkPad,ThinkSystem
+hp	HP Inc.	HP Inc.	US	Consumer hardware	Public	2015	https://www.hp.com/us-en/hp-information.html	HP_Inc.	LaserJet,EliteBook	HPQ	47217
+cisco	Cisco	Cisco Systems, Inc.	US	Networking	Public	1984	https://www.cisco.com/c/en/us/about.html	Cisco	Catalyst,Meraki	CSCO	858877
+ubiquiti	Ubiquiti	Ubiquiti Inc.	US	Networking	Public	2003	https://ui.com/	Ubiquiti_Inc.	UniFi,UISP	UI	1511737
+cloudflare	Cloudflare	Cloudflare, Inc.	US	Networking	Public	2009	https://www.cloudflare.com/about-overview/	Cloudflare	CDN,Workers,Zero Trust	NET	1477333
+oracle	Oracle	Oracle Corporation	US	Software & cloud	Public	1977	https://www.oracle.com/corporate/	Oracle_Corporation	Oracle Database,OCI	ORCL	1341439
+ibm	IBM	International Business Machines Corporation	US	Software & cloud	Public	1911	https://www.ibm.com/about	IBM	IBM Z,Watsonx	IBM	51143
+red-hat	Red Hat	Red Hat, Inc.	US	Software & cloud	Subsidiary	1993	https://www.redhat.com/en/about/company	Red_Hat	RHEL,OpenShift
+adobe	Adobe	Adobe Inc.	US	Software & cloud	Public	1982	https://www.adobe.com/about-adobe.html	Adobe_Inc.	Photoshop,Acrobat	ADBE	796343
+salesforce	Salesforce	Salesforce, Inc.	US	Software & cloud	Public	1999	https://www.salesforce.com/company/	Salesforce	CRM,Slack	CRM	1108524
+github	GitHub	GitHub, Inc.	US	Developer tools	Subsidiary	2008	https://github.com/about	GitHub	Repositories,Actions,Pages
+gitlab	GitLab	GitLab Inc.	US	Developer tools	Public		https://about.gitlab.com/company/	GitLab	GitLab platform	GTLB	1653482
+docker	Docker	Docker, Inc.	US	Developer tools	Private		https://www.docker.com/company/	Docker,_Inc.	Docker Desktop,Docker Hub
+raspberry-pi	Raspberry Pi	Raspberry Pi Holdings plc	GB	Consumer hardware	Public		https://www.raspberrypi.com/about/	Raspberry_Pi_Holdings	Raspberry Pi boards,Raspberry Pi OS
+espressif	Espressif	Espressif Systems (Shanghai) Co., Ltd.	CN	Semiconductors	Public	2008	https://www.espressif.com/en/company/about-espressif	Espressif_Systems	ESP32,ESP8266
+huawei	Huawei	Huawei Technologies Co., Ltd.	CN	Networking	Private	1987	https://www.huawei.com/en/corporate-information	Huawei	HarmonyOS,Telecom equipment
+sony	Sony Group	Sony Group Corporation	JP	Consumer hardware	Public	1946	https://www.sony.com/en/SonyInfo/CorporateInfo/	Sony	PlayStation,Image sensors
+nintendo	Nintendo	Nintendo Co., Ltd.	JP	Consumer hardware	Public	1889	https://www.nintendo.co.jp/corporate/en/	Nintendo	Nintendo Switch,Nintendo Switch 2
+samsung-sds	Samsung SDS	Samsung SDS Co., Ltd.	KR	Software & cloud	Public	1985	https://www.samsungsds.com/en/company/company.html	Samsung_SDS	Samsung Cloud Platform
+stc	stc Group	Saudi Telecom Company	SA	Networking	Public		https://www.stc.com.sa/	Saudi_Telecom_Company	Telecom,Internet
+elm	Elm	Elm Company	SA	Software & cloud	Public		https://www.elm.sa/en/Pages/default.aspx	Elm_(company)	Digital government services
+humain	HUMAIN	HUMAIN	SA	AI research	Private	2025	https://www.humain.ai/	Humain_(company)	AI infrastructure
+aramco-digital	Aramco Digital	Aramco Digital	SA	Software & cloud	Subsidiary		https://www.aramcodigital.com/	Aramco_Digital	Industrial digital services

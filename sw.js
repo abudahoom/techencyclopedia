@@ -1,15 +1,15 @@
 /* The Tech Encyclopedia — offline support.
    Pages: network first (so updates show up), cached copy when offline.
    Photos from Wikimedia: cached as you view them. The PDF: cached after the first download. */
-const VERSION = 'te-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const VERSION = 'te-v2';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './research/research.css', './research/research.js', './research/companies.tsv', './research/details.json', './research/pageviews.json'];
 const MAX_PHOTOS = 600;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => /^te-v\d+(?:-photos)?$/.test(k) && k !== VERSION && k !== VERSION + '-photos').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

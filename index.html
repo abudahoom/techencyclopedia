@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tech Encyclopedia</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="research/research.css">
+<script defer src="research/research.js"></script>
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -316,6 +318,7 @@ abbr[data-t]:hover::after,abbr[data-t]:focus::after{content:attr(data-t);positio
 <header class="topbar">
   <button id="navbtn" class="iconbtn" aria-label="Toggle contents">☰</button>
   <a href="#cover" class="brandmark">⌁ The Tech Encyclopedia</a>
+  <a id="fi-nav" class="fi-entry" data-fi-nav href="#research">Company research</a>
   <div class="searchwrap">
     <input id="q" type="search" placeholder="Search everything… typos OK (press / , Enter = show all)" autocomplete="off">
     <span id="qcount"></span>
@@ -332,6 +335,7 @@ abbr[data-t]:hover::after,abbr[data-t]:focus::after{content:attr(data-t);positio
 </header>
 <nav id="sidebar"><div class="navinner">
   <a class="navhome" href="#toc">Table of contents</a>
+  <a class="navhome" data-fi-nav href="#research">Company research · FirmIndex</a>
   <details class="navpart"><summary><a href="#part1">
 <span class="pn" style="background:#2563eb">1</span>Computer Components</a></summary>
 <ul><li><a href="#cpu-basics">CPUs — core concepts</a></li><li><a href="#cpu-sockets">CPU sockets &amp; packages</a></li><li><a href="#cpu-intel">Intel CPU lineage</a></li><li><a href="#cpu-amd">AMD CPU lineage</a></li><li><a href="#cpu-other">Other CPU families (historic &amp; modern)</a></li><li><a href="#motherboards">Motherboards</a></li><li><a href="#ram">Memory (RAM)</a></li><li><a href="#ram-types">Every type of RAM</a></li><li><a href="#gpu">Graphics cards (GPUs)</a></li><li><a href="#storage-basics">Storage — core concepts</a></li><li><a href="#hdd">Hard disk drives (HDD)</a></li><li><a href="#storage-interfaces">Storage interfaces &amp; connectors</a></li><li><a href="#optical">Optical drives &amp; discs</a></li><li><a href="#removable">Floppies, removable drives &amp; tape</a></li><li><a href="#flash-cards">Memory cards (SD, microSD, CompactFlash…)</a></li><li><a href="#usb-flash-drives">USB flash drives (thumb drives, pen drives, USB sticks)</a></li><li><a href="#psu">Power supplies (PSU)</a></li><li><a href="#cooling">Cooling</a></li><li><a href="#cooling-ihs">Heat spreaders (IHS), delidding &amp; the heat path</a></li><li><a href="#cooling-types">Every kind of cooler</a></li><li><a href="#cooling-fans">Fans in depth: sizes, connectors, bearings &amp; specs</a></li><li><a href="#cooling-paste-temps">Thermal paste, temperatures &amp; troubleshooting</a></li><li><a href="#cases">Cases &amp; chassis</a></li><li><a href="#expansion-buses">Expansion buses &amp; slots</a></li><li><a href="#pcie-in-depth">PCI Express (PCIe) in depth</a></li><li><a href="#ports">Ports &amp; cables</a></li><li><a href="#networking">Networking &amp; wireless</a></li><li><a href="#peripherals">Peripherals</a></li><li class="navsrc"><a href="#part1-sources">Sources & further reading</a></li></ul></details>
@@ -449,12 +453,14 @@ abbr[data-t]:hover::after,abbr[data-t]:focus::after{content:attr(data-t);positio
 <ul><li><a href="#power-basics">Battery basics: volts, amps, watts, mAh &amp; Wh</a></li><li><a href="#power-chemistries">Battery chemistries</a></li><li><a href="#power-usb-pd">Fast charging &amp; USB Power Delivery</a></li><li><a href="#power-wireless">Wireless charging: Qi, Qi2 &amp; MagSafe</a></li><li><a href="#power-banks-flying">Power banks &amp; flying with batteries</a></li><li><a href="#power-health-safety">Battery health, safety &amp; replacement</a></li><li><a href="#power-bigger">Bigger batteries: UPS, power stations &amp; EVs</a></li><li class="navsrc"><a href="#part27-sources">Sources & further reading</a></li></ul></details>
 </div></nav>
 <main id="main">
+  <section id="research" class="fi" aria-label="Company research" hidden></section>
   <section id="cover" class="cover">
     <div class="cover-inner">
       <div class="cover-chip">Reference edition · November 2026</div>
       <h1>The Tech Encyclopedia</h1>
       <p class="cover-sub">Hardware · Cables · Software · Internet · Security · AI · Games · People · History</p>
       <p class="arnote">الواجهة والفهرس وعناوين الأجزاء والأقسام بالعربية. نصوص البطاقات ما زالت بالإنجليزية حاليًا.</p>
+      <p><a class="fi-entry" href="#research">Explore company research</a></p>
       <div class="cover-stats"><div><b>27</b><span>parts</span></div><div><b>284</b><span>sections</span></div><div><b>2211</b><span>entries</span></div><div><b>318</b><span>glossary terms</span></div></div><p class="cover-legend">Status tags: <span class="tag tag-current">Current</span> <span class="tag tag-legacy">Legacy</span> <span class="tag tag-obsolete">Obsolete</span> <span class="tag tag-active">Active</span> <span class="tag tag-acquired">Acquired / merged</span> <span class="tag tag-defunct">Defunct brand</span> <span class="tag tag-person">Person</span> <span class="tag tag-concept">Concept</span> <span class="tag tag-guide">Guide</span></p><p class="cover-note">Facts that change over time (laws, company news, product support) show a <b>Source</b> link on their card, and parts end with a <b>Sources &amp; further reading</b> list. Typical speeds and prices are approximate and vary by model.</p>
     </div>
   </section>
@@ -12487,7 +12493,7 @@ A 256 GB phone, full               177,778 floppies     586.7 m tall</code></pre
     if(!best){ var p=it.b.indexOf(w); if(p>-1&&(w.length>2||p===0||!/[a-z0-9]/.test(it.b.charAt(p-1)))) best=14; }
     return best;
   }
-  var KC={'Section':'#0f766e','Table':'#7c3aed','Row':'#a855f7','Entry':'#2563eb'};
+  var KC={'Company':'#1458d6','Section':'#0f766e','Table':'#7c3aed','Row':'#a855f7','Entry':'#2563eb'};
   function search(v,part){
     var ws=toks(v); if(!ws.length) return [];
     var full=norm(v), res=[];
@@ -12516,13 +12522,15 @@ A 256 GB phone, full               177,778 floppies     586.7 m tall</code></pre
     var c=el.closest('.card')||el; c.classList.remove('hidden');
     var t=el.closest('tr')||el; t.classList&&t.classList.remove('hidden');
     setTimeout(function(){ t.scrollIntoView({block:'center'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); },30);
-    if(c.id) history.replaceState(null,'','#'+c.id);
+    if(c.id){history.replaceState(null,'','#'+c.id);window.dispatchEvent(new HashChangeEvent('hashchange'));}
   }
   function wire(input,panel,part){
     var sel=-1, items=[];
     function render(){
       var v=input.value.trim(); if(!v){panel.hidden=true;return;}
-      var ws=toks(v); var r=search(v,part); items=r.map(function(x){return x[1];}); sel=r.length?0:-1;
+      var ws=toks(v); var r=search(v,part);
+      if(!part && window.firmIndexSearch) r=window.firmIndexSearch(v).concat(r).sort(function(a,b){return b[0]-a[0];}).slice(0,60);
+      items=r.map(function(x){return x[1];}); sel=r.length?0:-1;
       if(!r.length){panel.innerHTML='<div class="sinfo">No matches for “'+hl(v,[])+'”. Try fewer or different words.</div>'; panel.hidden=false; return;}
       panel.innerHTML='<div class="sinfo">'+r.length+(r.length===60?'+':'')+' results, closest first'+(part?' in this part':'')+(part?'':' · Enter shows every match on the page')+'</div>'+
         r.map(function(x,i){var it=x[1];return '<a class="sr'+(i===0?' sel':'')+'" data-i="'+i+'"><span class="k" style="--kc:'+(KC[it.kind]||(it.color||'#2563eb'))+'">'+it.kind+'</span><span><b>'+hl(it.title.slice(0,120),ws)+'</b><small>'+it.crumb+'</small></span></a>';}).join('');
@@ -12530,7 +12538,8 @@ A 256 GB phone, full               177,778 floppies     586.7 m tall</code></pre
     }
     var tm; input.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(render,90);});
     input.addEventListener('focus',function(){ if(input.value.trim()) render(); });
-    panel.addEventListener('mousedown',function(e){var a=e.target.closest('.sr'); if(!a) return; e.preventDefault(); panel.hidden=true; goTo(items[+a.getAttribute('data-i')].el);});
+    function openResult(item){if(!item)return;if(item.href){location.hash=item.href;input.blur();}else goTo(item.el);}
+    panel.addEventListener('mousedown',function(e){var a=e.target.closest('.sr'); if(!a) return; e.preventDefault(); panel.hidden=true; openResult(items[+a.getAttribute('data-i')]);});
     input.addEventListener('keydown',function(e){
       var rows=panel.querySelectorAll('.sr');
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!rows.length) return; e.preventDefault();
@@ -12538,7 +12547,7 @@ A 256 GB phone, full               177,778 floppies     586.7 m tall</code></pre
         [].forEach.call(rows,function(r,i){r.classList.toggle('sel',i===sel);}); rows[sel].scrollIntoView({block:'nearest'}); }
       else if(e.key==='Enter'){
         if(!part&&(e.shiftKey||sel<0)){ panel.hidden=true; run(); return; }
-        if(sel>=0&&items[sel]){ e.preventDefault(); panel.hidden=true; goTo(items[sel].el); }
+        if(sel>=0&&items[sel]){ e.preventDefault(); panel.hidden=true; openResult(items[sel]); }
         else if(!part){ panel.hidden=true; run(); }
       }
       else if(e.key==='Escape'){ input.value=''; panel.hidden=true; if(!part) run(); input.blur(); }
@@ -12591,7 +12600,7 @@ var AR={"Table of contents": "الفهرس", "Table of Contents": "الفهرس"
   function jump(c){
     var d=c.closest('details.folder'); if(d) d.open=true; c.classList.remove('hidden');
     setTimeout(function(){ c.scrollIntoView({block:'center'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); },40);
-    history.replaceState(null,'','#'+c.id);
+    history.replaceState(null,'','#'+c.id);window.dispatchEvent(new HashChangeEvent('hashchange'));
   }
   var cards=[].slice.call(document.querySelectorAll('article.card[id]'));
   /* --- Random entry --- */

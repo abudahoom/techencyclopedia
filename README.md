@@ -8,3 +8,14 @@ One big, searchable page about tech: computer parts, laptops, phones, brands, ca
 **Site features:** search with typo tolerance, 🎲 random entry, ⭐ bookmarks (saved in your browser), ⬇ PDF download, Arabic interface (ع button), dark mode, and offline use: on a phone, choose *Add to Home Screen* to install it like an app.
 
 Photos are hot-linked from Wikimedia Commons, with a credit link under each one.
+
+## FirmIndex · company research
+
+Open [Company research](https://abudahoom.github.io/techencyclopedia/#research), or search company names, tickers, people, and encyclopedia entries from the same top-bar search. The initial catalog has 41 technology company profiles. No login, subscription, model, API key, or backend is required.
+
+- `research/companies.tsv`: editable directory catalog. See `research/DATA.md` for field definitions, sources, and limitations.
+- `research/details.json`: source-backed optional profile details, relationships, and metrics.
+- `research/pageviews.json`: versioned Wikimedia readership snapshot, not company traffic. Run `python3 scripts/refresh-pageviews.py` to refresh through the last completed month; pass an explicit YYYYMMDD end date to reproduce a window.
+- To run locally: `python3 -m http.server 8000`, then open `http://localhost:8000`. No dependencies to install.
+
+The repository's original code is MIT-licensed. Linked media and third-party data retain their own terms (see [data and media notes](research/DATA.md)).
