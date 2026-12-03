@@ -23,7 +23,7 @@ The repository's original code is MIT-licensed. Linked media and third-party dat
 ## Research apps
 
 - [FirmIndex](https://abudahoom.github.io/techencyclopedia/firmindex/): standalone company research. Click anywhere on a company result to open it. The profile starts with sourced charts you can scrub with a pointer, tap, or explore with the arrow keys. For Wikipedia readership, switch from Monthly to Daily. Company profiles still export to PDF, CSV, or ZIP.
-- [AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/): browse or search chip makers, AI companies, models, tools, skills, plugins, transcribers, and agents. The pricing calculator estimates text model usage locally without sending prompts anywhere. First-party game showcases are linked separately from cost estimates.
+- [AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/): browse or search chatbots, personal and work agents, coding agents, DIY agent builders, dictation and transcription, research, creative tools, hardware, models, and plugins. The pricing calculator estimates text model usage locally without sending prompts anywhere. First-party game showcases are linked separately from cost estimates.
 - [Previous AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/legacy/): the original articles and interface remain available alongside the current catalog. To back out a release for everyone, revert the relevant Git commit rather than overwriting the previous edition.
 - The original Tech Encyclopedia remains at the project root. Its full PDF is unchanged.
 - The font is [Adobe Source Sans 3](https://github.com/adobe-fonts/source-sans), distributed under the [SIL Open Font License](assets/OFL-source-sans-3.txt).

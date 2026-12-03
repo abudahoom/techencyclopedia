@@ -4,7 +4,8 @@ window.AI_CATALOG = [
     "id": "wispr-flow",
     "cat": [
       "transcribers",
-      "tools"
+      "tools",
+      "dictation"
     ],
     "name": "Wispr Flow",
     "nameAr": "ويسبر فلو",
@@ -44,13 +45,24 @@ window.AI_CATALOG = [
         "url": "https://wisprflow.ai/post/introducing-canto-2",
         "label": "Wispr · Canto-2 announcement"
       }
+    ],
+    "aliases": [
+      "AI dictators",
+      "speech to text",
+      "voice typing"
+    ],
+    "related": [
+      "canto-2",
+      "wispr-notetaker",
+      "superwhisper",
+      "macwhisper"
     ]
   },
   {
     "id": "chatgpt",
     "cat": [
       "tools",
-      "agents"
+      "chatbots"
     ],
     "name": "ChatGPT",
     "nameAr": "شات جي بي تي",
@@ -79,13 +91,22 @@ window.AI_CATALOG = [
       "شرح النصوص وإعادة صياغتها",
       "تحليل الملفات والبيانات عند توفّر الميزة",
       "البحث على الويب أو استخدام التطبيقات المتصلة عند ضبطها"
+    ],
+    "aliases": [
+      "ChatGPT chatbot"
+    ],
+    "related": [
+      "chatgpt-work",
+      "dot",
+      "codex",
+      "custom-gpts"
     ]
   },
   {
     "id": "claude",
     "cat": [
       "tools",
-      "agents"
+      "chatbots"
     ],
     "name": "Claude",
     "nameAr": "كلود",
@@ -113,6 +134,15 @@ window.AI_CATALOG = [
       "مراجعة المستندات المدعومة",
       "إنشاء مخرجات Artifacts وتعديلها",
       "Claude Code والموصلات الاختيارية توسّع طرق عمل محددة"
+    ],
+    "aliases": [
+      "Claude chatbot"
+    ],
+    "related": [
+      "claude-cowork",
+      "claude-code",
+      "claude-tag",
+      "claude-research"
     ]
   },
   {
@@ -121,7 +151,7 @@ window.AI_CATALOG = [
       "agents",
       "tools"
     ],
-    "name": "ChatGPT dot",
+    "name": "ChatGPT Dots",
     "nameAr": "دوت في شات جي بي تي",
     "summary": "An ongoing personal agent in ChatGPT for recurring responsibilities, follow-up tasks and proactive research, with controls for what actions it can take.",
     "summaryAr": "وكيل شخصي مستمر داخل شات جي بي تي لمتابعة المسؤوليات والمهام المتكررة والبحث الاستباقي، مع إعدادات تحدد الإجراءات المسموح بها.",
@@ -150,7 +180,18 @@ window.AI_CATALOG = [
       "صلاحية التنفيذ منفصلة عن البحث الاستباقي المخصّص للقراءة فقط"
     ],
     "notes": "A dot is not the same thing as an individual ChatGPT conversation or a single AI model.",
-    "notesAr": "دوت ليس محادثة منفردة في شات جي بي تي ولا نموذج ذكاء اصطناعي بعينه."
+    "notesAr": "دوت ليس محادثة منفردة في شات جي بي تي ولا نموذج ذكاء اصطناعي بعينه.",
+    "aliases": [
+      "Dots",
+      "ChatGPT Dots",
+      "OpenAI Dot",
+      "personal AI assistant"
+    ],
+    "related": [
+      "chatgpt-work",
+      "claude-cowork",
+      "muse-ai"
+    ]
   },
   {
     "id": "muse-ai",
@@ -186,7 +227,16 @@ window.AI_CATALOG = [
       "متابعة بعض المهام في الخلفية عند التوفر"
     ],
     "notes": "The current muse.ai domain is Meta’s personal agent; the previous video host moved to Skiv. Saudi availability is not asserted here.",
-    "notesAr": "يعرض نطاق muse.ai الحالي الوكيل الشخصي من ميتا. انتقلت خدمة الفيديو السابقة إلى Skiv. لا نفترض توفّر الوكيل في السعودية."
+    "notesAr": "يعرض نطاق muse.ai الحالي الوكيل الشخصي من ميتا. انتقلت خدمة الفيديو السابقة إلى Skiv. لا نفترض توفّر الوكيل في السعودية.",
+    "aliases": [
+      "Meta Muse",
+      "Meta personal assistant"
+    ],
+    "related": [
+      "meta-ai",
+      "muse-code",
+      "dot"
+    ]
   },
   {
     "id": "canto-2",
@@ -217,7 +267,8 @@ window.AI_CATALOG = [
     "id": "consensus",
     "cat": [
       "tools",
-      "companies"
+      "companies",
+      "research"
     ],
     "name": "Consensus",
     "nameAr": "كونسينسس",
@@ -235,13 +286,23 @@ window.AI_CATALOG = [
       "research",
       "أبحاث"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [
+      "AI research tool",
+      "academic papers search"
+    ],
+    "related": [
+      "elicit",
+      "scite",
+      "researchrabbit"
+    ]
   },
   {
     "id": "elicit",
     "cat": [
       "tools",
-      "companies"
+      "companies",
+      "research"
     ],
     "name": "Elicit",
     "nameAr": "إليسِت",
@@ -258,35 +319,52 @@ window.AI_CATALOG = [
       "evidence",
       "أبحاث"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "consensus",
+      "scite"
+    ]
   },
   {
     "id": "notebooklm",
     "cat": [
-      "tools"
+      "tools",
+      "research"
     ],
-    "name": "NotebookLM",
-    "nameAr": "نوت بوك إل إم",
+    "name": "Gemini Notebook (formerly NotebookLM)",
+    "nameAr": "دفتر جيميناي (NotebookLM سابقًا)",
     "summary": "Google’s assistant for asking questions about chosen sources and generating formats such as Audio Overviews from them.",
     "summaryAr": "مساعد من جوجل لطرح أسئلة عن مصادر تختارها وإنتاج صيغ مثل الملخص الصوتي انطلاقًا منها.",
     "example": "Add your motherboard manuals, ask which boards share a connector, and open the cited sections before buying.",
     "exampleAr": "أضف أدلة اللوحات الأم، واسأل عن الأجهزة التي تشترك في موصّل، ثم افتح المقاطع المستشهد بها قبل الشراء.",
     "url": "https://notebooklm.google/",
-    "sourceUrl": "https://notebooklm.google/",
-    "sourceLabel": "Google · NotebookLM",
+    "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+    "sourceLabel": "Google · Gemini Notebook name change",
     "tags": [
       "sources",
       "Audio Overviews",
       "notes",
       "مصادر"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [
+      "NotebookLM",
+      "Google NotebookLM",
+      "Gemini Notebook"
+    ],
+    "related": [
+      "gemini",
+      "gemini-deep-research"
+    ]
   },
   {
     "id": "perplexity",
     "cat": [
       "tools",
-      "companies"
+      "companies",
+      "chatbots",
+      "research"
     ],
     "name": "Perplexity",
     "nameAr": "بيربلكسيتي",
@@ -303,7 +381,12 @@ window.AI_CATALOG = [
       "Sonar",
       "بحث"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "consensus",
+      "gemini-deep-research"
+    ]
   },
   {
     "id": "nvidia",
@@ -333,7 +416,8 @@ window.AI_CATALOG = [
   {
     "id": "rtx-5090",
     "cat": [
-      "chips"
+      "chips",
+      "hardware"
     ],
     "name": "GeForce RTX 5090",
     "nameAr": "جيفورس RTX 5090",
@@ -351,13 +435,19 @@ window.AI_CATALOG = [
       "Tensor Core",
       "GDDR7"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "dgx-spark",
+      "ryzen-ai"
+    ]
   },
   {
     "id": "amd-instinct",
     "cat": [
       "chips",
-      "companies"
+      "companies",
+      "hardware"
     ],
     "name": "AMD Instinct · MI350 Series",
     "nameAr": "AMD Instinct · سلسلة MI350",
@@ -375,12 +465,18 @@ window.AI_CATALOG = [
       "data center",
       "مسرّع"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "ryzen-ai",
+      "dgx-spark"
+    ]
   },
   {
     "id": "apple-neural-engine",
     "cat": [
-      "chips"
+      "chips",
+      "hardware"
     ],
     "name": "Apple Neural Engine · M5",
     "nameAr": "محرك آبل العصبي · M5",
@@ -398,12 +494,17 @@ window.AI_CATALOG = [
       "on-device",
       "ماك"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "ryzen-ai"
+    ]
   },
   {
     "id": "google-tpu",
     "cat": [
-      "chips"
+      "chips",
+      "hardware"
     ],
     "name": "Google Cloud TPU",
     "nameAr": "وحدة TPU من جوجل",
@@ -421,7 +522,11 @@ window.AI_CATALOG = [
       "training",
       "مراكز البيانات"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "coral-usb"
+    ]
   },
   {
     "id": "openai",
@@ -631,8 +736,8 @@ window.AI_CATALOG = [
   {
     "id": "codex",
     "cat": [
-      "agents",
-      "tools"
+      "tools",
+      "coding"
     ],
     "name": "OpenAI Codex",
     "nameAr": "كودكس من OpenAI",
@@ -649,13 +754,23 @@ window.AI_CATALOG = [
       "tests",
       "برمجة"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [
+      "OpenAI Codex",
+      "DIY agents"
+    ],
+    "related": [
+      "claude-code",
+      "chatgpt-work",
+      "github-copilot",
+      "google-antigravity"
+    ]
   },
   {
     "id": "claude-code",
     "cat": [
-      "agents",
-      "tools"
+      "tools",
+      "coding"
     ],
     "name": "Claude Code",
     "nameAr": "كلود كود",
@@ -672,23 +787,33 @@ window.AI_CATALOG = [
       "tests",
       "وكيل برمجة"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [
+      "DIY agents",
+      "Anthropic coding agent"
+    ],
+    "related": [
+      "claude-cowork",
+      "codex",
+      "aider",
+      "cline"
+    ]
   },
   {
     "id": "cursor",
     "cat": [
-      "agents",
-      "tools"
+      "tools",
+      "coding"
     ],
-    "name": "Cursor Agent",
-    "nameAr": "وكيل كيرسر",
-    "summary": "An agent inside the Cursor editor for navigating a project and making changes across files. This is distinct from selecting an AI model in the editor.",
-    "summaryAr": "وكيل داخل محرّر Cursor للتنقل في المشروع وتنفيذ تغييرات عبر عدة ملفات. وهو مختلف عن اختيار اسم نموذج داخل المحرّر.",
+    "name": "Grok Build (formerly Cursor)",
+    "nameAr": "غروك بيلد (كيرسر سابقًا)",
+    "summary": "xAI’s coding product formerly known as Cursor. It is separate from the general Grok chatbot.",
+    "summaryAr": "منتج البرمجة من xAI، وكان يُعرف باسم كيرسر. وهو منفصل عن دردشة غروك العامة.",
     "example": "Give it an explicit scope such as “change only the chart view” and compare the resulting edits before accepting.",
     "exampleAr": "حدّد له النطاق مثل «عدّل مكوّن الرسم فقط»، ثم راجع التغييرات قبل قبولها.",
-    "url": "https://cursor.com/",
-    "sourceUrl": "https://docs.grok.com/build/agents-window/agent/overview",
-    "sourceLabel": "Cursor / SpaceXSI · Agent documentation",
+    "url": "https://grok.com/product/build",
+    "sourceUrl": "https://grok.com/news/cursor-is-now-grok-build",
+    "sourceLabel": "Grok · Cursor rename and product",
     "tags": [
       "Cursor",
       "IDE",
@@ -698,13 +823,23 @@ window.AI_CATALOG = [
     ],
     "updated": "2026-12-03",
     "notes": "The former Cursor Agent overview currently redirects to SpaceXSI’s agent documentation.",
-    "notesAr": "رابط توثيق Cursor Agent السابق يحوّل حاليًا إلى توثيق الوكلاء من SpaceXSI."
+    "notesAr": "رابط توثيق Cursor Agent السابق يحوّل حاليًا إلى توثيق الوكلاء من SpaceXSI.",
+    "aliases": [
+      "Cursor",
+      "Cursor Agent",
+      "Grok Build"
+    ],
+    "related": [
+      "grok",
+      "claude-code",
+      "codex"
+    ]
   },
   {
     "id": "github-copilot",
     "cat": [
-      "agents",
-      "tools"
+      "tools",
+      "coding"
     ],
     "name": "GitHub Copilot coding agent",
     "nameAr": "وكيل GitHub Copilot للبرمجة",
@@ -721,7 +856,14 @@ window.AI_CATALOG = [
       "issue",
       "طلبات الدمج"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [
+      "Copilot coding agent"
+    ],
+    "related": [
+      "codex",
+      "microsoft-copilot"
+    ]
   },
   {
     "id": "agent-skills",
@@ -976,7 +1118,12 @@ window.AI_CATALOG = [
       "offline",
       "تشغيل محلي"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "lm-studio",
+      "dgx-spark"
+    ]
   },
   {
     "id": "lm-studio",
@@ -999,7 +1146,12 @@ window.AI_CATALOG = [
       "offline",
       "محلي"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "aliases": [],
+    "related": [
+      "ollama",
+      "dgx-spark"
+    ]
   },
   {
     "id": "muse-image-video",

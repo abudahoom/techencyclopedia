@@ -1,10 +1,10 @@
 (() => {
   "use strict";
   const $=s=>document.querySelector(s);
-  const entries=Array.isArray(window.AI_CATALOG)?window.AI_CATALOG:[];
+  const entries=[...(window.AI_CATALOG||[]),...(window.AI_CATALOG_MORE||[])];
   const grid=$("#entries"), reader=$("#reading"), search=$("#search"), categories=$("#categories");
-  const groups=["all","chips","companies","models","tools","skills","plugins","transcribers","agents"];
-  const featured=["wispr-flow","chatgpt","claude","dot","muse-ai","consensus"];
+  const groups=["all","new","chatbots","agents","coding","builders","dictation","transcribers","tools","research","creative","hardware","chips","companies","models","skills","plugins"];
+  const featured=["claude","claude-cowork","gemini","chatgpt-work","dot","meta-ai","grok","claude-code","codex","muse-ai","wispr-flow","consensus","prompt-cowboy","chatgpt"];
   const legacyHashes = new Set(["library","tokens","transformers","training-inference","embeddings",
     "rag","consensus","papers","source-check","local-cloud","gpu-vram","quantization","open-weights",
     "model-cards","prompting","multimodal","evaluation","hallucinations","privacy"]);
@@ -15,11 +15,17 @@
     catalog:["Catalog","الدليل"],calculator:["Pricing & calculator","الأسعار والحاسبة"],
     eyebrow:["THE TECH ENCYCLOPEDIA / AI CATALOG","موسوعة التقنية / دليل الذكاء الاصطناعي"],
     heading:["Find the right AI","اختر أداة الذكاء الاصطناعي المناسبة"],
-    intro:["Browse chips, companies, models and tools. See what each one does, what it costs, and where to check.","تصفّح الشرائح والشركات والنماذج والأدوات. تعرّف على وظيفة كل خيار وتكلفته ومصدر المعلومات."],
-    searchLabel:["Search the catalog","ابحث في الدليل"],searchHint:["Search, e.g. Wispr Flow, Claude, or transcription","ابحث مثلًا عن Wispr Flow أو Claude أو التفريغ الصوتي"],
+    intro:["Find a chatbot to ask, an agent to delegate to, or a tool to build with. Every entry links to its maker.","ابحث عن مساعد للدردشة، أو وكيل تفوّض له المهام، أو أداة للبناء. تجد رابط المطوّر في كل إدخال."],
+    searchLabel:["Search the catalog","ابحث في الدليل"],searchHint:["Search Claude Cowork, Gemini, Prompt Cowboy…","ابحث مثلًا عن Claude Cowork أو Gemini أو Prompt Cowboy…"],
     all:["All","الكل"],chips:["Chip makers","مصنّعو الشرائح"],companies:["AI companies","شركات الذكاء الاصطناعي"],
     models:["Models","النماذج"],tools:["AI tools","الأدوات"],skills:["Skills","المهارات"],plugins:["Plugins","الإضافات"],
-    transcribers:["Transcribers","أدوات التفريغ"],agents:["Agents","الوكلاء"],
+    dictation:["Voice dictation","الإملاء الصوتي"],transcribers:["Transcription","التفريغ الصوتي"],agents:["Personal & work agents","وكلاء شخصيون وللعمل"],
+    new:["New entries","الإضافات الجديدة"],chatbots:["Chatbots","مساعدات الدردشة"],coding:["Coding agents","وكلاء البرمجة"],builders:["DIY agent builders","أدوات بناء الوكلاء"],
+    research:["Research","البحث"],creative:["Creative tools","أدوات إبداعية"],hardware:["AI hardware","عتاد الذكاء الاصطناعي"],
+    guideChat:["Chatbots: ask or brainstorm","الدردشة: اسأل أو ناقش الأفكار"],
+    guideAgent:["Personal agents: delegate a task","الوكلاء الشخصيون: فوّض مهمة"],
+    guideBuild:["Coding agents: build or fix software","وكلاء البرمجة: ابنِ البرامج أو أصلحها"],
+    related:["Compare with","قارن مع"],
     empty:["No matches. Try a product name or another category.","لا توجد نتائج. جرّب اسم منتج أو فئة أخرى."],
     missing:["Catalog data isn't available. Reload to try again.","بيانات الدليل غير متوفرة. أعد تحميل الصفحة."],
     resets:["Clear filters","مسح عوامل التصفية"],more:["Show more","عرض المزيد"],
@@ -44,6 +50,7 @@
   const t=k=>copy[k]?.[lang]||k;
   const local=(row,k)=>lang&&row[k+"Ar"]?row[k+"Ar"]:row[k];
   const cat=row=>(Array.isArray(row.cat)?row.cat:[row.cat]).filter(x=>groups.includes(x)&&x!=="all");
+  const inGroup=(row,id)=>id==="all"||id==="new"&&row.added===true||cat(row).includes(id);
   const lookup=id=>window.AI_PLAN_DETAILS?.[id]||{};
   const normalized=s=>String(s??"").normalize("NFKD").replace(/[\p{M}\u0640]/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const make=(tag,content,cls)=>{
@@ -72,8 +79,10 @@
     categories.replaceChildren(...groups.map(id=>{
       const b=make("button",undefined,"pill");
       b.type="button";b.dataset.category=id;
-      b.append(make("span",t(id)),make("span",number(id==="all"?entries.length:entries.filter(row=>cat(row).includes(id)).length),"tab-count"));
+      b.append(make("span",t(id)),make("span",number(id==="all"?entries.length:entries.filter(row=>inGroup(row,id)).length),"tab-count"));
       b.addEventListener("click",()=>{
+        const hash=id==="all"?"#catalog":"#category-"+id;
+        if(location.hash!==hash)history.replaceState(null,"",hash);
         active=id;max=24;paintSelection();display();
       });
       return b;
@@ -83,7 +92,7 @@
   function compare(a,b,query){
     function matchRank(row){
       if(!query)return 0;
-      const names=[row.name,row.nameAr,row.id].map(normalized);
+      const names=[row.name,row.nameAr,row.id,...(row.aliases||[])].map(normalized);
       return names.includes(query)?0:names.some(x=>x.startsWith(query))?1:2;
     }
     function rank(row){
@@ -109,8 +118,8 @@
   function display(){
     const terms=normalized(search.value).split(/\s+/).filter(Boolean);
     const found=entries.filter(row=>{
-      const haystack=normalized([row.id,row.name,row.nameAr,row.summary,row.summaryAr,row.example,row.exampleAr,...cat(row),...cat(row).map(t),...(Array.isArray(row.tags)?row.tags:[row.tags])].join(" "));
-      return (active==="all"||cat(row).includes(active))&&terms.every(term=>haystack.includes(term));
+      const haystack=normalized([row.id,row.name,row.nameAr,row.summary,row.summaryAr,row.example,row.exampleAr,...(row.aliases||[]),...cat(row),...cat(row).map(t),...(Array.isArray(row.tags)?row.tags:[row.tags])].join(" "));
+      return inGroup(row,active)&&terms.every(term=>haystack.includes(term));
     }).sort((a,b)=>compare(a,b,terms.join(" ")));
     $("#count").textContent=lang?number(found.length)+" نتيجة":found.length+" "+(found.length===1?"result":"results");
     $("#reset").hidden=active==="all"&&!terms.length;
@@ -130,6 +139,7 @@
   function makeReading(entry){
     const back=make("a",t("back"),"back");back.href="#catalog";
     const plan=lookup(entry.id);
+    if(active!=="all")back.href="#category-"+active;
     reader.replaceChildren(back,badges(entry),make("h1",local(entry,"name")),make("p",local(entry,"summary"),"intro-text"),makeFacts(entry));
     const capabilities=local(entry,"capabilities");
     if(Array.isArray(capabilities)&&capabilities.length){
@@ -148,11 +158,20 @@
     const references=make("div",undefined,"references");
     replaceOrAppend(references,
       makeLink(t("website"),entry.url,"source-btn"),
-      makeLink(entry.sourceLabel||t("documentation"),entry.sourceUrl,"source-btn"),
+      entry.sourceUrl!==entry.url?makeLink(entry.sourceLabel||t("documentation"),entry.sourceUrl,"source-btn"):null,
       makeLink(t("pricingSource"),plan.pricingUrl||entry.pricingUrl,"source-btn"),
       ...(entry.sources||[]).map(ref=>makeLink(local(ref,"label")||t("documentation"),ref.url,"source-btn"))
     );
     if(references.childElementCount)reader.append(references);
+    const related=(entry.related||[]).map(id=>entries.find(row=>row.id===id)).filter(Boolean);
+    if(related.length){
+      const box=make("section",null,"box");
+      const nav=make("div",null,"ai-related");
+      for(const row of related){
+        const a=make("a",local(row,"name"),"source-btn");a.href="#entry-"+row.id;nav.append(a);
+      }
+      box.append(make("h2",t("related")),nav);reader.append(box);
+    }
     const updated=plan.updated||entry.updated;
     if(updated)reader.append(make("p",t("checked")+": "+updated,"checked"));
   }
@@ -163,13 +182,17 @@
     if(!match&&legacyHashes.has(hash.slice(1))){
       leaving=true;location.replace(new URL("./legacy/"+hash,location.href));return;
     }
-    const row=match&&entries.find(x=>x.id===match[1]);
+    const category=hash.match(/^#category-([a-z-]+)$/)?.[1];
+    if(groups.includes(category)&&category!==active){active=category;max=24;paintSelection();display();}
+    if(hash==="#catalog"&&active!=="all"){active="all";max=24;paintSelection();display();}
+    const aliases={"grok-build":"cursor","gemini-notebook":"notebooklm","dots":"dot"};
+    const row=match&&entries.find(x=>x.id===(aliases[match[1]]||match[1]));
     reader.hidden=!row;$("#catalog").hidden=Boolean(row);
     document.title=(row?local(row,"name")+" · ":"")+t("brand");
     if(row){
       makeReading(row);
       if(scroll){reader.focus({preventScroll:true});reader.scrollIntoView();}
-    }else if(scroll&&hash==="#catalog"){
+    }else if(scroll&&(hash==="#catalog"||groups.includes(category))){
       $("#catalog").scrollIntoView();
     }
   }
@@ -200,7 +223,7 @@
   });
   $("#locale").addEventListener("click",()=>{lang=1-lang;memory("te-lang",lang?"ar":"en");language();});
   search.addEventListener("input",()=>{max=24;display();});
-  $("#reset").addEventListener("click",()=>{search.value="";active="all";max=24;paintSelection();display();search.focus();});
+  $("#reset").addEventListener("click",()=>{search.value="";active="all";if(location.hash.startsWith("#category-"))history.replaceState(null,"","#catalog");max=24;paintSelection();display();search.focus();});
   $("#more").addEventListener("click",()=>{max+=24;display();});
   document.addEventListener("keydown",e=>{
     if(e.key==="/"&&!e.altKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$("#catalog").hidden){e.preventDefault();search.focus();}

@@ -15,3 +15,9 @@
 [dir=rtl] .card .arrow{transform:scaleX(-1)}
 
 .utility-link>span[aria-hidden=true]{display:none}
+
+.ai-use-cases{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0}
+.ai-use-cases a{font-size:.9rem;font-weight:700;text-decoration:none}
+.ai-use-cases a:hover{text-decoration:underline}
+.pill[data-category=new]{color:var(--accent);border-color:var(--accent)}
+.ai-related{display:flex;flex-wrap:wrap;gap:6px}
