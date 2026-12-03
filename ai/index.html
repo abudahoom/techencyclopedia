@@ -1,50 +1,70 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A free, source-linked reference for studying AI models, hardware, research tools, and responsible use.">
-<meta name="color-scheme" content="light dark">
-<title>AI Encyclopedia</title>
-<link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="style.css">
-<script defer src="contents.js"></script>
-<script defer src="app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare AI chip makers, companies, models, tools, skills, plugins, transcribers and agents. Check prices, limits and primary sources.">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Encyclopedia</title>
+  <link rel="icon" href="../icon-192.png">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./pricing.css?v=2">
+  <link rel="stylesheet" href="./game-evidence.css?v=2">
+  <script defer src="./catalog.js?v=2"></script>
+  <script defer src="./app.js?v=2"></script>
+  <script defer src="./pricing.js?v=2"></script>
+  <script defer src="./game-evidence.js?v=2"></script>
 </head>
 <body>
-<a class="skip" href="#library" data-t="skip"></a>
+<a class="skip" href="#catalog" data-t="skip">Skip to catalog</a>
 <header class="top"><div class="bar">
-<a class="brand" href="./" aria-label="AI Encyclopedia">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 8.5h2l2.6 7m-6.6 0 2.6-7m-1.8 5h4.5M16.5 8.5v7M8 1v3m8-3v3M8 20v3m8-3v3M1 8h3m-3 8h3m16-8h3m-3 8h3"/></svg>
-<span data-t="brand">AI Encyclopedia</span></a>
-<nav class="suite" aria-label="Research apps">
-<a href="../" data-t="tech">Tech Encyclopedia</a>
-<a href="../firmindex/" data-t="firms">FirmIndex</a>
-</nav>
-<div class="tools">
-<button type="button" class="tool" id="locale" title="AR · Switch to Arabic" aria-label="Switch to Arabic">AR</button>
-<button type="button" class="tool" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14a8.5 8.5 0 1 1-10.5-10.5A8.5 8.5 0 0 0 20.5 14Z"/></svg></button>
-</div>
+  <a class="brand" href="./">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 8.5h2l2.6 7m-6.6 0 2.6-7m-1.8 5h4.5M16.5 8.5v7M8 1v3m8-3v3M8 20v3m8-3v3M1 8h3m-3 8h3m16-8h3m-3 8h3"/></svg>
+    <span data-t="brand">AI Encyclopedia</span>
+  </a>
+  <nav class="suite" aria-label="Research apps">
+    <a href="#catalog" data-t="catalog">Catalog</a>
+    <a href="#ai-pricing" data-t="calculator">Pricing &amp; calculator</a>
+    <a href="../firmindex/" data-t="firms">FirmIndex</a>
+    <a href="../" data-t="tech">Tech Encyclopedia</a>
+    <a href="./legacy/" data-t="previousEdition">Previous edition</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="tool" id="locale" title="AR · Switch to Arabic" aria-label="Switch to Arabic">AR</button>
+    <button type="button" class="tool" id="theme" title="Switch to dark mode" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M20.5 14a8.5 8.5 0 1 1-10.5-10.5A8.5 8.5 0 0 0 20.5 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g></svg></button>
+  </div>
 </div></header>
 <main class="wrap">
-<section class="hero"><div class="intro">
-<p class="eyebrow" data-t="eyebrow">THE TECH ENCYCLOPEDIA · SPECIAL EDITION</p>
-<h1 data-t="heading">AI Encyclopedia</h1>
-<p class="deck" data-t="intro">Understand what models do, how they run, and how to check their answers. Start with an idea or follow the evidence to its source.</p>
-<a class="hero-action" href="#library" data-t="browse">Browse the reference ↓</a>
-</div>
-<div class="outline" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid meet" fill="none"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#acd2ff" opacity=".24"/></pattern></defs><rect width="320" height="190" fill="url(#dots)"/><path d="M18 95h41l23-41h35m-58 41 23 42h35m84-83h35l22 41h45m-102 42h35l22-42M83 54l34 41m-34 42 34-42m84 0 35-41m-35 41 35 42" stroke="#71afff" stroke-width="1.4"/><rect x="117" y="35" width="84" height="120" rx="15" fill="#193859" stroke="#c7dfff" stroke-width="1.5"/><rect x="128" y="48" width="62" height="94" rx="9" stroke="#76adfb" stroke-width="1.2" stroke-dasharray="4 5"/><g fill="#bce4ff"><circle cx="18" cy="95" r="4"/><circle cx="59" cy="95" r="5"/><circle cx="83" cy="54" r="4"/><circle cx="83" cy="137" r="4"/><circle cx="236" cy="54" r="4"/><circle cx="236" cy="137" r="4"/><circle cx="258" cy="95" r="5"/><circle cx="303" cy="95" r="4"/></g><path d="M138 112l13-38 13 38m-21-12h16m14-26v38" stroke="#edf6ff" stroke-width="3" stroke-linecap="round"/></svg></div>
-</section>
-<section id="library" aria-labelledby="library-title">
-<header class="sectionhead"><div><p class="eyebrow" data-t="reference">REFERENCE LIBRARY</p><h2 id="library-title" data-t="library">Browse AI topics</h2></div><label class="search"><span class="visually-hidden" data-t="searchLabel">Search articles</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" autocomplete="off" placeholder="Search topics, e.g. Consensus"><kbd>/</kbd></label></header>
-<div class="categories" id="categories" aria-label="Topics"></div>
-<p id="count" class="count" role="status"></p>
-<div id="entries" class="entries"></div>
-</section>
-<section id="reading" hidden tabindex="-1" aria-label="Article"></section>
-<noscript>Turn on JavaScript to browse this static reference. <a href="contents.js">Read the source entries</a>.</noscript>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <div class="intro">
+        <p class="eyebrow" data-t="eyebrow">THE TECH ENCYCLOPEDIA / AI CATALOG</p>
+        <h1 id="catalog-title" data-t="heading">Find the right AI</h1>
+        <p class="deck" data-t="intro">Browse chips, companies, models and tools. See what each one does, what it costs, and where to check.</p>
+      </div>
+      <a class="utility-link" href="#ai-pricing"><span data-t="calculator">Pricing &amp; calculator</span></a>
+    </div>
+    <label class="search">
+      <span class="visually-hidden" data-t="searchLabel">Search the catalog</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+      <input id="search" type="search" autocomplete="off" placeholder="Search, e.g. Wispr Flow, Claude, or transcription">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="categories" id="categories" role="group" aria-label="Catalog categories"></div>
+    <div class="resultsbar"><p id="count" class="count" role="status"></p><button type="button" class="reset" id="reset" hidden data-t="reset">Clear filters</button></div>
+    <div id="entries" class="entries"></div>
+    <button type="button" id="more" class="more" hidden data-t="more">Show more</button>
+  </section>
+  <section id="reading" hidden tabindex="-1" aria-label="Catalog entry"></section>
+  <section class="pricing-section" id="ai-pricing" aria-label="AI pricing and game prompt estimator"></section>
+  <section id="ai-game-evidence" aria-labelledby="ai-game-evidence-title"></section>
+  <aside class="previous"><div><h2 data-t="learnTitle">Learn how AI works</h2><p data-t="learnDesc">Keep reading the original bilingual articles about local models, GPU memory, research and responsible use.</p></div><a href="./legacy/" data-t="legacy">Original AI Encyclopedia ↗</a></aside>
+  <noscript><p>Turn on JavaScript to search this static catalog. The <a href="./legacy/">previous edition</a> is still available.</p></noscript>
 </main>
-<footer class="wrap foot"><p data-t="foot">A free reference. No account, model, or paid API runs on this site.</p><a href="https://github.com/abudahoom/techencyclopedia" data-t="source">Source code</a></footer>
+<footer class="wrap foot">
+  <p data-t="foot">No account, tracking, or AI requests are required to browse.</p>
+  <a href="https://github.com/abudahoom/techencyclopedia" data-t="source">Source code</a>
+</footer>
 </body>
 </html>

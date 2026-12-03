@@ -1,0 +1,41 @@
+/* Supplement to AI Encyclopedia's shared theme. */
+.aip{--price-paper:var(--paper,#fff);--price-canvas:var(--canvas,#f3f6fa);--price-stroke:var(--stroke,#d7e0ec);--price-ink:var(--ink,#192b44);--price-muted:var(--muted,#536880);--price-accent:var(--accent,#175bc6);--price-wash:var(--wash,#eaf2ff);color:var(--price-ink);min-width:0}
+.aip-heading h2{margin:.35rem 0 .25rem;font-size:clamp(1.65rem,3.6vw,2.4rem);letter-spacing:-.035em;line-height:1.05}
+.aip-heading p{color:var(--price-muted);margin:0 0 1rem;max-width:78ch}
+.aip-flag{display:inline-flex;align-items:center;gap:.42rem;font-size:.72rem;letter-spacing:.085em;color:var(--price-accent);font-weight:780}
+.aip-calculator{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.95fr);gap:0;border:1px solid var(--price-stroke);border-radius:10px;background:var(--price-paper);overflow:hidden}
+.aip-controls,.aip-totals{padding:clamp(12px,2vw,22px);min-width:0}
+.aip-totals{background:var(--price-wash);border-inline-start:1px solid var(--price-stroke)}
+.aip-presets,.aip-sources{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.aip-presets button{background:var(--price-paper);border:1px solid var(--price-stroke);border-radius:6px;color:var(--price-ink);padding:.35rem .65rem}
+.aip-presets button[aria-pressed=true],.aip-presets button:hover{border-color:var(--price-accent);color:var(--price-accent);background:var(--price-wash)}
+.aip-help,.aip-field small{font-size:.83rem;color:var(--price-muted);line-height:1.35}
+.aip-help{margin:.45rem 0 .8rem}
+.aip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.72rem}
+.aip-wide{grid-column:1/-1}
+.aip-field{display:grid;gap:4px;align-content:start;min-width:0;font-size:.9rem;font-weight:675}
+.aip-field small{font-weight:400}
+.aip select,.aip input:not([type=checkbox]),.aip textarea{max-width:100%;width:100%;font:inherit;color:var(--price-ink);background:var(--price-paper);border:1px solid var(--price-stroke);border-radius:6px;padding:.42rem .55rem}
+.aip textarea{resize:vertical;min-height:7rem;font-weight:440}
+.aip-check{align-self:center;display:flex;align-items:start;gap:.35rem;font-size:.86rem;color:var(--price-muted)}
+.aip-check input{accent-color:var(--price-accent);margin-top:.25rem}
+.aip-total-label{margin:0;font-weight:740}
+.aip-totals output{font-size:clamp(1.55rem,4vw,2.6rem);color:var(--price-accent);font-weight:770;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;line-height:1.2;margin-top:.25rem}
+.aip-totals #aip-calc-line{margin:.2rem 0 .6rem;color:var(--price-muted)}
+.aip-table-wrap{overflow:auto;max-width:100%}
+.aip table{font-size:.84rem;width:100%;border-collapse:collapse}
+.aip th,.aip td{padding:.38rem .4rem;border-bottom:1px solid var(--price-stroke);vertical-align:top;text-align:start}
+.aip td small{display:block;color:var(--price-accent);font-weight:690}
+.aip-total-row{font-weight:750}
+.aip-method{padding:.55rem .78rem;border:1px solid var(--price-stroke);background:var(--price-paper);border-radius:8px;margin-top:.65rem;color:var(--price-muted);font-size:.9rem}
+.aip-method summary{cursor:pointer;font-weight:690;color:var(--price-accent)}
+.aip-plan-heading{margin-top:1.6rem}
+.aip-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:.65rem}
+.aip-plan{border:1px solid var(--price-stroke);border-radius:8px;background:var(--price-paper);padding:.76rem .86rem;display:flex;flex-direction:column;align-items:start;min-width:0}
+.aip-plan h3{margin:0;font-size:1.13rem}
+.aip-plan p{margin:.3rem 0 .55rem;color:var(--price-muted);line-height:1.4}
+.aip-plan .aip-price{color:var(--price-accent);font-weight:730}
+.aip-plan small{color:var(--price-muted);margin:.6rem 0 0}
+.aip-sources{margin-top:auto;font-size:.84rem}
+@media(max-width:760px){.aip-calculator{grid-template-columns:1fr}.aip-totals{border-inline-start:0;border-top:1px solid var(--price-stroke)}}
+@media(max-width:380px){.aip-grid{grid-template-columns:1fr}}

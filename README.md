@@ -5,7 +5,7 @@ One big, searchable page about tech: computer parts, laptops, phones, brands, ca
 - **Read it online:** https://abudahoom.github.io/techencyclopedia/
 - **PDF version:** [tech-encyclopedia.pdf](tech-encyclopedia.pdf)
 
-**Site features:** search with typo tolerance, 🎲 random entry, ⭐ bookmarks (saved in your browser), ⬇ PDF download, Arabic interface (ع button), dark mode, and offline use: on a phone, choose *Add to Home Screen* to install it like an app.
+**Site features:** search with typo tolerance, 🎲 random entry, ⭐ bookmarks (saved in your browser), ⬇ PDF download, English/Arabic interface (EN / AR), dark mode, and offline use: on a phone, choose *Add to Home Screen* to install it like an app.
 
 Photos are hot-linked from Wikimedia Commons, with a credit link under each one.
 
@@ -22,7 +22,8 @@ The repository's original code is MIT-licensed. Linked media and third-party dat
 
 ## Research apps
 
-- [FirmIndex](https://abudahoom.github.io/techencyclopedia/firmindex/): standalone company research. An open company profile puts sourced charts first and offers PDF, CSV, or ZIP export.
-- [AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/): dedicated learning and reference section.
+- [FirmIndex](https://abudahoom.github.io/techencyclopedia/firmindex/): standalone company research. Click anywhere on a company result to open it. The profile starts with sourced charts you can scrub with a pointer, tap, or explore with the arrow keys. For Wikipedia readership, switch from Monthly to Daily. Company profiles still export to PDF, CSV, or ZIP.
+- [AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/): browse or search chip makers, AI companies, models, tools, skills, plugins, transcribers, and agents. The pricing calculator estimates text model usage locally without sending prompts anywhere. First-party game showcases are linked separately from cost estimates.
+- [Previous AI Encyclopedia](https://abudahoom.github.io/techencyclopedia/ai/legacy/): the original articles and interface remain available alongside the current catalog. To back out a release for everyone, revert the relevant Git commit rather than overwriting the previous edition.
 - The original Tech Encyclopedia remains at the project root. Its full PDF is unchanged.
 - The font is [Adobe Source Sans 3](https://github.com/adobe-fonts/source-sans), distributed under the [SIL Open Font License](assets/OFL-source-sans-3.txt).
