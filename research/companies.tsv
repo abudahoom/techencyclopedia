@@ -38,4 +38,116 @@ samsung-sds	Samsung SDS	Samsung SDS Co., Ltd.	KR	Software & cloud	Public	1985	ht
 stc	stc Group	Saudi Telecom Company	SA	Networking	Public		https://www.stc.com.sa/	Saudi_Telecom_Company	Telecom,Internet
 elm	Elm	Elm Company	SA	Software & cloud	Public		https://www.elm.sa/en/Pages/default.aspx	Elm_(company)	Digital government services
 humain	HUMAIN	HUMAIN	SA	AI research	Private	2025	https://www.humain.ai/	Humain_(company)	AI infrastructure
-aramco-digital	Aramco Digital	Aramco Digital	SA	Software & cloud	Subsidiary		https://www.aramcodigital.com/	Aramco_Digital	Industrial digital services
+consensus	Consensus	Consensus NLP, Inc.	US	AI research tools	Private		https://consensus.app/home/about-us/		Consensus,Deep Search
+elicit	Elicit	Elicit Research PBC	US	AI research tools	Private		https://elicit.com/about-us	Elicit_(AI)	Elicit
+scite	scite	Scite Inc.	US	AI research tools	Subsidiary		https://scite.ai/about	Scite.ai	Smart Citations,scite Assistant
+perplexity	Perplexity	Perplexity AI, Inc.	US	AI research tools	Private	2022	https://www.perplexity.ai/	Perplexity_AI	Perplexity,Sonar
+hf	Hugging Face	Hugging Face, Inc.	US	AI developer tools	Private	2016	https://huggingface.co/huggingface	Hugging_Face	Hub,Transformers,Datasets
+deepmind	Google DeepMind	Google DeepMind	GB	AI research	Subsidiary		https://deepmind.google/about/	Google_DeepMind	Gemini,AlphaFold
+mistral	Mistral AI	Mistral AI	FR	AI research	Private	2023	https://mistral.ai/about/	Mistral_AI	Mistral models,Le Chat
+cohere	Cohere	Cohere Inc.	CA	AI research	Private	2019	https://cohere.com/about	Cohere	Command,Embed,Rerank
+deepseek	DeepSeek	DeepSeek	CN	AI research	Private	2023	https://www.deepseek.com/	DeepSeek	DeepSeek models,DeepSeek chat
+xai	xAI	xAI	US	AI research	Subsidiary	2023	https://x.ai/company	XAI_(company)	Grok
+ai21	AI21 Labs	AI21 Labs	IL	AI research	Private	2017	https://www.ai21.com/	AI21_Labs	Jamba
+reka	Reka AI	Reka AI	US	AI research	Private		https://www.reka.ai/	Reka_AI	Reka Core,Reka Flash
+aleph-alpha	Aleph Alpha	Aleph Alpha GmbH	DE	AI research	Private	2019	https://aleph-alpha.com/	Aleph_Alpha	PhariaAI
+stability	Stability AI	Stability AI Ltd	GB	Generative media	Private		https://stability.ai/about	Stability_AI	Stable Diffusion,Stable Audio
+midjourney	Midjourney	Midjourney, Inc.	US	Generative media	Private		https://www.midjourney.com/	Midjourney	Midjourney
+runway	Runway	Runway AI, Inc.	US	Generative media	Private	2018	https://runwayml.com/	Runway_(company)	Runway video models
+elevenlabs	ElevenLabs	ElevenLabs	US	Generative media	Private	2022	https://elevenlabs.io/about	ElevenLabs	Text to Speech,Voice Design
+suno	Suno	Suno, Inc.	US	Generative media	Private		https://suno.com/	Suno_AI	Suno music generation
+luma	Luma AI	Luma AI	US	Generative media	Private		https://lumalabs.ai/	Luma_AI	Dream Machine
+openevidence	OpenEvidence	OpenEvidence	US	AI research tools	Private		https://www.openevidence.com/	OpenEvidence	Medical literature search
+cursor	Cursor	Anysphere, Inc.	US	AI developer tools	Subsidiary		https://cursor.com/about	Cursor_(code_editor)	Cursor editor
+cognition	Cognition	Cognition AI, Inc.	US	AI developer tools	Private		https://cognition.ai/	Cognition_AI	Devin
+replit	Replit	Replit, Inc.	US	AI developer tools	Private		https://replit.com/about	Replit	Replit Agent,Cloud IDE
+lovable	Lovable	Lovable Labs	SE	AI developer tools	Private		https://lovable.dev/	Lovable_(company)	Lovable app builder
+together	Together AI	Together AI, Inc.	US	AI infrastructure	Private		https://www.together.ai/about	Together_AI	Together inference,Together training
+fireworks	Fireworks AI	Fireworks AI, Inc.	US	AI infrastructure	Private		https://fireworks.ai/about	Fireworks_AI	Inference APIs
+replicate	Replicate	Replicate, Inc.	US	AI infrastructure	Subsidiary		https://replicate.com/	Replicate_(company)	Model hosting,Inference API
+modal	Modal	Modal Labs, Inc.	US	AI infrastructure	Private		https://modal.com/	Modal_Labs	Serverless GPU compute
+coreweave	CoreWeave	CoreWeave, Inc.	US	AI infrastructure	Public		https://www.coreweave.com/about-us	CoreWeave	GPU cloud	CRWV	1769628
+nebius	Nebius	Nebius Group N.V.	NL	AI infrastructure	Public		https://nebius.com/	Nebius_Group	Nebius AI Cloud	NBIS	1513845
+cerebras	Cerebras	Cerebras Systems Inc.	US	AI infrastructure	Private	2016	https://www.cerebras.ai/about	Cerebras	Wafer-Scale Engine
+groq	Groq	Groq, Inc.	US	AI infrastructure	Private	2016	https://groq.com/about-us/	Groq	LPU,GroqCloud
+sambanova	SambaNova	SambaNova Systems, Inc.	US	AI infrastructure	Private	2017	https://sambanova.ai/	SambaNova_Systems	SambaCloud,DataScale
+tenstorrent	Tenstorrent	Tenstorrent Inc.	CA	Semiconductors	Private	2016	https://tenstorrent.com/	Tenstorrent	Wormhole,Blackhole,RISC-V IP
+graphcore	Graphcore	Graphcore Limited	GB	Semiconductors	Subsidiary	2016	https://www.graphcore.ai/	Graphcore	Intelligence Processing Unit
+d-matrix	d-Matrix	d-Matrix Corp.	US	Semiconductors	Private		https://www.d-matrix.ai/	D-Matrix	Corsair inference accelerator
+ambarella	Ambarella	Ambarella, Inc.	US	Semiconductors	Public		https://www.ambarella.com/	Ambarella_Inc.	Edge AI vision processors	AMBA	1280263
+marvell	Marvell	Marvell Technology, Inc.	US	Semiconductors	Public	1995	https://www.marvell.com/company.html	Marvell_Technology	Data center silicon,Ethernet PHYs	MRVL	1835632
+mediatek	MediaTek	MediaTek Inc.	TW	Semiconductors	Public	1997	https://www.mediatek.com/about	MediaTek	Dimensity,Kompanio
+stm	STMicroelectronics	STMicroelectronics N.V.	NL	Semiconductors	Public	1987	https://www.st.com/content/st_com/en/about/st_company_information.html	STMicroelectronics	STM32,Sensors	STM	932787
+nxp	NXP	NXP Semiconductors N.V.	NL	Semiconductors	Public	2006	https://www.nxp.com/company/about-nxp:ABOUTNXP	NXP_Semiconductors	i.MX,NFC chips	NXPI	1413447
+texas-instruments	Texas Instruments	Texas Instruments Incorporated	US	Semiconductors	Public		https://www.ti.com/about-ti/company.html	Texas_Instruments	Analog ICs,Microcontrollers	TXN	97476
+analog-devices	Analog Devices	Analog Devices, Inc.	US	Semiconductors	Public	1965	https://www.analog.com/en/company.html	Analog_Devices	Data converters,Power ICs	ADI	6281
+globalfoundries	GlobalFoundries	GlobalFoundries Inc.	US	Semiconductors	Public	2009	https://gf.com/about-us/	GlobalFoundries	Semiconductor foundry	GFS	1709048
+umc	UMC	United Microelectronics Corporation	TW	Semiconductors	Public	1980	https://www.umc.com/en/Static/company_overview	United_Microelectronics_Corporation	Semiconductor foundry	UMC	1033767
+sk-hynix	SK hynix	SK hynix Inc.	KR	Semiconductors	Public		https://www.skhynix.com/	SK_Hynix	HBM,DRAM,NAND
+kioxia	Kioxia	Kioxia Holdings Corporation	JP	Semiconductors	Public		https://www.kioxia-holdings.com/en-jp/about.html	Kioxia	NAND,SSDs
+sandisk	Sandisk	Sandisk Corporation	US	PC components	Public		https://www.sandisk.com/company/about-us	SanDisk	Memory cards,SSDs	SNDK	2023554
+western-digital	Western Digital	Western Digital Corporation	US	PC components	Public	1970	https://www.westerndigital.com/company	Western_Digital	Hard drives,Data center storage	WDC	106040
+seagate	Seagate	Seagate Technology Holdings plc	IE	PC components	Public	1979	https://www.seagate.com/company/	Seagate_Technology	Hard drives,Exos	STX	1137789
+kingston	Kingston	Kingston Technology Company, Inc.	US	PC components	Private	1987	https://www.kingston.com/en/company	Kingston_Technology	FURY memory,SSDs
+crucial	Crucial	Crucial (Micron consumer brand)	US	PC components	Subsidiary		https://www.crucial.com/about-us	Crucial_Technology	Memory,SSDs
+corsair	Corsair	Corsair Gaming, Inc.	US	PC components	Public	1994	https://www.corsair.com/us/en/s/about	Corsair_Gaming	Memory,Power supplies,Elgato	CRSR	1743759
+gskill	G.Skill	G.Skill International Enterprise Co., Ltd.	TW	PC components	Private		https://www.gskill.com/about	G.Skill	Trident Z,Ripjaws
+adata	ADATA	ADATA Technology Co., Ltd.	TW	PC components	Public		https://www.adata.com/en/about-adata/	ADATA	XPG,SSDs,Memory
+teamgroup	TEAMGROUP	Team Group Inc.	TW	PC components	Public		https://www.teamgroupinc.com/en/about/	Team_Group	T-FORCE,Memory,SSDs
+asus	ASUS	ASUSTeK Computer Inc.	TW	PC components	Public	1989	https://www.asus.com/about-asus/	Asus	ROG,Motherboards,Graphics cards
+msi	MSI	Micro-Star International Co., Ltd.	TW	PC components	Public	1986	https://www.msi.com/about	Micro-Star_International	Motherboards,Graphics cards,Laptops
+gigabyte	Gigabyte	Gigabyte Technology Co., Ltd.	TW	PC components	Public	1986	https://www.gigabyte.com/About	Gigabyte_Technology	AORUS,Motherboards,Graphics cards
+asrock	ASRock	ASRock Inc.	TW	PC components	Public	2002	https://www.asrock.com/general/about.asp	ASRock	Motherboards,Graphics cards
+sapphire	Sapphire Technology	Sapphire Technology Limited	HK	PC components	Private		https://www.sapphiretech.com/en	Sapphire_Technology	Radeon graphics cards
+zotac	ZOTAC	ZOTAC Technology Limited	HK	PC components	Private		https://www.zotac.com/page/about-us	Zotac	GeForce cards,Mini PCs
+pny	PNY	PNY Technologies, Inc.	US	PC components	Private		https://www.pny.com/company	PNY_Technologies	Graphics cards,SSDs
+noctua	Noctua	Noctua	AT	PC components	Private		https://noctua.at/en/about-noctua	Noctua_(company)	Fans,CPU coolers
+cooler-master	Cooler Master	Cooler Master Technology Inc.	TW	PC components	Private		https://www.coolermaster.com/en-global/	Cooler_Master	Cases,Coolers,Power supplies
+seasonic	Seasonic	Sea Sonic Electronics Co., Ltd.	TW	PC components	Public		https://seasonic.com/about-us/	Seasonic	Power supplies
+be-quiet	be quiet!	be quiet! (Listan brand)	DE	PC components	Subsidiary		https://www.bequiet.com/en/aboutus	Be_quiet!	Fans,Cases,Power supplies
+nzxt	NZXT	NZXT, Inc.	US	PC components	Private		https://nzxt.com/pages/about-us	NZXT	PC cases,CPU coolers
+lian-li	Lian Li	Lian Li Industrial Co., Ltd.	TW	PC components	Private		https://lian-li.com/about-us/	Lian_Li	PC cases,Fans
+fractal	Fractal Design	Fractal Gaming Group AB	SE	PC components	Public		https://www.fractal-design.com/about-fractal/	Fractal_Design	PC cases,Cooling
+thermaltake	Thermaltake	Thermaltake Technology Co., Ltd.	TW	PC components	Public		https://www.thermaltake.com/	Thermaltake	PC cases,Cooling,Power supplies
+supermicro	Supermicro	Super Micro Computer, Inc.	US	Enterprise hardware	Public	1993	https://www.supermicro.com/en/about	Supermicro	GPU servers,Server motherboards	SMCI	1375365
+framework	Framework	Framework Computer Inc.	US	Consumer hardware	Private		https://frame.work/about	Framework_Computer	Framework Laptop,Expansion cards
+acer	Acer	Acer Inc.	TW	Consumer hardware	Public	1976	https://www.acer.com/us-en/about	Acer_Inc.	Laptops,Monitors
+logitech	Logitech	Logitech International S.A.	CH	Consumer hardware	Public	1981	https://www.logitech.com/en-us/about.html	Logitech	Mice,Keyboards,Webcams	LOGI	1032975
+razer	Razer	Razer Inc.	SG	Consumer hardware	Private		https://www.razer.com/about-razer	Razer_Inc.	Blade laptops,Peripherals
+benq	BenQ	BenQ Corporation	TW	Consumer hardware	Private		https://www.benq.com/en-us/about-benq.html	BenQ	Monitors,Projectors
+lg-electronics	LG Electronics	LG Electronics Inc.	KR	Consumer hardware	Public		https://www.lg.com/global/company/about-lg/	LG_Electronics	OLED displays,Monitors,Appliances
+tp-link	TP-Link	TP-Link Systems Inc.	US	Networking	Private		https://www.tp-link.com/us/about-us/	TP-Link	Deco,Omada,Archer
+netgear	NETGEAR	NETGEAR, Inc.	US	Networking	Public	1996	https://www.netgear.com/about/	Netgear	Orbi,Nighthawk,Switches	NTGR	1122904
+mikrotik	MikroTik	Mikrotīkls SIA	LV	Networking	Private	1996	https://mikrotik.com/aboutus	MikroTik	RouterOS,RouterBOARD
+juniper	Juniper Networks	Juniper Networks, Inc.	US	Networking	Subsidiary	1996	https://www.juniper.net/us/en/company.html	Juniper_Networks	Junos,Mist
+arista	Arista Networks	Arista Networks, Inc.	US	Networking	Public		https://www.arista.com/en/company/company-overview	Arista_Networks	Cloud networking,EOS	ANET	1596532
+hpe	HPE	Hewlett Packard Enterprise Company	US	Enterprise hardware	Public	2015	https://www.hpe.com/us/en/about.html	Hewlett_Packard_Enterprise	ProLiant,GreenLake,Aruba	HPE	1645590
+synology	Synology	Synology Inc.	TW	Enterprise hardware	Private	2000	https://www.synology.com/en-us/company	Synology	DiskStation,DSM
+qnap	QNAP	QNAP Systems, Inc.	TW	Enterprise hardware	Private		https://www.qnap.com/en/about/con_show.php?op=showone&cid=1	QNAP_Systems,_Inc.	NAS,QTS,QuTS hero
+backblaze	Backblaze	Backblaze, Inc.	US	Software & cloud	Public	2007	https://www.backblaze.com/company/about	Backblaze	B2 Cloud Storage,Backup	BLZE	1462056
+digitalocean	DigitalOcean	DigitalOcean Holdings, Inc.	US	Software & cloud	Public		https://www.digitalocean.com/about	DigitalOcean	Droplets,Managed Databases	DOCN	1582961
+snowflake	Snowflake	Snowflake Inc.	US	Software & cloud	Public		https://www.snowflake.com/en/company/overview/	Snowflake_Inc.	Data Cloud,Cortex AI	SNOW	1640147
+databricks	Databricks	Databricks, Inc.	US	Software & cloud	Private	2013	https://www.databricks.com/company/about-us	Databricks	Lakehouse,Mosaic AI
+mongodb	MongoDB	MongoDB, Inc.	US	Developer tools	Public		https://www.mongodb.com/company	MongoDB_Inc.	MongoDB Atlas,MongoDB	MDB	1441816
+atlassian	Atlassian	Atlassian Corporation	US	Developer tools	Public	2002	https://www.atlassian.com/company	Atlassian	Jira,Confluence	TEAM	1650372
+servicenow	ServiceNow	ServiceNow, Inc.	US	Software & cloud	Public		https://www.servicenow.com/company.html	ServiceNow	Now Platform	NOW	1373715
+fastly	Fastly	Fastly, Inc.	US	Networking	Public		https://www.fastly.com/about	Fastly	CDN,Compute	FSLY	1517413
+akamai	Akamai	Akamai Technologies, Inc.	US	Networking	Public	1998	https://www.akamai.com/company	Akamai_Technologies	CDN,Cloud Computing	AKAM	1086222
+netflix	Netflix	Netflix, Inc.	US	Internet platforms	Public	1997	https://about.netflix.com/en	Netflix	Netflix streaming,Games	NFLX	1065280
+spotify	Spotify	Spotify Technology S.A.	SE	Internet platforms	Public	2006	https://newsroom.spotify.com/company-info/	Spotify	Music,Podcasts	SPOT	1639920
+shopify	Shopify	Shopify Inc.	CA	Internet platforms	Public		https://www.shopify.com/about	Shopify	Commerce platform,Shop Pay	SHOP	1594805
+alibaba	Alibaba Group	Alibaba Group Holding Limited	CN	Internet platforms	Public	1999	https://www.alibabagroup.com/en-US/about-alibaba	Alibaba_Group	Alibaba Cloud,Taobao	BABA	1577552
+tencent	Tencent	Tencent Holdings Limited	CN	Internet platforms	Public	1998	https://www.tencent.com/en-us/about.html	Tencent	WeChat,Tencent Cloud
+baidu	Baidu	Baidu, Inc.	CN	Internet platforms	Public	2000	https://ir.baidu.com/	Baidu	Search,ERNIE,Apollo	BIDU	1329099
+bytedance	ByteDance	ByteDance Ltd.	CN	Internet platforms	Private	2012	https://www.bytedance.com/en/	ByteDance	TikTok,CapCut
+xiaomi	Xiaomi	Xiaomi Corporation	CN	Consumer hardware	Public	2010	https://www.mi.com/global/about/	Xiaomi	Phones,Smart home
+nothing	Nothing	Nothing Technology Limited	GB	Consumer hardware	Private		https://nothing.tech/pages/about	Nothing_(company)	Nothing Phone,Nothing Ear
+valve	Valve	Valve Corporation	US	Games & platforms	Private	1996	https://www.valvesoftware.com/en/about	Valve_Corporation	Steam,Steam Deck
+epic	Epic Games	Epic Games, Inc.	US	Games & platforms	Private	1991	https://www.epicgames.com/site/en-US/about	Epic_Games	Unreal Engine,Fortnite
+ubisoft	Ubisoft	Ubisoft Entertainment S.A.	FR	Games & platforms	Public	1986	https://www.ubisoft.com/en-us/company/about-us	Ubisoft	Assassin’s Creed,Rainbow Six
+ea	Electronic Arts	Electronic Arts Inc.	US	Games & platforms	Public	1982	https://www.ea.com/about	Electronic_Arts	EA Sports FC,Battlefield	EA	712515
+take-two	Take-Two Interactive	Take-Two Interactive Software, Inc.	US	Games & platforms	Public	1993	https://www.take2games.com/about	Take-Two_Interactive	Rockstar Games,2K	TTWO	946581
+roblox	Roblox	Roblox Corporation	US	Games & platforms	Public	2004	https://corp.roblox.com/	Roblox_Corporation	Roblox,Roblox Studio	RBLX	1315098
+discord	Discord	Discord Inc.	US	Internet platforms	Private		https://discord.com/company	Discord	Discord voice and chat
+unity	Unity	Unity Software Inc.	US	Games & platforms	Public		https://unity.com/our-company	Unity_Technologies	Unity Engine,Game services	U	1810806
+bandai-namco	Bandai Namco	Bandai Namco Holdings Inc.	JP	Games & platforms	Public		https://www.bandainamco.co.jp/en/	Bandai_Namco_Holdings	Tekken,Gundam

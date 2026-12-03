@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Free, source-backed company research. Explore AI companies, PC hardware, technology, funding, and historical trends.">
+<title>FirmIndex | Company Research</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../research/research.css">
+<link rel="stylesheet" href="firmindex.css">
+<script defer src="export.js"></script>
+<script defer src="../research/research.js"></script>
+</head>
+<body class="firmindex-app">
+<a class="fx-skip" href="#research">Skip to company research</a>
+<header class="fx-bar">
+<div class="fx-bar-inner">
+<a class="fx-brand" href="#research" aria-label="FirmIndex home"><span class="fx-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V7l7-4 7 4v12M3 19h18M8 15h2m4 0h2m-8-4h2m4 0h2"/></svg></span><strong>FirmIndex</strong></a>
+<div class="fx-actions">
+<button type="button" id="fx-theme" aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11A8.8 8.8 0 1 0 20 15Z"/></svg></button>
+<button type="button" id="fx-language" aria-label="Switch between English and Arabic" title="EN / AR"><span data-code>EN</span><span class="fx-language-other" aria-hidden="true"> / AR</span></button>
+<button type="button" id="fx-export" aria-label="Export company report" title="Export PDF, CSV or ZIP" aria-expanded="false" aria-controls="fx-export-menu" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span data-copy="Export">Export</span></button>
+<div id="fx-export-menu" class="fx-pop" hidden>
+<button type="button" data-export="pdf" data-copy="Profile PDF">Profile PDF</button>
+<button type="button" data-export="csv" data-copy="Data CSV">Data CSV</button>
+<button type="button" data-export="zip" data-copy="Full company ZIP">Full company ZIP</button>
+</div>
+</div>
+</div>
+</header>
+<main id="research" class="fi" aria-label="Company research" tabindex="-1"><p class="fi-panel" role="status">Loading company data…</p></main>
+<footer class="fx-footer"><span>FirmIndex</span><a href="../" target="_blank" rel="noopener" data-copy="Tech Encyclopedia">Tech Encyclopedia</a><a href="../ai/" target="_blank" rel="noopener" data-copy="AI Encyclopedia">AI Encyclopedia</a><a href="https://github.com/abudahoom/techencyclopedia" data-copy="Source code">Source code</a><span id="fx-notice" role="status" aria-live="polite"></span></footer>
+</body>
+</html>

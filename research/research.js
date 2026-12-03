@@ -2,15 +2,20 @@
   'use strict';
   const root = document.querySelector('#research');
   if (!root) return;
+  const standalone = document.body.classList.contains('firmindex-app');
+  const dataPath = standalone ? '../research/' : 'research/';
   const $ = (selector, parent=root) => parent.querySelector(selector);
   const h = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const href = url => /^https:\/\/[^ ]+$/i.test(url || '') ? h(url) : null;
   const link = (url, title) => href(url) ? '<a href="'+href(url)+'" target="_blank" rel="noopener noreferrer">'+h(title)+'</a>' : h(title);
   const country = {US:'United States',SA:'Saudi Arabia',CN:'China',TW:'Taiwan',KR:'South Korea',GB:'United Kingdom',NL:'Netherlands',JP:'Japan'};
+  const regionNames = new Intl.DisplayNames(['en'],{type:'region'});
   const missing = 'Not publicly available in this catalog';
   const compact = Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
   const integer = Intl.NumberFormat('en');
   const usd = v => '$'+Intl.NumberFormat('en',{maximumFractionDigits:3}).format(v)+'B';
+  const revenueUnit = c => /^[A-Z]{3}$/.test(c.revenueCurrency||'') ? c.revenueCurrency : 'USD';
+  const revenueValue = (c,v)=>revenueUnit(c)==='USD'?usd(v):revenueUnit(c)+' '+Intl.NumberFormat('en',{maximumFractionDigits:2}).format(v)+'B';
   const slug = id => /^[a-z0-9-]+$/.test(id) ? id : '';
   const norm = v => String(v ?? '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const rangeOptions = [['3','3M'],['6','6M'],['12','1Y'],['24','2Y'],['max','Max'],['min','Min'],['custom','Custom']];
@@ -18,7 +23,7 @@
   let catalog=[], byId=new Map(), pageviews={}, cohort=[], loaded=false, failed=false, saved=new Set();
   try {saved=new Set(JSON.parse(localStorage.getItem('fi-saved') || '[]'));} catch {}
   function save() {try{localStorage.setItem('fi-saved',JSON.stringify([...saved]));}catch{}}
-  const isResearch = () => location.hash==='#research' || /^#company-[a-z0-9-]+$/.test(location.hash);
+  const isResearch = () => standalone || location.hash==='#research' || /^#company-[a-z0-9-]+$/.test(location.hash);
   function route(initial=false) {
     const show=isResearch(), was=!root.hidden;
     root.hidden=!show;
@@ -26,9 +31,10 @@
     document.querySelectorAll('[data-fi-nav]').forEach(a=>{ if(show) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     if (!show) { if (was && !initial) {const dest = document.getElementById(location.hash.slice(1)); if(dest) requestAnimationFrame(()=>dest.scrollIntoView());} return; }
     const company=location.hash.startsWith('#company-')?location.hash.slice(9):null;
-    if(state.company!==company){state.company=company;state.tab='overview';state.range='12';state.from='';state.to='';}
+    if(state.company!==company){state.company=company;state.tab='overview';state.range='12';state.from='';state.to='';state.series='';}
     render();
     if(!initial) window.scrollTo({top:0,behavior:'instant'});
+    if(standalone){const button=document.getElementById('fx-export');if(button)button.disabled=!byId.has(state.company);}
   }
   function distance1(a,b) {
     if(Math.abs(a.length-b.length)>1) return false;
@@ -97,17 +103,17 @@
     else list.sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name));
     const results=$('#fi-results');
     $('#fi-count').textContent=list.length+' of '+catalog.length+' profiles'+(state.savedOnly?' · saved only':'');
-    results.innerHTML=list.length?list.map(([,c])=>'<article class="fi-result"><div class="fi-tags"><span class="fi-badge">'+h(c.sector)+'</span><span class="fi-badge">'+h(c.ownership)+'</span></div><h3><a href="#company-'+c.id+'">'+h(c.name)+'</a></h3><p class="fi-muted">'+h(c.country)+(c.ticker?' · '+h(c.ticker):'')+'</p><p>'+h(c.summary||c.products.join(' · '))+'</p></article>').join(''):'<p class="fi-panel">No companies match. Try another name, ticker, or filter.</p>';
+    results.innerHTML=list.length?list.map(([,c])=>'<article class="fi-result fx-hover"><div class="fi-tags"><span class="fi-badge">'+h(c.sector)+'</span><span class="fi-badge">'+h(c.ownership)+'</span></div><div class="fx-result-title">'+(standalone?'<span class="fx-result-mark" aria-hidden="true">'+h(stamp(c))+'</span>':'')+'<h3><a href="#company-'+c.id+'">'+h(c.name)+'</a></h3></div><p class="fi-muted">'+h(c.country)+(c.ticker?' · '+h(c.ticker):'')+'</p><p>'+h(c.summary||c.products.join(' · '))+'</p></article>').join(''):'<p class="fi-panel">No companies match. Try another name, ticker, or filter.</p>';
   }
-  function headLinks(){return '<nav class="fi-header-links" aria-label="Research navigation"><a href="#cover">Encyclopedia home</a><a href="#toc">Encyclopedia topics</a><a href="#research">Company directory</a><a href="https://github.com/abudahoom/techencyclopedia">Open source on GitHub</a></nav>';}
+  function headLinks(){if(standalone) return '<nav class="fi-header-links fx-breadcrumbs" aria-label="Research navigation"><a href="#research">'+h(tr('Company directory'))+'</a>'+(state.company?'<span aria-hidden="true">›</span><span>'+h(byId.get(state.company)?.name||'Profile')+'</span>':'')+'<div class="fx-workspace"><span>'+h(tr('Split screen'))+'</span><a href="../" target="_blank" rel="noopener">'+h(tr('Tech Encyclopedia'))+'</a><a href="../ai/" target="_blank" rel="noopener">'+h(tr('AI Encyclopedia'))+'</a></div></nav>';return '<nav class="fi-header-links" aria-label="Research navigation"><a href="#cover">Encyclopedia home</a><a href="#toc">Encyclopedia topics</a><a href="#research">Company directory</a><a href="https://github.com/abudahoom/techencyclopedia">Open source on GitHub</a></nav>';}
   function directory() {
-    root.innerHTML=headLinks()+'<div class="fi-hero"><p class="fi-kicker">The Tech Encyclopedia / Company research</p><h1>FirmIndex</h1><p>Research companies, people, funding, and technology. Compare public signals and open the sources behind the numbers. Free, open source, and no account needed.</p></div><div class="fi-tool"><div class="fi-tools"><input type="search" id="fi-query" aria-label="Search companies, people, and tickers" placeholder="Search companies, people, and tickers…" value="'+h(state.query)+'"><button type="button" id="fi-toggle" aria-expanded="'+state.advanced+'" aria-controls="fi-advanced">Advanced filters</button><button type="button" id="fi-saved" aria-pressed="'+state.savedOnly+'">Saved ('+saved.size+')</button></div><div id="fi-advanced" class="fi-filter-grid"'+(state.advanced?'':' hidden')+'><label>Country<select data-filter="country"><option value="">All countries</option>'+pickOptions([...new Set(catalog.map(c=>c.country))].sort(),state.country)+'</select></label><label>Industry<select data-filter="sector"><option value="">All industries</option>'+pickOptions([...new Set(catalog.map(c=>c.sector))].sort(),state.sector)+'</select></label><label>Ownership<select data-filter="ownership"><option value="">Any ownership</option>'+pickOptions(['Public','Private','Subsidiary'],state.ownership)+'</select></label><label>Sort by<select data-filter="sort"><option value="name"'+(state.sort==='name'?' selected':'')+'>Relevance / name</option><option value="attention"'+(state.sort==='attention'?' selected':'')+'>Research attention</option></select></label><label>Founded from<input type="number" min="1700" max="2100" data-filter="minFounded" value="'+h(state.minFounded)+'"></label><label>Founded to<input type="number" min="1700" max="2100" data-filter="maxFounded" value="'+h(state.maxFounded)+'"></label><button type="button" id="fi-reset">Reset filters</button></div></div><p id="fi-count" class="fi-muted" aria-live="polite"></p><div id="fi-results" class="fi-list"></div>';
+    root.innerHTML=headLinks()+'<div class="fi-hero"><p class="fi-kicker">'+(standalone?'Independent company research':'The Tech Encyclopedia / Company research')+'</p><h1>FirmIndex</h1><p>Research companies, people, funding, and technology. Compare public signals and open the sources behind the numbers. Free, open source, and no account needed.</p></div><div class="fi-tool"><div class="fi-tools"><input type="search" id="fi-query" aria-label="Search companies, people, and tickers" placeholder="Search companies, people, and tickers…" value="'+h(state.query)+'"><button type="button" id="fi-toggle" aria-expanded="'+state.advanced+'" aria-controls="fi-advanced">Advanced filters</button><button type="button" id="fi-saved" aria-pressed="'+state.savedOnly+'">Saved ('+saved.size+')</button></div><div id="fi-advanced" class="fi-filter-grid"'+(state.advanced?'':' hidden')+'><label>Country<select data-filter="country"><option value="">All countries</option>'+pickOptions([...new Set(catalog.map(c=>c.country))].sort(),state.country)+'</select></label><label>Industry<select data-filter="sector"><option value="">All industries</option>'+pickOptions([...new Set(catalog.map(c=>c.sector))].sort(),state.sector)+'</select></label><label>Ownership<select data-filter="ownership"><option value="">Any ownership</option>'+pickOptions(['Public','Private','Subsidiary'],state.ownership)+'</select></label><label>Sort by<select data-filter="sort"><option value="name"'+(state.sort==='name'?' selected':'')+'>Relevance / name</option><option value="attention"'+(state.sort==='attention'?' selected':'')+'>Research attention</option></select></label><label>Founded from<input type="number" min="1700" max="2100" data-filter="minFounded" value="'+h(state.minFounded)+'"></label><label>Founded to<input type="number" min="1700" max="2100" data-filter="maxFounded" value="'+h(state.maxFounded)+'"></label><button type="button" id="fi-reset">Reset filters</button></div></div><div class="fx-dir-note"><p id="fi-count" class="fi-muted" aria-live="polite"></p>'+(standalone?'<nav class="fx-quick" aria-label="Featured companies">'+[['consensus','Consensus'],['openai','OpenAI'],['nvidia','NVIDIA'],['amazon','Amazon'],['sony','Sony']].filter(x=>byId.has(x[0])).map(x=>'<a href="#company-'+x[0]+'">'+x[1]+'</a>').join('')+'</nav>':'')+'</div><div id="fi-results" class="fi-list"></div>';
     $('#fi-query').addEventListener('input',e=>{state.query=e.target.value;resultHTML();});
     $('#fi-toggle').onclick=e=>{state.advanced=!state.advanced;$('#fi-advanced').hidden=!state.advanced;e.currentTarget.setAttribute('aria-expanded',state.advanced);};
     $('#fi-saved').onclick=e=>{state.savedOnly=!state.savedOnly;e.currentTarget.setAttribute('aria-pressed',state.savedOnly);resultHTML();};
     root.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('change',e=>{state[e.target.dataset.filter]=e.target.value;resultHTML();}));
     $('#fi-reset').onclick=()=>{Object.assign(state,{country:'',sector:'',ownership:'',minFounded:'',maxFounded:'',sort:'name',savedOnly:false,query:''});directory();$('#fi-query').focus();};
-    resultHTML();
+    resultHTML();translate(root);
   }
   function fmtDate(s) {return s?.slice(0,7)||'—';}
   function dates(c){
@@ -128,10 +134,139 @@
     const chart=data.map((p,i)=>[times[0]===times.at(-1)?(x0+x1)/2:x0+(x1-x0)*(times[i]-times[0])/(times.at(-1)-times[0]),y(p[1])]);
     return '<svg class="fi-chart" role="img" aria-label="'+h(title)+'" viewBox="0 0 '+W+' '+H+'">'+[0,.5,1].map(t=>'<line x1="'+x0+'" x2="'+x1+'" y1="'+(y(low+(ceiling-low)*t))+'" y2="'+(y(low+(ceiling-low)*t))+'"></line><text x="'+(x0-5)+'" y="'+(y(low+(ceiling-low)*t)+4)+'" text-anchor="end">'+h(formatter(low+(ceiling-low)*t))+'</text>').join('')+'<polyline class="fi-path" points="'+chart.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')+'"></polyline>'+chart.map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4"><title>'+h(data[i][0]+': '+formatter(data[i][1]))+'</title></circle>').join('')+'<text x="'+x0+'" y="169">'+fmtDate(data[0][0])+'</text><text x="'+x1+'" y="169" text-anchor="end">'+fmtDate(data.at(-1)[0])+'</text></svg><details><summary>View exact data ('+data.length+')</summary>'+table(['Date','Value'],data.map(x=>[h(x[0]),h(formatter(x[1]))]))+'</details>';
   }
-  function rangeControls(){
-    return '<div class="fi-controls" role="group" aria-label="Chart date range">'+rangeOptions.map(([id,name])=>'<button type="button" data-range="'+id+'" aria-pressed="'+(id===state.range)+'">'+name+'</button>').join('')+'</div><div id="fi-custom" class="fi-controls"'+(state.range==='custom'?'':' hidden')+'><label>From <input type="date" id="fi-from" value="'+h(state.from)+'"></label><label>To <input type="date" id="fi-to" value="'+h(state.to)+'"></label><button type="button" id="fi-apply">Apply dates</button> <span id="fi-range-error" role="status"></span></div>';
+  function rangeControls(prefix='fi'){
+    return '<div class="fi-controls" role="group" aria-label="Chart date range">'+rangeOptions.map(([id,name])=>'<button type="button" data-range="'+id+'" aria-pressed="'+(id===state.range)+'">'+name+'</button>').join('')+'</div><div id="'+prefix+'-custom" class="fi-controls"'+(state.range==='custom'?'':' hidden')+'><label>From <input type="date" id="'+prefix+'-from" value="'+h(state.from)+'"></label><label>To <input type="date" id="'+prefix+'-to" value="'+h(state.to)+'"></label><button type="button" id="'+prefix+'-apply">Apply dates</button> <span id="'+prefix+'-range-error" role="status"></span></div>';
+  }
+  function stamp(c) {
+    return (c.ticker || c.name.split(/[\s-]+/).slice(0,2).map(s=>s[0]).join('') || 'FI').slice(0,4).toUpperCase();
+  }
+  const labels = {
+    'Company directory':'دليل الشركات','Company performance':'أداء الشركة','Company details':'بيانات الشركة','Funding':'التمويل','Revenue':'الإيرادات','Heat':'الاهتمام','Rank':'الترتيب','Overview':'نظرة عامة','Financials':'البيانات المالية','People':'الأشخاص','Technology':'التقنية','Sources':'المصادر','Export':'تصدير','Profile PDF':'ملف الشركة PDF','Data CSV':'البيانات CSV','Full company ZIP':'ملف الشركة الكامل ZIP','Source code':'الشيفرة المصدرية','Tech Encyclopedia':'موسوعة التقنية','AI Encyclopedia':'موسوعة الذكاء الاصطناعي','Split screen':'تقسيم الشاشة','Related organizations':'شركات مرتبطة','Public':'عامة','Private':'خاصة','Subsidiary':'شركة تابعة','Advanced filters':'فلاتر متقدمة','Country':'الدولة','Industry':'القطاع','Ownership':'الملكية','Sort by':'ترتيب حسب','Founded from':'التأسيس من','Founded to':'التأسيس إلى','Reset filters':'إعادة ضبط الفلاتر','Official website':'الموقع الرسمي','Annual revenue growth':'نمو الإيرادات السنوية','FirmIndex Rank':'ترتيب FirmIndex','Heat Score':'مؤشر الاهتمام','Disclosed funding':'التمويل المعلن','Reported valuation':'التقييم المعلن','Employees':'الموظفون','Key people':'الشخصيات الرئيسية','Sources and methodology':'المصادر والمنهجية','View source':'عرض المصدر','No observations in this range.':'لا توجد بيانات في هذا النطاق.','Products and website':'المنتجات والموقع','Financial history':'السجل المالي','All indexed funding rounds':'جولات التمويل المفهرسة','People and leadership':'الأشخاص والقيادة','Board, advisors, and employees':'مجلس الإدارة والمستشارون والموظفون','Website and product timeline':'تاريخ الموقع والمنتجات','Research interest':'الاهتمام البحثي','How metrics work':'كيفية احتساب المؤشرات','Search companies, people, and tickers…':'ابحث عن الشركات والأشخاص ورموز التداول…','All industries':'كل القطاعات','All countries':'كل الدول','Any ownership':'كل أنواع الملكية','Compare sourced company metrics across time.':'قارن مؤشرات الشركات عبر الزمن من مصادر موثوقة.','★ Saved':'★ محفوظ','☆ Save company':'☆ احفظ الشركة'
+  };
+  const currentLang=()=>document.documentElement.lang==='ar'?'ar':'en';
+  const tr=t=>currentLang()==='ar'?(labels[t]||t):t;
+  function translate(parent) {
+    if(!standalone||currentLang()!=='ar')return;
+    const walker=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT);
+    for(let n=walker.nextNode();n;n=walker.nextNode()){
+      const t=n.nodeValue.trim();if(labels[t])n.nodeValue=n.nodeValue.replace(t,labels[t]);
+    }
+    parent.querySelectorAll('[placeholder]').forEach(e=>{e.placeholder=tr(e.placeholder);});
+  }
+  function actionBar() {
+    if(!standalone)return;
+    const lang=document.getElementById('fx-language'), theme=document.getElementById('fx-theme');
+    const exportButton=document.getElementById('fx-export'), menu=document.getElementById('fx-export-menu');
+    const notice=document.getElementById('fx-notice');
+    const store=(key,value)=>{try{ if(value!==undefined)localStorage.setItem(key,value); else return localStorage.getItem(key); }catch{} };
+    const skin=()=>{const dark=document.documentElement.dataset.theme==='dark';theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');theme.title=dark?'Light mode':'Dark mode';theme.querySelector('path').setAttribute('d',dark?'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19m11-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z':'M20 15a8 8 0 0 1-11-11A8.8 8.8 0 1 0 20 15Z');};
+    document.documentElement.dataset.theme=store('te-theme')||'light';skin();
+    theme.onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';store('te-theme',document.documentElement.dataset.theme);skin();};
+    function setLang(code){
+      document.documentElement.lang=code; document.documentElement.dir=code==='ar'?'rtl':'ltr';
+      lang.querySelector('[data-code]').textContent=code.toUpperCase();
+      lang.querySelector('.fx-language-other').textContent=code==='ar'?' / EN':' / AR';
+      document.querySelectorAll('[data-copy]').forEach(el=>{el.textContent=tr(el.dataset.copy);});
+    }
+    setLang(store('te-lang')==='ar'?'ar':'en');
+    lang.onclick=()=>{const next=currentLang()==='ar'?'en':'ar';setLang(next);store('te-lang',next);render();lang.focus();};
+    function closeExport(){menu.hidden=true;exportButton.setAttribute('aria-expanded','false');}
+    exportButton.onclick=()=>{menu.hidden=!menu.hidden;exportButton.setAttribute('aria-expanded',!menu.hidden);if(!menu.hidden)menu.querySelector('button')?.focus();};
+    document.addEventListener('click',e=>{if(!e.target.closest('.fx-actions'))closeExport();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){closeExport();exportButton.focus();}});
+    menu.querySelectorAll('button').forEach(el=>{el.onclick=async()=>{
+      const c=byId.get(state.company);closeExport();exportButton.focus();if(!c)return;
+      try {
+        if(!window.FirmIndexExport)throw Error('Export helper failed to load.');
+        const m=comparison(c);const sources=[[c.website,'Company profile'],[c.parentSource,'Ownership'],[c.employeeSource,'Headcount'],[c.revenueSource,'Revenue'],[pageviews[c.id]?.source,'Wikimedia readership'+(pageviews[c.id]?.article?' · '+pageviews[c.id].article.replaceAll('_',' '):'')],...(c.people||[]).map(p=>[p[2],p[0]]),...(c.funding||[]).map(row=>[row[5],row[0]+' '+row[1]]),...Object.entries(c.revenueSources||{}).map(([date,u])=>[u,date+' revenue filing'])].filter(x=>x[0]).map(x=>[x[1],x[0]]);
+        await window.FirmIndexExport.download(el.dataset.export,{
+          id:c.id,name:c.name,description:c.summary||c.about||c.sector,
+          fields:[['Legal name',c.legal],['Country',c.country],['Sector',c.sector],['Ownership',c.ownership],['Founded',c.founded||'Not indexed'],['Ticker',c.ticker||'Not listed'],['Headcount',c.employees||'Not indexed'],['Products',c.products.join(', ')]],
+          metrics:[['Annual revenue growth',m.growth==null?'Not indexed':m.growth.toFixed(1)+'%'],['Research attention rank',m.rank==null?'Not indexed':'#'+m.rank],['Heat Score',m.heat==null?'Not indexed':m.heat+'/100']],
+          people:c.people||[],funding:c.funding||[],revenue:(c.revenue||[]).map(r=>[r[0],r[1],c.revenueSources?.[r[0]]||c.revenueSource]),revenueCurrency:revenueUnit(c),attention:viewSeries(c.id).map(r=>[r[0],r[1],pageviews[c.id]?.source]),sources,
+        });
+        notice.textContent=currentLang()==='ar'?'بدأ التنزيل.':'Download started.';
+      }catch(ex){notice.textContent=currentLang()==='ar'?'تعذر إنشاء التنزيل.':ex.message||'Could not create download.';}
+      setTimeout(()=>{notice.textContent='';},5500);
+    };});
+    root.addEventListener('pointermove',e=>{
+      const card=e.target.closest('.fx-hover');if(!card||e.pointerType==='touch')return;
+      const r=card.getBoundingClientRect();card.style.setProperty('--mx',e.clientX-r.left+'px');card.style.setProperty('--my',e.clientY-r.top+'px');
+    },{passive:true});
+    root.addEventListener('pointerout',e=>{
+      const card=e.target.closest('.fx-hover');if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty('--mx');card.style.removeProperty('--my');}
+    },{passive:true});
+    root.addEventListener('click',e=>{
+      const button=e.target.closest('.fx-metric');if(!button)return;
+      const on=button.getAttribute('aria-expanded')==='true';root.querySelectorAll('.fx-metric').forEach(b=>b.setAttribute('aria-expanded','false'));button.setAttribute('aria-expanded',!on);
+    });
+  }
+  function graph(c) {
+    const el=$('#fx-chart'); if(!el)return;
+    const [from,to]=dates(c);
+    const allowed=row=>(!from||row[0]>=from)&&(!to||row[0]<=to);
+    const view=viewSeries(c.id);
+    const choices=[
+      ['attention','Wikipedia reads',view,compact.format,pageviews[c.id]?.source],
+      ['heat','Heat',view.map(x=>[x[0],heat(x[1])]),integer.format,pageviews[c.id]?.source],
+      ['rank','Rank',view.map(x=>[x[0],rankAt(c.id,x[0])]).filter(x=>x[1]!=null),n=>'#'+Math.round(n),pageviews[c.id]?.source,true],
+      ['revenue','Revenue',c.revenue||[],n=>revenueValue(c,n),c.revenueSource],
+      ['funding','Funding',(c.funding||[]).map(x=>[x[0],x[2]]),usd,c.funding?.at(-1)?.[5]],
+    ].filter(x=>x[2].length);
+    const choice=choices.find(x=>x[0]===state.series)||choices[0];
+    if(choice)state.series=choice[0];
+    const article=pageviews[c.id]?.article?.replaceAll('_',' ');
+    const caption={attention:(article?'English Wikipedia: '+article+'. ':'')+'Article reads, not visits to the company’s website.',heat:'Public-interest score derived from Wikipedia readership'+(article?' of '+article: '')+'.',rank:'Rank among equally covered companies. Smaller is better.',revenue:'Reported annual revenue in '+revenueUnit(c)+' (billions).',funding:'Amounts in indexed public funding announcements, in USD.'};
+    const chosen=choice?.[2].filter(allowed);
+    el.innerHTML='<div class="fx-chart-title"><h2>Company performance</h2><span class="fi-badge">'+h(choice?tr(choice[1]):'Source-backed data')+'</span></div>'+
+      '<div class="fx-series" role="group" aria-label="Metric">'+choices.map(x=>'<button type="button" data-series="'+x[0]+'" aria-pressed="'+(choice&&x[0]===choice[0])+'">'+h(tr(x[1]))+'</button>').join('')+'</div>'+
+      (choice?rangeControls('chart')+plot(chosen,choice[1]+' over time',choice[3],choice[5])+'<p class="fx-range-meta">'+h(caption[choice[0]])+' '+(choice[0]==='funding'?'<button type="button" data-jump-tab="financials">'+h(tr('Sources'))+'</button>':choice[4]?link(choice[4],tr('View source')):'')+'</p>':
+      '<p class="fi-muted">No source-backed time series is indexed yet. The profile and source links are still available below.</p>');
+    el.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>{
+      state.series=b.dataset.series;
+      if(state.range!=='custom')state.range=['funding','revenue'].includes(state.series)?'max':'12';
+      graph(c);$('#fx-chart [data-series="'+state.series+'"]')?.focus({preventScroll:true});
+    });
+    el.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{state.range=b.dataset.range;graph(c);$('#fx-chart [data-range="'+state.range+'"]')?.focus({preventScroll:true});});
+    const apply=$('#chart-apply',el);
+    if(apply)apply.onclick=()=>{
+      const f=$('#chart-from',el).value,t=$('#chart-to',el).value;
+      if(f&&t&&f>t){$('#chart-range-error',el).textContent='End date must be after start date.';return;}
+      state.from=f;state.to=t;graph(c);$('#chart-apply')?.focus({preventScroll:true});
+    };
+    const jump=el.querySelector('[data-jump-tab]');
+    if(jump)jump.onclick=()=>{const b=$('[data-tab=financials]');b?.click();b?.focus();b?.scrollIntoView({block:'center'});};
+    translate(el);
+  }
+  function standaloneProfile(c) {
+    const m=comparison(c), funding=c.funding||[], round=funding.at(-1);
+    if(!state.series){
+      state.series=(c.revenue?.length>1?'revenue':viewSeries(c.id).length?'attention':funding.length?'funding':'');
+      state.range=['revenue','funding'].includes(state.series)?'max':'12';
+    }
+    function tile(label,value,change,note) {
+      return '<button class="fx-metric fx-hover" type="button" aria-expanded="false" aria-label="'+h(tr(label)+' '+value)+'"><span class="fx-label">'+h(tr(label))+'</span><span class="fx-value">'+h(value)+'</span>'+change+'<small>'+h(note)+'</small><span class="fx-tooltip" aria-hidden="true">'+h(tr(label))+'</span></button>';
+    }
+    root.innerHTML=headLinks()+
+      '<article class="fi-panel fi-profile-top fx-profile fx-hover"><span class="fx-stamp" aria-hidden="true">'+h(stamp(c))+'</span><div><div class="fx-profile-kicker"><h1>'+h(c.name)+'</h1><span class="fi-badge">'+h(tr(c.ownership))+'</span><span class="fi-badge">'+h(c.sector)+'</span></div>'+
+      '<p class="fx-description">'+h(c.summary||c.products.join(' · ')||c.sector)+'</p><div class="fx-meta"><span>'+h(c.country)+(c.founded?' · '+h(c.founded):'')+'</span>'+(c.ticker?'<span class="fi-badge">'+h(c.ticker)+'</span>':'')+' '+link(c.website,tr('Official website'))+' <button type="button" id="fi-book" aria-pressed="'+saved.has(c.id)+'">'+h(tr(saved.has(c.id)?'★ Saved':'☆ Save company'))+'</button></div></div></article>'+
+      '<div class="fx-grid"><aside class="fx-metric-rail" aria-label="Key metrics">'+[
+        tile('Annual revenue growth',m.growth==null?'—':(m.growth>0?'+':'')+m.growth.toFixed(1)+'%',delta(m.growth,m.priorGrowth,' pp'),'Reported annual figures'),
+        tile('FirmIndex Rank',m.rank==null?'—':'#'+m.rank,delta(m.rank,m.prevRank,' places',true),'Research attention'),
+        tile('Heat Score',m.heat==null?'—':String(m.heat),delta(m.heat,m.prevHeat),fmtDate(m.latest)+' · out of 100'),
+        tile('Disclosed funding',funding.length?usd(funding.reduce((s,r)=>s+r[2],0)):'—','',funding.length+' indexed rounds'),
+        tile('Reported valuation',round?.[3]?usd(round[3]):'—','',round?.[0]||'Not indexed'),
+      ].join('')+'</aside><section class="fi-panel fx-chart-shell" id="fx-chart" aria-label="Company performance"></section>'+
+      '<aside class="fi-panel fx-snapshot"><h2>Company details</h2>'+dl([
+        ['Industry',h(c.sector)],['Employees',h(c.employees||'Not indexed')],['Key people',c.people?.length?c.people.map(p=>link(p[2],p[0])).join(' · '):'Not indexed'],['Parent',c.parent?link(c.parentSource,c.parent):'Not indexed'],
+      ])+'</aside></div>'+
+      '<nav class="fx-section-nav" aria-label="Company sections">'+['overview','financials','people','technology','sources'].map(x=>'<button type="button" data-tab="'+x+'" aria-pressed="'+(state.tab===x)+'">'+h(tr(x[0].toUpperCase()+x.slice(1)))+'</button>').join('')+'</nav><div id="fi-tab-body"></div>';
+    $('#fi-book').onclick=e=>{saved.has(c.id)?saved.delete(c.id):saved.add(c.id);save();e.currentTarget.setAttribute('aria-pressed',saved.has(c.id));e.currentTarget.textContent=tr(saved.has(c.id)?'★ Saved':'☆ Save company');};
+    root.querySelectorAll('[data-tab]').forEach(el=>{el.onclick=()=>{state.tab=el.dataset.tab;root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b===el));renderTab(c);};});
+    graph(c);renderTab(c);translate(root);
   }
   function profile(c) {
+    if(standalone)return standaloneProfile(c);
     const m=comparison(c), funding=c.funding||[], latestRound=funding.at(-1);
     const vTotal=funding.reduce((s,r)=>s+r[2],0);
     root.innerHTML=headLinks()+'<div class="fi-panel fi-profile-top"><div class="fi-tags"><span class="fi-badge">'+h(c.sector)+'</span><span class="fi-badge">'+h(c.ownership)+'</span>'+ (c.ticker?'<span class="fi-badge">'+h(c.ticker)+'</span>':'')+'</div><h1>'+h(c.name)+'</h1><p>'+h(c.summary||c.name+' · '+c.sector+' · '+c.country)+'</p>'+(c.parent?'<p>Suborganization of '+(c.parentId&&byId.has(c.parentId)?'<a href="#company-'+slug(c.parentId)+'">'+h(c.parent)+'</a>':link(c.parentSource,c.parent))+'</p>':'')+'<div class="fi-tags"><span class="fi-badge">'+h(c.country)+'</span><span class="fi-badge">Founded '+h(c.founded||'—')+'</span><span class="fi-badge">Employees: '+h(c.employees||'not in dataset')+'</span>'+link(c.website,'Official website')+' <button type="button" id="fi-book" aria-pressed="'+saved.has(c.id)+'">'+(saved.has(c.id)?'★ Saved':'☆ Save company')+'</button></div>'+(c.people?.length?'<p><strong>Key people:</strong> '+c.people.map(p=>link(p[2],p[0])+' ('+h(p[1])+')').join(' · ')+'</p>':'')+(c.about?'<details><summary>Read more about '+h(c.name)+'</summary><p>'+h(c.about)+'</p></details>':'')+'</div>'+
@@ -160,11 +295,11 @@
       container.innerHTML=section('Company details',dl([
         ['Legal name',h(c.legal)],['Also known as',c.aliases?.length?h(c.aliases.join(', ')):null],['Country',h(c.country)],['Founding year',c.founded?h(c.founded):null],['Ownership',h(c.ownership)],['Operating status',h('Operating')],['Organization type',h(c.type||'For-profit company')],['Headcount',c.employees?h(c.employees)+' · '+link(c.employeeSource,'Source'):null],['Industry / hub',h(c.sector)],['Most recent indexed round',c.funding?.length?h(c.funding.at(-1)[1]):null],['Exits',null],['Public contact',c.contact?link(c.contact,'Official contact page'):null],['Phone',null],['Contact email',null],
       ])+(Object.keys(c.social||{}).length?'<p>'+Object.entries(c.social).map(([k,v])=>link(v,k)).join(' · ')+'</p>':'')+'<p>'+link(c.website,'Company profile source')+'</p>')+
-      section('Performance',rangeControls()+'<div class="fi-flow"><div><h3>Heat Score</h3>'+plot(attention.map(x=>[x[0],heat(x[1])]),'Heat Score history')+'</div><div><h3>English Wikipedia reads per month</h3>'+plot(attention,'Monthly Wikipedia reads',compact.format)+'</div><div><h3>FirmIndex Rank · lower is better</h3>'+plot(rankHistory,'Monthly research attention rank',x=>'#'+Math.round(x),true)+'</div><div><h3>Annual revenue growth</h3>'+plot(growthHistory,'Annual year-over-year revenue growth',x=>x.toFixed(1)+'%')+'</div></div><p class="fi-muted">Readership is a research-interest proxy, not website traffic or a forecast. '+link(pageviews[c.id]?.source,'Raw observations')+'</p>')+
+      (standalone?'':section('Performance',rangeControls()+'<div class="fi-flow"><div><h3>Heat Score</h3>'+plot(attention.map(x=>[x[0],heat(x[1])]),'Heat Score history')+'</div><div><h3>English Wikipedia reads per month</h3>'+plot(attention,'Monthly Wikipedia reads',compact.format)+'</div><div><h3>FirmIndex Rank · lower is better</h3>'+plot(rankHistory,'Monthly research attention rank',x=>'#'+Math.round(x),true)+'</div><div><h3>Annual revenue growth</h3>'+plot(growthHistory,'Annual year-over-year revenue growth',x=>x.toFixed(1)+'%')+'</div></div><p class="fi-muted">Readership is a research-interest proxy, not website traffic or a forecast. '+link(pageviews[c.id]?.source,'Raw observations')+'</p>'))+
       section('Related organizations','<p><strong>Suborganizations:</strong> '+(subs.length?subs.map(x=>'<a href="#company-'+x.id+'">'+h(x.name)+'</a>').join(' · '):'None mapped in this catalog.')+'</p><p><strong>Same industry:</strong> '+(related.length?related.map(x=>'<a href="#company-'+x.id+'">'+h(x.name)+'</a>').join(' · '):'None mapped.')+'</p>')+
       section('Frequently asked questions','<details><summary>Is any of this from Crunchbase?</summary><p>No. FirmIndex uses its own documented calculations and public sources.</p></details><details><summary>Why are some fields empty?</summary><p>The project does not guess or republish restricted data. An empty field does not mean zero.</p></details><details><summary>What does Min show?</summary><p>The latest two calendar months in the profile dataset. Annual observations may fall outside the window; select Max to see them.</p></details>');
     } else if(state.tab==='financials'){
-      container.innerHTML=section('Financial history',rangeControls()+'<div class="fi-flow"><div><h3>Reported annual revenue (USD)</h3>'+plot(revenue,'Reported annual revenue in billions',usd)+(c.revenueSource?'<p>'+link(c.revenueSource,'Report with exact figures')+'</p>':'')+'</div><div><h3>Funding per indexed round (USD)</h3>'+plot(funding.map(r=>[r[0],r[2]]),'Disclosed funding per indexed round in billions',usd)+'</div></div>')+
+      container.innerHTML=section('Financial history',(standalone?'':rangeControls())+'<div class="fi-flow"><div><h3>Reported annual revenue ('+revenueUnit(c)+')</h3>'+plot(revenue,'Reported annual revenue in billions',n=>revenueValue(c,n))+(c.revenueSource?'<p>'+link(c.revenueSource,'Report with exact figures')+'</p>':'')+'</div><div><h3>Funding per indexed round (USD)</h3>'+plot(funding.map(r=>[r[0],r[2]]),'Disclosed funding per indexed round in billions',usd)+'</div></div>')+
       section('All indexed funding rounds','<p class="fi-muted">This table always shows every indexed announcement, regardless of chart window. It may not be a complete financing history. Committed capital and closed cash are not the same.</p>'+(c.funding?.length?table(['Announced','Round','Amount','Post-money','Investors','Source'],c.funding.slice().reverse().map(r=>[h(r[0]),h(r[1]),h(usd(r[2])),r[3]?h(usd(r[3])):'—',h(r[4]||'See announcement'),link(r[5],'Announcement')])):'<p>No rounds indexed.</p>')+(c.cik?'<p>'+link('https://www.sec.gov/edgar/browse/?CIK='+c.cik,'SEC filings for this company')+'</p>':''));
     } else if(state.tab==='people'){
       container.innerHTML=section('People and leadership',c.people?.length?table(['Name','Role','Source'],c.people.map(p=>[h(p[0]),h(p[1]),link(p[2],'Official source')])):'<p>No leadership records indexed yet.</p>')+
@@ -174,13 +309,14 @@
         section('Website and product timeline',c.events?.length?table(['Date','Update','Source'],c.events.map(p=>[h(p[0]),h(p[1]),link(p[2],'Official source')])):'<p>No dated changes indexed yet.</p>')+
         section('Research interest','<p>'+link(pageviews[c.id]?.source,'Wikimedia pageview dataset')+' records reads of the English Wikipedia article, not traffic to the company’s website or app.</p>');
     } else{
-      const sources=[[c.website,'Company profile'],[c.parentSource,'Ownership'],[c.employeeSource,'Headcount'],[c.revenueSource,'Revenue'],[pageviews[c.id]?.source,'Wikipedia observations'],...(c.people||[]).map(p=>[p[2],p[0]]),...(c.funding||[]).map(r=>[r[5],r[0]+' funding announcement'])].filter(x=>x[0]);
+      const sources=[[c.website,'Company profile'],[c.parentSource,'Ownership'],[c.employeeSource,'Headcount'],[c.revenueSource,'Revenue'],[pageviews[c.id]?.source,'Wikipedia observations'],...(c.people||[]).map(p=>[p[2],p[0]]),...(c.funding||[]).map(r=>[r[5],r[0]+' funding announcement']),...Object.entries(c.revenueSources||{}).map(([date,u])=>[u,date+' revenue filing'])].filter(x=>x[0]);
       container.innerHTML=section('Sources','<ul>'+sources.map(([url,label])=>'<li>'+link(url,label)+'</li>').join('')+'</ul><p>Links identify the original publisher and raw data where available. Historical figures are as of the displayed period, not live estimates.</p>')+
-      section('How metrics work','<ul><li><strong>Growth:</strong> percentage change between the latest two comparable fiscal years; the arrow compares it to the prior growth rate in percentage points.</li><li><strong>Heat:</strong> 100 × log₁₀(monthly Wikipedia reads + 1) ÷ 6, rounded and capped at 100. Change compares the latest two complete months present in the dataset.</li><li><strong>Rank:</strong> one plus the number of companies in the fixed cohort with more reads that month. Cohort members have readings for both comparison months, and ties share a rank.</li></ul><p>'+link('https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/getting-started.html','Wikimedia Analytics API documentation')+' · <a href="research/companies.tsv" download>Download catalog TSV</a> · <a href="research/pageviews.json" download>Download pageviews JSON</a></p>');
+      section('How metrics work','<ul><li><strong>Growth:</strong> percentage change between the latest two comparable fiscal years; the arrow compares it to the prior growth rate in percentage points.</li><li><strong>Heat:</strong> 100 × log₁₀(monthly Wikipedia reads + 1) ÷ 6, rounded and capped at 100. Change compares the latest two complete months present in the dataset.</li><li><strong>Rank:</strong> one plus the number of companies in the fixed cohort with more reads that month. Cohort members have readings for both comparison months, and ties share a rank.</li></ul><p>'+link('https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/getting-started.html','Wikimedia Analytics API documentation')+' · <a href="'+dataPath+'companies.tsv" download>Download catalog TSV</a> · <a href="'+dataPath+'pageviews.json" download>Download pageviews JSON</a></p>');
     }
     container.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{state.range=b.dataset.range;renderTab(c);$('[data-range="'+state.range+'"]')?.focus({preventScroll:true});});
-    const apply=$('#fi-apply');
+    const apply=$('#fi-apply',container);
     if(apply)apply.onclick=()=>{const f=$('#fi-from').value,t=$('#fi-to').value;if(f&&t&&f>t){$('#fi-range-error').textContent='End date must be after start date.';return;}state.from=f;state.to=t;renderTab(c);$('#fi-apply')?.focus({preventScroll:true});};
+    translate(container);
   }
   function render() {
     if(!loaded){root.innerHTML=headLinks()+'<p class="fi-panel" role="status">'+(failed?'Company data couldn’t load. Reload to retry.':'Loading company data…')+'</p>';return;}
@@ -189,18 +325,20 @@
     if(c)profile(c);else root.innerHTML=headLinks()+'<p class="fi-panel">This profile is not in the catalog. <a href="#research">Return to company directory</a>.</p>';
   }
   window.addEventListener('hashchange',()=>route());
+  actionBar();
+  if(standalone && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')) navigator.serviceWorker.register('../sw.js').catch(()=>{});
   route(true);
-  const get = path=>fetch('research/'+path).then(r=>{if(!r.ok)throw Error(path);return r;});
+  const get = path=>fetch(dataPath+path).then(r=>{if(!r.ok)throw Error(path);return r;});
   Promise.all([get('companies.tsv').then(x=>x.text()),get('details.json').then(x=>x.json()),get('pageviews.json').then(x=>x.json()).catch(()=>({}))]).then(([rows,details,views])=>{
     pageviews=views;
     catalog=rows.trim().split(/\r?\n/).filter(Boolean).map(line=>{
       const [id,name,legal,cc,sector,ownership,founded,website,_article,products,ticker,cik]=line.split('\t');
-      return {id:slug(id),name,legal,country:country[cc]||cc,sector,ownership,founded:founded?+founded:null,website,products:(products||'').split(',').filter(Boolean),ticker,cik,...details[id]};
+      return {id:slug(id),name,legal,country:country[cc]||regionNames.of(cc)||cc,sector,ownership,founded:founded?+founded:null,website,products:(products||'').split(',').filter(Boolean),ticker,cik,...details[id]};
     }).filter(x=>x.id);
     byId=new Map(catalog.map(c=>[c.id,c]));
     const latest=globalMonth(), prev=latest&&shift(latest,-1);
     cohort=catalog.filter(c=>latest&&viewSeries(c.id).some(p=>p[0]===latest)&&viewSeries(c.id).some(p=>p[0]===prev));
     loaded=true;
-    if(isResearch())render();
+    if(isResearch())route(true);
   }).catch(()=>{failed=true;if(isResearch())render();});
 })();

@@ -129,7 +129,15 @@
       ]
     ],
     "revenueSource": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
-    "contact": "https://www.nvidia.com/en-us/contact/"
+    "contact": "https://www.nvidia.com/en-us/contact/",
+    "about": "NVIDIA designs GeForce GPUs and accelerated computing systems, with data-center GPUs, networking, CUDA and AI software among its major products.",
+    "people": [
+      [
+        "Jensen Huang",
+        "Founder, president and CEO",
+        "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
+      ]
+    ]
   },
   "amd": {
     "summary": "AMD designs processors, graphics chips, and data-center accelerators.",
@@ -179,19 +187,82 @@
     "parentId": "ibm",
     "parentSource": "https://newsroom.ibm.com/2019-07-09-IBM-Closes-Landmark-Acquisition-of-Red-Hat-for-34-Billion-Defines-Open-Hybrid-Cloud-Future"
   },
-  "aramco-digital": {
-    "parent": "Saudi Aramco",
-    "parentSource": "https://www.aramco.com/en/what-we-do/energy-innovation/aramco-digital"
-  },
   "alphabet": {
     "aliases": [
       "Google"
-    ]
+    ],
+    "revenue": [
+      [
+        "2020-12-31",
+        182.527
+      ],
+      [
+        "2021-12-31",
+        257.637
+      ],
+      [
+        "2023-12-31",
+        307.394
+      ],
+      [
+        "2024-12-31",
+        350.018
+      ],
+      [
+        "2025-12-31",
+        402.836
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/0001652044-22-000019-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000019/0001652044-22-000019-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
   },
   "meta": {
     "aliases": [
       "Facebook"
-    ]
+    ],
+    "revenue": [
+      [
+        "2020-12-31",
+        85.965
+      ],
+      [
+        "2021-12-31",
+        117.929
+      ],
+      [
+        "2022-12-31",
+        116.609
+      ],
+      [
+        "2023-12-31",
+        134.902
+      ],
+      [
+        "2024-12-31",
+        164.501
+      ],
+      [
+        "2025-12-31",
+        200.966
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/0001326801-23-000013-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/0001326801-24-000012-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/0001326801-25-000017-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
   },
   "stc": {
     "aliases": [
@@ -211,5 +282,2392 @@
     ],
     "parent": "Public Investment Fund",
     "parentSource": "https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/"
+  },
+  "apple": {
+    "revenue": [
+      [
+        "2021-09-25",
+        365.817
+      ],
+      [
+        "2022-09-24",
+        394.328
+      ],
+      [
+        "2023-09-30",
+        383.285
+      ],
+      [
+        "2024-09-28",
+        391.035
+      ],
+      [
+        "2025-09-27",
+        416.161
+      ],
+      [
+        "2026-09-26",
+        478.834
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "revenueSources": {
+      "2021-09-25": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm",
+      "2022-09-24": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm",
+      "2023-09-30": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.htm",
+      "2024-09-28": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+      "2025-09-27": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+      "2026-09-26": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "microsoft": {
+    "revenue": [
+      [
+        "2021-06-30",
+        168.088
+      ],
+      [
+        "2022-06-30",
+        198.27
+      ],
+      [
+        "2023-06-30",
+        211.915
+      ],
+      [
+        "2024-06-30",
+        245.122
+      ],
+      [
+        "2025-06-30",
+        281.724
+      ],
+      [
+        "2026-06-30",
+        331.839
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "revenueSources": {
+      "2021-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm",
+      "2022-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm",
+      "2024-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+      "2025-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+      "2026-06-30": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "amazon": {
+    "revenue": [
+      [
+        "2020-12-31",
+        386.064
+      ],
+      [
+        "2021-12-31",
+        469.822
+      ],
+      [
+        "2022-12-31",
+        513.983
+      ],
+      [
+        "2023-12-31",
+        574.785
+      ],
+      [
+        "2024-12-31",
+        637.959
+      ],
+      [
+        "2025-12-31",
+        716.924
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/0001018724-23-000004-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/0001018724-24-000008-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/0001018724-25-000004-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "aliases": [
+      "Amazon.com",
+      "AWS",
+      "Amazon Web Services"
+    ],
+    "summary": "Amazon develops online retail, cloud infrastructure, consumer devices and entertainment services."
+  },
+  "qualcomm": {
+    "revenue": [
+      [
+        "2021-09-26",
+        33.566
+      ],
+      [
+        "2022-09-25",
+        44.2
+      ],
+      [
+        "2023-09-24",
+        35.82
+      ],
+      [
+        "2024-09-29",
+        38.962
+      ],
+      [
+        "2025-09-28",
+        44.284
+      ],
+      [
+        "2026-09-27",
+        43.12
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+    "revenueSources": {
+      "2021-09-26": "https://www.sec.gov/Archives/edgar/data/804328/000080432823000055/0000804328-23-000055-index.htm",
+      "2022-09-25": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000075/0000804328-24-000075-index.htm",
+      "2023-09-24": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/0000804328-25-000085-index.htm",
+      "2024-09-29": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/0000804328-26-000128-index.htm",
+      "2025-09-28": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/0000804328-26-000128-index.htm",
+      "2026-09-27": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/0000804328-26-000128-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "broadcom": {
+    "revenue": [
+      [
+        "2020-11-01",
+        23.888
+      ],
+      [
+        "2021-10-31",
+        27.45
+      ],
+      [
+        "2022-10-30",
+        33.203
+      ],
+      [
+        "2023-10-29",
+        35.819
+      ],
+      [
+        "2024-11-03",
+        51.574
+      ],
+      [
+        "2025-11-02",
+        63.887
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+    "revenueSources": {
+      "2020-11-01": "https://www.sec.gov/Archives/edgar/data/1730168/000173016822000118/0001730168-22-000118-index.htm",
+      "2021-10-31": "https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/0001730168-23-000096-index.htm",
+      "2022-10-30": "https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/0001730168-24-000139-index.htm",
+      "2023-10-29": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/0001730168-25-000121-index.htm",
+      "2024-11-03": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/0001730168-25-000121-index.htm",
+      "2025-11-02": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/0001730168-25-000121-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "micron": {
+    "revenue": [
+      [
+        "2021-09-02",
+        27.705
+      ],
+      [
+        "2022-09-01",
+        30.758
+      ],
+      [
+        "2023-08-31",
+        15.54
+      ],
+      [
+        "2024-08-29",
+        25.111
+      ],
+      [
+        "2025-08-28",
+        37.378
+      ],
+      [
+        "2026-09-03",
+        133.188
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+    "revenueSources": {
+      "2021-09-02": "https://www.sec.gov/Archives/edgar/data/723125/000072312523000054/0000723125-23-000054-index.htm",
+      "2022-09-01": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/0000723125-24-000027-index.htm",
+      "2023-08-31": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/0000723125-25-000028-index.htm",
+      "2024-08-29": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/0000723125-26-000023-index.htm",
+      "2025-08-28": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/0000723125-26-000023-index.htm",
+      "2026-09-03": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/0000723125-26-000023-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "dell": {
+    "revenue": [
+      [
+        "2021-01-29",
+        86.67
+      ],
+      [
+        "2022-01-28",
+        101.197
+      ],
+      [
+        "2023-02-03",
+        102.301
+      ],
+      [
+        "2024-02-02",
+        88.425
+      ],
+      [
+        "2025-01-31",
+        95.567
+      ],
+      [
+        "2026-01-30",
+        113.538
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json",
+    "revenueSources": {
+      "2021-01-29": "https://www.sec.gov/Archives/edgar/data/1571996/000157199623000007/0001571996-23-000007-index.htm",
+      "2022-01-28": "https://www.sec.gov/Archives/edgar/data/1571996/000157199624000036/0001571996-24-000036-index.htm",
+      "2023-02-03": "https://www.sec.gov/Archives/edgar/data/1571996/000157199625000034/0001571996-25-000034-index.htm",
+      "2024-02-02": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/0001571996-26-000008-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/0001571996-26-000008-index.htm",
+      "2026-01-30": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/0001571996-26-000008-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "hp": {
+    "revenue": [
+      [
+        "2020-10-31",
+        56.638
+      ],
+      [
+        "2021-10-31",
+        63.46
+      ],
+      [
+        "2022-10-31",
+        62.91
+      ],
+      [
+        "2023-10-31",
+        53.718
+      ],
+      [
+        "2024-10-31",
+        53.559
+      ],
+      [
+        "2025-10-31",
+        55.295
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+    "revenueSources": {
+      "2020-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721723000075/0000047217-23-000075-index.htm",
+      "2021-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721723000100/0000047217-23-000100-index.htm",
+      "2022-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721724000080/0000047217-24-000080-index.htm",
+      "2023-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/0000047217-25-000071-index.htm",
+      "2024-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/0000047217-25-000071-index.htm",
+      "2025-10-31": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/0000047217-25-000071-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "cisco": {
+    "revenue": [
+      [
+        "2021-07-31",
+        49.818
+      ],
+      [
+        "2022-07-30",
+        51.557
+      ],
+      [
+        "2023-07-29",
+        56.998
+      ],
+      [
+        "2024-07-27",
+        53.803
+      ],
+      [
+        "2025-07-26",
+        56.654
+      ],
+      [
+        "2026-07-25",
+        63.325
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+    "revenueSources": {
+      "2021-07-31": "https://www.sec.gov/Archives/edgar/data/858877/000085887723000023/0000858877-23-000023-index.htm",
+      "2022-07-30": "https://www.sec.gov/Archives/edgar/data/858877/000085887724000017/0000858877-24-000017-index.htm",
+      "2023-07-29": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/0000858877-25-000111-index.htm",
+      "2024-07-27": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/0000858877-26-000132-index.htm",
+      "2025-07-26": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/0000858877-26-000132-index.htm",
+      "2026-07-25": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/0000858877-26-000132-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "ubiquiti": {
+    "revenue": [
+      [
+        "2021-06-30",
+        1.898094
+      ],
+      [
+        "2022-06-30",
+        1.691692
+      ],
+      [
+        "2023-06-30",
+        1.940512
+      ],
+      [
+        "2024-06-30",
+        1.92849
+      ],
+      [
+        "2025-06-30",
+        2.573545
+      ],
+      [
+        "2026-06-30",
+        3.274162
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001511737.json",
+    "revenueSources": {
+      "2021-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173723000061/0001511737-23-000061-index.htm",
+      "2022-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173724000053/0001511737-24-000053-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173725000053/0001511737-25-000053-index.htm",
+      "2024-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000056/0001511737-26-000056-index.htm",
+      "2025-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000056/0001511737-26-000056-index.htm",
+      "2026-06-30": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000056/0001511737-26-000056-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "cloudflare": {
+    "revenue": [
+      [
+        "2020-12-31",
+        0.431059
+      ],
+      [
+        "2021-12-31",
+        0.656426
+      ],
+      [
+        "2022-12-31",
+        0.975241
+      ],
+      [
+        "2023-12-31",
+        1.296745
+      ],
+      [
+        "2024-12-31",
+        1.669626
+      ],
+      [
+        "2025-12-31",
+        2.167937
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000017/0001477333-23-000017-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000013/0001477333-24-000013-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/0001477333-25-000043-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/0001477333-26-000016-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "oracle": {
+    "revenue": [
+      [
+        "2021-05-31",
+        40.479
+      ],
+      [
+        "2022-05-31",
+        42.44
+      ],
+      [
+        "2023-05-31",
+        49.954
+      ],
+      [
+        "2024-05-31",
+        52.961
+      ],
+      [
+        "2025-05-31",
+        57.399
+      ],
+      [
+        "2026-05-31",
+        67.357
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+    "revenueSources": {
+      "2021-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000095017023028914/0000950170-23-028914-index.htm",
+      "2022-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/0000950170-24-075605-index.htm",
+      "2023-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/0000950170-25-087926-index.htm",
+      "2024-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+      "2025-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+      "2026-05-31": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "ibm": {
+    "revenue": [
+      [
+        "2020-12-31",
+        55.179
+      ],
+      [
+        "2021-12-31",
+        57.35
+      ],
+      [
+        "2022-12-31",
+        60.53
+      ],
+      [
+        "2023-12-31",
+        61.86
+      ],
+      [
+        "2024-12-31",
+        62.753
+      ],
+      [
+        "2025-12-31",
+        67.535
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000155837023002376/0001558370-23-002376-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000005114324000012/0000051143-24-000012-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000005114325000015/0000051143-25-000015-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/0000051143-26-000010-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/0000051143-26-000010-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/0000051143-26-000010-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "adobe": {
+    "revenue": [
+      [
+        "2020-11-27",
+        12.868
+      ],
+      [
+        "2021-12-03",
+        15.785
+      ],
+      [
+        "2022-12-02",
+        17.606
+      ],
+      [
+        "2023-12-01",
+        19.409
+      ],
+      [
+        "2024-11-29",
+        21.505
+      ],
+      [
+        "2025-11-28",
+        23.769
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+    "revenueSources": {
+      "2020-11-27": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000007/0000796343-23-000007-index.htm",
+      "2021-12-03": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/0000796343-24-000006-index.htm",
+      "2022-12-02": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/0000796343-25-000004-index.htm",
+      "2023-12-01": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+      "2024-11-29": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+      "2025-11-28": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "salesforce": {
+    "revenue": [
+      [
+        "2021-01-31",
+        21.252
+      ],
+      [
+        "2022-01-31",
+        26.492
+      ],
+      [
+        "2023-01-31",
+        31.352
+      ],
+      [
+        "2024-01-31",
+        34.857
+      ],
+      [
+        "2025-01-31",
+        37.895
+      ],
+      [
+        "2026-01-31",
+        41.525
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+    "revenueSources": {
+      "2021-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000011/0001108524-23-000011-index.htm",
+      "2022-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+      "2023-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/0001108524-25-000006-index.htm",
+      "2024-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "gitlab": {
+    "revenue": [
+      [
+        "2021-01-31",
+        0.152176
+      ],
+      [
+        "2022-01-31",
+        0.252653
+      ],
+      [
+        "2023-01-31",
+        0.424336
+      ],
+      [
+        "2024-01-31",
+        0.579906
+      ],
+      [
+        "2025-01-31",
+        0.759249
+      ],
+      [
+        "2026-01-31",
+        0.955224
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653482.json",
+    "revenueSources": {
+      "2021-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828023009925/0001628280-23-009925-index.htm",
+      "2022-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828024012963/0001628280-24-012963-index.htm",
+      "2023-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828025014344/0001628280-25-014344-index.htm",
+      "2024-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/0001628280-26-018731-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/0001628280-26-018731-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/0001628280-26-018731-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "coreweave": {
+    "revenue": [
+      [
+        "2023-12-31",
+        0.229
+      ],
+      [
+        "2024-12-31",
+        1.915
+      ],
+      [
+        "2025-12-31",
+        5.131
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001769628.json",
+    "revenueSources": {
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/0001769628-26-000104-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/0001769628-26-000104-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/0001769628-26-000104-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "nebius": {
+    "revenue": [
+      [
+        "2020-12-31",
+        2.9556
+      ],
+      [
+        "2021-12-31",
+        4.7942
+      ],
+      [
+        "2022-12-31",
+        0.0135
+      ],
+      [
+        "2023-12-31",
+        0.0098
+      ],
+      [
+        "2024-12-31",
+        0.0915
+      ],
+      [
+        "2025-12-31",
+        0.5298
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001513845.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000151384521000014/0001513845-21-000014-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000155837022005654/0001558370-22-005654-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000155837025005991/0001558370-25-005991-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/0001104659-26-052948-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/0001104659-26-052948-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/0001104659-26-052948-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "ambarella": {
+    "revenue": [
+      [
+        "2021-01-31",
+        0.22299
+      ],
+      [
+        "2022-01-31",
+        0.331856
+      ],
+      [
+        "2023-01-31",
+        0.337606
+      ],
+      [
+        "2024-01-31",
+        0.226474
+      ],
+      [
+        "2025-01-31",
+        0.284865
+      ],
+      [
+        "2026-01-31",
+        0.390702
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001280263.json",
+    "revenueSources": {
+      "2021-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000095017023011305/0000950170-23-011305-index.htm",
+      "2022-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000095017024038555/0000950170-24-038555-index.htm",
+      "2023-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000095017025046499/0000950170-25-046499-index.htm",
+      "2024-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000119312526119321/0001193125-26-119321-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000119312526119321/0001193125-26-119321-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1280263/000119312526119321/0001193125-26-119321-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "marvell": {
+    "revenue": [
+      [
+        "2021-01-30",
+        2.9689
+      ],
+      [
+        "2022-01-29",
+        4.4624
+      ],
+      [
+        "2023-01-28",
+        5.9196
+      ],
+      [
+        "2024-02-03",
+        5.5077
+      ],
+      [
+        "2025-02-01",
+        5.7673
+      ],
+      [
+        "2026-01-31",
+        8.1946
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+    "revenueSources": {
+      "2021-01-30": "https://www.sec.gov/Archives/edgar/data/1835632/000183563223000013/0001835632-23-000013-index.htm",
+      "2022-01-29": "https://www.sec.gov/Archives/edgar/data/1835632/000183563224000009/0001835632-24-000009-index.htm",
+      "2023-01-28": "https://www.sec.gov/Archives/edgar/data/1835632/000183563225000057/0001835632-25-000057-index.htm",
+      "2024-02-03": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+      "2025-02-01": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "stm": {
+    "revenue": [
+      [
+        "2020-12-31",
+        10.219
+      ],
+      [
+        "2021-12-31",
+        12.761
+      ],
+      [
+        "2022-12-31",
+        16.128
+      ],
+      [
+        "2023-12-31",
+        17.286
+      ],
+      [
+        "2024-12-31",
+        13.269
+      ],
+      [
+        "2025-12-31",
+        11.8
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000932787.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000156459023002312/0001564590-23-002312-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000162828024006353/0001628280-24-006353-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000093278725000006/0000932787-25-000006-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/0000932787-26-000009-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/0000932787-26-000009-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/0000932787-26-000009-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "nxp": {
+    "revenue": [
+      [
+        "2020-12-31",
+        8.612
+      ],
+      [
+        "2021-12-31",
+        11.063
+      ],
+      [
+        "2022-12-31",
+        13.205
+      ],
+      [
+        "2023-12-31",
+        13.276
+      ],
+      [
+        "2024-12-31",
+        12.614
+      ],
+      [
+        "2025-12-31",
+        12.269
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001413447.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344723000006/0001413447-23-000006-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344724000013/0001413447-24-000013-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344725000019/0001413447-25-000019-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000008/0001413447-26-000008-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000008/0001413447-26-000008-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000008/0001413447-26-000008-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "texas-instruments": {
+    "revenue": [
+      [
+        "2020-12-31",
+        14.461
+      ],
+      [
+        "2021-12-31",
+        18.344
+      ],
+      [
+        "2022-12-31",
+        20.028
+      ],
+      [
+        "2023-12-31",
+        17.519
+      ],
+      [
+        "2024-12-31",
+        15.641
+      ],
+      [
+        "2025-12-31",
+        17.682
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747623000007/0000097476-23-000007-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747624000007/0000097476-24-000007-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000007/0000097476-25-000007-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/0000097476-26-000059-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/0000097476-26-000059-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/0000097476-26-000059-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "analog-devices": {
+    "revenue": [
+      [
+        "2021-10-30",
+        7.318286
+      ],
+      [
+        "2022-10-29",
+        12.013953
+      ],
+      [
+        "2023-10-28",
+        12.305539
+      ],
+      [
+        "2024-11-02",
+        9.427157
+      ],
+      [
+        "2025-11-01",
+        11.019707
+      ],
+      [
+        "2026-10-31",
+        15.179047
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json",
+    "revenueSources": {
+      "2021-10-30": "https://www.sec.gov/Archives/edgar/data/6281/000000628123000203/0000006281-23-000203-index.htm",
+      "2022-10-29": "https://www.sec.gov/Archives/edgar/data/6281/000000628124000204/0000006281-24-000204-index.htm",
+      "2023-10-28": "https://www.sec.gov/Archives/edgar/data/6281/000000628125000153/0000006281-25-000153-index.htm",
+      "2024-11-02": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/0000006281-26-000089-index.htm",
+      "2025-11-01": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/0000006281-26-000089-index.htm",
+      "2026-10-31": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/0000006281-26-000089-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "sandisk": {
+    "revenue": [
+      [
+        "2023-06-30",
+        6.086
+      ],
+      [
+        "2024-06-28",
+        6.663
+      ],
+      [
+        "2025-06-27",
+        7.355
+      ],
+      [
+        "2026-07-03",
+        20.248
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json",
+    "revenueSources": {
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/0002023554-25-000034-index.htm",
+      "2024-06-28": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/0001628280-26-057406-index.htm",
+      "2025-06-27": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/0001628280-26-057406-index.htm",
+      "2026-07-03": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/0001628280-26-057406-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "western-digital": {
+    "revenue": [
+      [
+        "2021-07-02",
+        16.922
+      ],
+      [
+        "2022-07-01",
+        18.793
+      ],
+      [
+        "2023-06-30",
+        6.255
+      ],
+      [
+        "2024-06-28",
+        6.317
+      ],
+      [
+        "2025-06-27",
+        9.52
+      ],
+      [
+        "2026-07-03",
+        12.919
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json",
+    "revenueSources": {
+      "2021-07-02": "https://www.sec.gov/Archives/edgar/data/106040/000010604023000024/0000106040-23-000024-index.htm",
+      "2022-07-01": "https://www.sec.gov/Archives/edgar/data/106040/000010604024000031/0000106040-24-000031-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/0000106040-25-000038-index.htm",
+      "2024-06-28": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/0001628280-26-057139-index.htm",
+      "2025-06-27": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/0001628280-26-057139-index.htm",
+      "2026-07-03": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/0001628280-26-057139-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "seagate": {
+    "revenue": [
+      [
+        "2021-07-02",
+        10.681
+      ],
+      [
+        "2022-07-01",
+        11.661
+      ],
+      [
+        "2023-06-30",
+        7.384
+      ],
+      [
+        "2024-06-28",
+        6.551
+      ],
+      [
+        "2025-06-27",
+        9.097
+      ],
+      [
+        "2026-07-03",
+        12.195
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001137789.json",
+    "revenueSources": {
+      "2021-07-02": "https://www.sec.gov/Archives/edgar/data/1137789/000113778923000049/0001137789-23-000049-index.htm",
+      "2022-07-01": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000068/0001137789-24-000068-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/0001137789-25-000157-index.htm",
+      "2024-06-28": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000159/0001137789-26-000159-index.htm",
+      "2025-06-27": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000159/0001137789-26-000159-index.htm",
+      "2026-07-03": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000159/0001137789-26-000159-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "corsair": {
+    "revenue": [
+      [
+        "2020-12-31",
+        1.702367
+      ],
+      [
+        "2021-12-31",
+        1.90406
+      ],
+      [
+        "2022-12-31",
+        1.375098
+      ],
+      [
+        "2023-12-31",
+        1.459875
+      ],
+      [
+        "2024-12-31",
+        1.316379
+      ],
+      [
+        "2025-12-31",
+        1.47248
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001743759.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000156459023002592/0001564590-23-002592-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000095017024021415/0000950170-24-021415-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000095017025027856/0000950170-25-027856-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000119312526067833/0001193125-26-067833-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000119312526067833/0001193125-26-067833-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1743759/000119312526067833/0001193125-26-067833-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "supermicro": {
+    "revenue": [
+      [
+        "2021-06-30",
+        3.557422
+      ],
+      [
+        "2022-06-30",
+        5.196099
+      ],
+      [
+        "2023-06-30",
+        7.123482
+      ],
+      [
+        "2024-06-30",
+        14.989251
+      ],
+      [
+        "2025-06-30",
+        21.972042
+      ],
+      [
+        "2026-06-30",
+        39.063072
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001375365.json",
+    "revenueSources": {
+      "2021-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536523000036/0001375365-23-000036-index.htm",
+      "2022-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/0001375365-25-000004-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/0001375365-25-000027-index.htm",
+      "2024-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/0001375365-26-000022-index.htm",
+      "2025-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/0001375365-26-000022-index.htm",
+      "2026-06-30": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/0001375365-26-000022-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "logitech": {
+    "revenue": [
+      [
+        "2021-03-31",
+        5.252279
+      ],
+      [
+        "2022-03-31",
+        5.481101
+      ],
+      [
+        "2023-03-31",
+        4.538818
+      ],
+      [
+        "2024-03-31",
+        4.298467
+      ],
+      [
+        "2025-03-31",
+        4.5549
+      ],
+      [
+        "2026-03-31",
+        4.840761
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001032975.json",
+    "revenueSources": {
+      "2021-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297523000021/0001032975-23-000021-index.htm",
+      "2022-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297524000023/0001032975-24-000023-index.htm",
+      "2023-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297525000029/0001032975-25-000029-index.htm",
+      "2024-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/0001032975-26-000021-index.htm",
+      "2025-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/0001032975-26-000021-index.htm",
+      "2026-03-31": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/0001032975-26-000021-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "netgear": {
+    "revenue": [
+      [
+        "2020-12-31",
+        1.255202
+      ],
+      [
+        "2021-12-31",
+        1.168073
+      ],
+      [
+        "2022-12-31",
+        0.932472
+      ],
+      [
+        "2023-12-31",
+        0.74084
+      ],
+      [
+        "2024-12-31",
+        0.673759
+      ],
+      [
+        "2025-12-31",
+        0.699621
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001122904.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000095017023003231/0000950170-23-003231-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000095017024016525/0000950170-24-016525-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000095017025021413/0000950170-25-021413-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526051346/0001193125-26-051346-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526051346/0001193125-26-051346-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1122904/000119312526051346/0001193125-26-051346-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "arista": {
+    "revenue": [
+      [
+        "2020-12-31",
+        2.317512
+      ],
+      [
+        "2021-12-31",
+        2.948037
+      ],
+      [
+        "2022-12-31",
+        4.38131
+      ],
+      [
+        "2023-12-31",
+        5.8602
+      ],
+      [
+        "2024-12-31",
+        7.0031
+      ],
+      [
+        "2025-12-31",
+        9.0057
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653223000016/0001596532-23-000016-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653224000043/0001596532-24-000043-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/0001596532-25-000028-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "hpe": {
+    "revenue": [
+      [
+        "2020-10-31",
+        26.982
+      ],
+      [
+        "2021-10-31",
+        27.784
+      ],
+      [
+        "2022-10-31",
+        28.496
+      ],
+      [
+        "2023-10-31",
+        29.135
+      ],
+      [
+        "2024-10-31",
+        30.127
+      ],
+      [
+        "2025-10-31",
+        34.296
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001645590.json",
+    "revenueSources": {
+      "2020-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559022000071/0001645590-22-000071-index.htm",
+      "2021-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559023000117/0001645590-23-000117-index.htm",
+      "2022-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559024000139/0001645590-24-000139-index.htm",
+      "2023-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/0001645590-25-000130-index.htm",
+      "2024-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/0001645590-25-000130-index.htm",
+      "2025-10-31": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/0001645590-25-000130-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "backblaze": {
+    "revenue": [
+      [
+        "2020-12-31",
+        0.053784
+      ],
+      [
+        "2021-12-31",
+        0.067479
+      ],
+      [
+        "2022-12-31",
+        0.085155
+      ],
+      [
+        "2023-12-31",
+        0.102019
+      ],
+      [
+        "2024-12-31",
+        0.127628
+      ],
+      [
+        "2025-12-31",
+        0.145835
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001462056.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000162828022007434/0001628280-22-007434-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000146205623000119/0001462056-23-000119-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000146205624000033/0001462056-24-000033-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026016395/0001628280-26-016395-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026016395/0001628280-26-016395-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1462056/000162828026016395/0001628280-26-016395-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "digitalocean": {
+    "revenue": [
+      [
+        "2020-12-31",
+        0.31838
+      ],
+      [
+        "2021-12-31",
+        0.428561
+      ],
+      [
+        "2022-12-31",
+        0.576322
+      ],
+      [
+        "2023-12-31",
+        0.692884
+      ],
+      [
+        "2024-12-31",
+        0.780615
+      ],
+      [
+        "2025-12-31",
+        0.901427
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001582961.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296123000038/0001582961-23-000038-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296124000031/0001582961-24-000031-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296125000035/0001582961-25-000035-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296126000019/0001582961-26-000019-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296126000019/0001582961-26-000019-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1582961/000158296126000019/0001582961-26-000019-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "snowflake": {
+    "revenue": [
+      [
+        "2021-01-31",
+        0.592049
+      ],
+      [
+        "2022-01-31",
+        1.219327
+      ],
+      [
+        "2023-01-31",
+        2.065659
+      ],
+      [
+        "2024-01-31",
+        2.806489
+      ],
+      [
+        "2025-01-31",
+        3.626396
+      ],
+      [
+        "2026-01-31",
+        4.683946
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
+    "revenueSources": {
+      "2021-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014723000030/0001640147-23-000030-index.htm",
+      "2022-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014724000101/0001640147-24-000101-index.htm",
+      "2023-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014725000052/0001640147-25-000052-index.htm",
+      "2024-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "mongodb": {
+    "revenue": [
+      [
+        "2021-01-31",
+        0.59038
+      ],
+      [
+        "2022-01-31",
+        0.873782
+      ],
+      [
+        "2023-01-31",
+        1.28404
+      ],
+      [
+        "2024-01-31",
+        1.683011
+      ],
+      [
+        "2025-01-31",
+        2.006443
+      ],
+      [
+        "2026-01-31",
+        2.463797
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441816.json",
+    "revenueSources": {
+      "2021-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000144181623000027/0001441816-23-000027-index.htm",
+      "2022-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000144181624000049/0001441816-24-000049-index.htm",
+      "2023-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000144181625000057/0001441816-25-000057-index.htm",
+      "2024-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/0001628280-26-016799-index.htm",
+      "2025-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/0001628280-26-016799-index.htm",
+      "2026-01-31": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/0001628280-26-016799-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "atlassian": {
+    "revenue": [
+      [
+        "2021-06-30",
+        2.089132
+      ],
+      [
+        "2022-06-30",
+        2.802882
+      ],
+      [
+        "2023-06-30",
+        3.534647
+      ],
+      [
+        "2024-06-30",
+        4.358603
+      ],
+      [
+        "2025-06-30",
+        5.215304
+      ],
+      [
+        "2026-06-30",
+        6.572308
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001650372.json",
+    "revenueSources": {
+      "2021-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037223000040/0001650372-23-000040-index.htm",
+      "2022-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037224000036/0001650372-24-000036-index.htm",
+      "2023-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037225000036/0001650372-25-000036-index.htm",
+      "2024-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/0001650372-26-000036-index.htm",
+      "2025-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/0001650372-26-000036-index.htm",
+      "2026-06-30": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/0001650372-26-000036-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "servicenow": {
+    "revenue": [
+      [
+        "2020-12-31",
+        4.519
+      ],
+      [
+        "2021-12-31",
+        5.896
+      ],
+      [
+        "2022-12-31",
+        7.245
+      ],
+      [
+        "2023-12-31",
+        8.971
+      ],
+      [
+        "2024-12-31",
+        10.984
+      ],
+      [
+        "2025-12-31",
+        13.278
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371523000035/0001373715-23-000035-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/0001373715-24-000030-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/0001373715-25-000010-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "fastly": {
+    "revenue": [
+      [
+        "2020-12-31",
+        0.290874
+      ],
+      [
+        "2021-12-31",
+        0.35433
+      ],
+      [
+        "2022-12-31",
+        0.432725
+      ],
+      [
+        "2023-12-31",
+        0.505988
+      ],
+      [
+        "2024-12-31",
+        0.543676
+      ],
+      [
+        "2025-12-31",
+        0.624018
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517413.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741323000035/0001517413-23-000035-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741324000048/0001517413-24-000048-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000063/0001517413-25-000063-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000053/0001517413-26-000053-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000053/0001517413-26-000053-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000053/0001517413-26-000053-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"
+  },
+  "akamai": {
+    "revenue": [
+      [
+        "2020-12-31",
+        3.198149
+      ],
+      [
+        "2021-12-31",
+        3.461223
+      ],
+      [
+        "2022-12-31",
+        3.616654
+      ],
+      [
+        "2023-12-31",
+        3.81192
+      ],
+      [
+        "2024-12-31",
+        3.991168
+      ],
+      [
+        "2025-12-31",
+        4.208175
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622223000078/0001086222-23-000078-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622224000040/0001086222-24-000040-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622225000028/0001086222-25-000028-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/0001086222-26-000022-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/0001086222-26-000022-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/0001086222-26-000022-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"
+  },
+  "netflix": {
+    "revenue": [
+      [
+        "2020-12-31",
+        24.996056
+      ],
+      [
+        "2021-12-31",
+        29.697844
+      ],
+      [
+        "2022-12-31",
+        31.61555
+      ],
+      [
+        "2023-12-31",
+        33.723297
+      ],
+      [
+        "2024-12-31",
+        39.000966
+      ],
+      [
+        "2025-12-31",
+        45.183036
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528023000035/0001065280-23-000035-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528024000030/0001065280-24-000030-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/0001065280-25-000044-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/0001065280-26-000034-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/0001065280-26-000034-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/0001065280-26-000034-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "shopify": {
+    "revenue": [
+      [
+        "2022-12-31",
+        5.6
+      ],
+      [
+        "2023-12-31",
+        7.06
+      ],
+      [
+        "2024-12-31",
+        8.88
+      ],
+      [
+        "2025-12-31",
+        11.556
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json",
+    "revenueSources": {
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/0001594805-25-000012-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/0001594805-26-000007-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/0001594805-26-000007-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/0001594805-26-000007-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "alibaba": {
+    "revenue": [
+      [
+        "2021-03-31",
+        109.48
+      ],
+      [
+        "2022-03-31",
+        134.567
+      ],
+      [
+        "2023-03-31",
+        126.491
+      ],
+      [
+        "2024-03-31",
+        130.35
+      ],
+      [
+        "2025-03-31",
+        137.3
+      ],
+      [
+        "2026-03-31",
+        148.401
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001577552.json",
+    "revenueSources": {
+      "2021-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000110465921096092/0001104659-21-096092-index.htm",
+      "2022-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000110465922082622/0001104659-22-082622-index.htm",
+      "2023-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000095017023033752/0000950170-23-033752-index.htm",
+      "2024-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000095017024063767/0000950170-24-063767-index.htm",
+      "2025-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000095017025090161/0000950170-25-090161-index.htm",
+      "2026-03-31": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/0001193125-26-231755-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "baidu": {
+    "revenue": [
+      [
+        "2020-12-31",
+        16.41
+      ],
+      [
+        "2021-12-31",
+        19.536
+      ],
+      [
+        "2022-12-31",
+        17.931
+      ],
+      [
+        "2023-12-31",
+        18.958
+      ],
+      [
+        "2024-12-31",
+        18.238
+      ],
+      [
+        "2025-12-31",
+        18.458
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001329099.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312521074038/0001193125-21-074038-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312522086036/0001193125-22-086036-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312523076192/0001193125-23-076192-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312524068527/0001193125-24-068527-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312525066199/0001193125-25-066199-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1329099/000119312526109289/0001193125-26-109289-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "ea": {
+    "revenue": [
+      [
+        "2021-03-31",
+        5.629
+      ],
+      [
+        "2022-03-31",
+        6.991
+      ],
+      [
+        "2023-03-31",
+        7.426
+      ],
+      [
+        "2024-03-31",
+        7.562
+      ],
+      [
+        "2025-03-31",
+        7.463
+      ],
+      [
+        "2026-03-31",
+        7.531
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000712515.json",
+    "revenueSources": {
+      "2021-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000071251523000028/0000712515-23-000028-index.htm",
+      "2022-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000071251524000023/0000712515-24-000023-index.htm",
+      "2023-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000071251525000022/0000712515-25-000022-index.htm",
+      "2024-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/0001628280-26-033617-index.htm",
+      "2025-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/0001628280-26-033617-index.htm",
+      "2026-03-31": "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/0001628280-26-033617-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:Revenues"
+  },
+  "take-two": {
+    "revenue": [
+      [
+        "2021-03-31",
+        3.3728
+      ],
+      [
+        "2022-03-31",
+        3.5048
+      ],
+      [
+        "2023-03-31",
+        5.3499
+      ],
+      [
+        "2024-03-31",
+        5.3496
+      ],
+      [
+        "2025-03-31",
+        5.6336
+      ],
+      [
+        "2026-03-31",
+        6.6564
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000946581.json",
+    "revenueSources": {
+      "2021-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828023019851/0001628280-23-019851-index.htm",
+      "2022-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828024024623/0001628280-24-024623-index.htm",
+      "2023-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/0001628280-25-026694-index.htm",
+      "2024-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828026037434/0001628280-26-037434-index.htm",
+      "2025-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828026037434/0001628280-26-037434-index.htm",
+      "2026-03-31": "https://www.sec.gov/Archives/edgar/data/946581/000162828026037434/0001628280-26-037434-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "roblox": {
+    "revenue": [
+      [
+        "2021-12-31",
+        1.919181
+      ],
+      [
+        "2022-12-31",
+        2.225052
+      ],
+      [
+        "2023-12-31",
+        2.799274
+      ],
+      [
+        "2024-12-31",
+        3.601979
+      ],
+      [
+        "2025-12-31",
+        4.890551
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001315098.json",
+    "revenueSources": {
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1315098/000131509824000026/0001315098-24-000026-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1315098/000131509825000033/0001315098-25-000033-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/0001315098-26-000024-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/0001315098-26-000024-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/0001315098-26-000024-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "unity": {
+    "revenue": [
+      [
+        "2020-12-31",
+        0.772445
+      ],
+      [
+        "2021-12-31",
+        1.110526
+      ],
+      [
+        "2022-12-31",
+        1.391024
+      ],
+      [
+        "2023-12-31",
+        2.187317
+      ],
+      [
+        "2024-12-31",
+        1.813255
+      ],
+      [
+        "2025-12-31",
+        1.849648
+      ]
+    ],
+    "revenueSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001810806.json",
+    "revenueSources": {
+      "2020-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080623000016/0001810806-23-000016-index.htm",
+      "2021-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080624000053/0001810806-24-000053-index.htm",
+      "2022-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080625000026/0001810806-25-000026-index.htm",
+      "2023-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000011/0001810806-26-000011-index.htm",
+      "2024-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000011/0001810806-26-000011-index.htm",
+      "2025-12-31": "https://www.sec.gov/Archives/edgar/data/1810806/000181080626000011/0001810806-26-000011-index.htm"
+    },
+    "revenueMethod": "SEC EDGAR Company Facts · us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "consensus": {
+    "aliases": [
+      "Consensus AI",
+      "Consensus.app",
+      "Consensus NLP"
+    ],
+    "summary": "Consensus searches scientific papers and summarizes their evidence with citations.",
+    "about": "The company publicly launched its scientific literature search in September 2022. Its May 2026 funding announcement reported over 2.5 million monthly active users. Reported users are not website traffic, and no estimate is shown.",
+    "people": [
+      [
+        "Eric Olson",
+        "Co-founder",
+        "https://consensus.app/home/about-us/"
+      ],
+      [
+        "Christian Salem",
+        "Co-founder",
+        "https://consensus.app/home/about-us/"
+      ]
+    ],
+    "board": "https://consensus.app/home/blog/30m-in-new-funding-to-reach-the-next-10m-researchers/",
+    "funding": [
+      [
+        "2023-04-25",
+        "Seed",
+        0.003,
+        null,
+        "Draper Associates (lead)",
+        "https://consensus.app/home/blog/announcing-our-seed-funding-round/"
+      ],
+      [
+        "2024-07-23",
+        "Series A",
+        0.0115,
+        null,
+        "Union Square Ventures (lead)",
+        "https://consensus.app/home/blog/announcing-our-11-5m-series-a-fundraise/"
+      ],
+      [
+        "2026-05-11",
+        "Funding round",
+        0.03,
+        null,
+        "GreatPoint Ventures (lead)",
+        "https://consensus.app/home/blog/30m-in-new-funding-to-reach-the-next-10m-researchers/"
+      ]
+    ],
+    "events": [
+      [
+        "2026-05-11",
+        "Reported more than 2.5 million monthly active users",
+        "https://consensus.app/home/blog/30m-in-new-funding-to-reach-the-next-10m-researchers/"
+      ],
+      [
+        "2026-10-27",
+        "Research Agent through API and MCP",
+        "https://help.consensus.app/en/articles/11954907-consensus-product-changelog"
+      ]
+    ]
+  },
+  "deepmind": {
+    "aliases": [
+      "DeepMind",
+      "Google Brain",
+      "Gemini",
+      "AlphaFold"
+    ],
+    "parent": "Google (Alphabet)",
+    "parentId": "alphabet",
+    "parentSource": "https://deepmind.google/about/",
+    "summary": "Google’s AI research organization develops Gemini, AlphaFold and other machine learning systems."
+  },
+  "hf": {
+    "aliases": [
+      "HF",
+      "HuggingFace"
+    ],
+    "summary": "Hugging Face hosts models, datasets and applications and develops open machine-learning libraries.",
+    "funding": [
+      [
+        "2022-05-09",
+        "Series C",
+        0.1,
+        null,
+        "Lux Capital (lead)",
+        "https://huggingface.co/blog/series-c"
+      ]
+    ]
+  },
+  "perplexity": {
+    "aliases": [
+      "Perplexity AI",
+      "Sonar",
+      "Comet"
+    ],
+    "summary": "Perplexity produces a web research and answer engine, and offers search and model APIs."
+  },
+  "cohere": {
+    "aliases": [
+      "Command R",
+      "Cohere Labs"
+    ],
+    "summary": "Cohere develops language, retrieval and AI workspace tools for enterprises.",
+    "funding": [
+      [
+        "2025-08-14",
+        "Funding round, first close",
+        0.5,
+        6.8,
+        "Radical Ventures and Inovia Capital (leads)",
+        "https://cohere.com/blog/august-2025-funding-round"
+      ]
+    ]
+  },
+  "mistral": {
+    "aliases": [
+      "Le Chat",
+      "Mistral",
+      "Voxtral"
+    ],
+    "summary": "Mistral AI develops open-weight and commercial AI models, assistants and infrastructure.",
+    "events": [
+      [
+        "2025-09-09",
+        "Announced €1.7 billion Series C at €11.7 billion post-money valuation",
+        "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/"
+      ]
+    ]
+  },
+  "xai": {
+    "aliases": [
+      "Grok",
+      "x.ai"
+    ],
+    "summary": "xAI develops the Grok family of models and related infrastructure.",
+    "funding": [
+      [
+        "2024-05-26",
+        "Series B",
+        6,
+        null,
+        null,
+        "https://x.ai/news/series-b"
+      ],
+      [
+        "2024-12-23",
+        "Series C",
+        6,
+        null,
+        null,
+        "https://x.ai/news/series-c"
+      ],
+      [
+        "2026-01-06",
+        "Series E",
+        20,
+        null,
+        null,
+        "https://x.ai/news/series-e"
+      ]
+    ]
+  },
+  "reka": {
+    "summary": "Reka develops multimodal models for text, image, audio and video applications.",
+    "funding": [
+      [
+        "2023-06-27",
+        "Announced funding",
+        0.06,
+        null,
+        null,
+        "https://reka.ai/news"
+      ],
+      [
+        "2025-07-22",
+        "Investment",
+        0.11,
+        null,
+        "Includes NVIDIA and Snowflake",
+        "https://reka.ai/news/reka-secures-110-million-to-accelerate-adoption-of-its-multimodal-ai-platforms"
+      ]
+    ]
+  },
+  "cursor": {
+    "aliases": [
+      "Anysphere",
+      "Cursor AI"
+    ],
+    "summary": "Cursor develops an AI-focused editor, code review tools and coding agents.",
+    "parent": "SpaceX",
+    "parentSource": "https://cursor.com/blog/joining-spacex",
+    "funding": [
+      [
+        "2025-06-05",
+        "Series C",
+        0.9,
+        9.9,
+        "Thrive, Accel, Andreessen Horowitz and DST",
+        "https://cursor.com/blog/series-c"
+      ],
+      [
+        "2025-11-13",
+        "Series D",
+        2.3,
+        29.3,
+        null,
+        "https://cursor.com/blog/series-d"
+      ]
+    ]
+  },
+  "elevenlabs": {
+    "aliases": [
+      "Eleven Labs"
+    ],
+    "summary": "ElevenLabs develops tools for generating, transcribing and localizing audio.",
+    "funding": [
+      [
+        "2025-01-30",
+        "Series C",
+        0.18,
+        3.3,
+        "a16z and ICONIQ Growth (leads)",
+        "https://elevenlabs.io/blog/series-c"
+      ],
+      [
+        "2026-02-04",
+        "Series D",
+        0.5,
+        11,
+        "Sequoia Capital (lead)",
+        "https://elevenlabs.io/blog/series-d"
+      ]
+    ]
+  },
+  "databricks": {
+    "aliases": [
+      "Databricks Lakehouse",
+      "MosaicML"
+    ],
+    "summary": "Databricks develops platforms for data engineering, analytics and AI.",
+    "funding": [
+      [
+        "2021-02-01",
+        "Series G",
+        1,
+        28,
+        "Franklin Templeton (lead)",
+        "https://www.databricks.com/company/newsroom/press-releases/databricks-raises-1-billion-series-g-investment-at-28-billion-valuation"
+      ],
+      [
+        "2025-09-08",
+        "Series K",
+        1,
+        null,
+        null,
+        "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-4b-revenue-run-rate-exceeding-1b-ai-revenue"
+      ],
+      [
+        "2026-02-09",
+        "Series L equity financing (approximate)",
+        5,
+        134,
+        null,
+        "https://www.databricks.com/company/newsroom/press-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate"
+      ],
+      [
+        "2026-08-13",
+        "Strategic funding round",
+        5,
+        190,
+        null,
+        "https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales"
+      ]
+    ]
+  },
+  "sony": {
+    "aliases": [
+      "PlayStation",
+      "Sony Interactive Entertainment",
+      "SIE"
+    ],
+    "summary": "Sony Group operates gaming, entertainment, electronics and image-sensor businesses.",
+    "revenue": [
+      [
+        "2024-03-31",
+        11260.037
+      ],
+      [
+        "2025-03-31",
+        12034.917
+      ],
+      [
+        "2026-03-31",
+        12479.62
+      ]
+    ],
+    "revenueCurrency": "JPY",
+    "revenueSource": "https://www.sony.com/en/SonyInfo/IR/library/FY2025_20F_PDF.pdf#page=128",
+    "revenueSources": {
+      "2024-03-31": "https://www.sony.com/en/SonyInfo/IR/library/FY2025_20F_PDF.pdf#page=128",
+      "2025-03-31": "https://www.sony.com/en/SonyInfo/IR/library/FY2025_20F_PDF.pdf#page=128",
+      "2026-03-31": "https://www.sony.com/en/SonyInfo/IR/library/FY2025_20F_PDF.pdf#page=128"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "tp-link": {
+    "aliases": [
+      "Deco",
+      "Omada"
+    ]
+  },
+  "framework": {
+    "aliases": [
+      "Framework Laptop",
+      "Framework Computer"
+    ]
+  },
+  "scite": {
+    "aliases": [
+      "Scite.ai",
+      "Smart Citations"
+    ]
+  },
+  "sapphire": {
+    "aliases": [
+      "SAPPHIRE Radeon"
+    ]
+  },
+  "crucial": {
+    "parent": "Micron",
+    "parentId": "micron",
+    "parentSource": "https://www.crucial.com/about-us"
+  },
+  "juniper": {
+    "parent": "HPE",
+    "parentId": "hpe",
+    "parentSource": "https://www.hpe.com/us/en/juniper-networks.html"
+  },
+  "asml": {
+    "revenue": [
+      [
+        "2023-12-31",
+        27.5585
+      ],
+      [
+        "2024-12-31",
+        28.2629
+      ],
+      [
+        "2025-12-31",
+        32.6673
+      ]
+    ],
+    "revenueCurrency": "EUR",
+    "revenueSource": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf#page=276",
+    "revenueSources": {
+      "2023-12-31": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf#page=276",
+      "2024-12-31": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf#page=276",
+      "2025-12-31": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf#page=276"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "samsung": {
+    "revenue": [
+      [
+        "2023-12-31",
+        258900
+      ],
+      [
+        "2024-12-31",
+        300900
+      ],
+      [
+        "2025-12-31",
+        333600
+      ]
+    ],
+    "revenueCurrency": "KRW",
+    "revenueSource": "https://www.samsung.com/global/sustainability/digital-library/facts-figures/",
+    "revenueSources": {
+      "2023-12-31": "https://www.samsung.com/global/sustainability/digital-library/facts-figures/",
+      "2024-12-31": "https://www.samsung.com/global/sustainability/digital-library/facts-figures/",
+      "2025-12-31": "https://www.samsung.com/global/sustainability/digital-library/facts-figures/"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "tsmc": {
+    "revenue": [
+      [
+        "2023-12-31",
+        2161.73608
+      ],
+      [
+        "2024-12-31",
+        2894.307699
+      ],
+      [
+        "2025-12-31",
+        3809.054272
+      ]
+    ],
+    "revenueCurrency": "TWD",
+    "revenueSource": "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
+    "revenueSources": {
+      "2023-12-31": "https://investor.tsmc.com/static/annualReports/2024/english/index.html",
+      "2024-12-31": "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
+      "2025-12-31": "https://investor.tsmc.com/static/annualReports/2025/english/index.html"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "gigabyte": {
+    "revenue": [
+      [
+        "2023-12-31",
+        136.773409
+      ],
+      [
+        "2024-12-31",
+        265.148779
+      ],
+      [
+        "2025-12-31",
+        336.94
+      ]
+    ],
+    "revenueCurrency": "TWD",
+    "revenueSource": "https://www.gigabyte.com/FileUpload/Global/SiteMap/83/index.html",
+    "revenueSources": {
+      "2023-12-31": "https://www.gigabyte.com/FileUpload/Global/SiteMap/83/images/AnnualReportEng-2024.pdf#page=121",
+      "2024-12-31": "https://www.gigabyte.com/FileUpload/Global/SiteMap/83/images/AnnualReportEng-2024.pdf#page=121",
+      "2025-12-31": "https://www.gigabyte.com/tw"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "msi": {
+    "revenue": [
+      [
+        "2023-12-31",
+        182.966
+      ],
+      [
+        "2024-12-31",
+        197.871915
+      ],
+      [
+        "2025-12-31",
+        230.196431
+      ]
+    ],
+    "revenueCurrency": "TWD",
+    "revenueSource": "https://storage-asset.msi.com/file/pdf/investor/book/2026-Handbook.pdf#page=19",
+    "revenueSources": {
+      "2023-12-31": "https://storage-asset.msi.com/file/pdf/2025-MSI-Investor-EN.pdf#page=16",
+      "2024-12-31": "https://storage-asset.msi.com/file/pdf/investor/book/2026-Handbook.pdf#page=19",
+      "2025-12-31": "https://storage-asset.msi.com/file/pdf/investor/book/2026-Handbook.pdf#page=19"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "sk-hynix": {
+    "revenue": [
+      [
+        "2022-12-31",
+        44621.6
+      ],
+      [
+        "2023-12-31",
+        32765.7
+      ],
+      [
+        "2024-12-31",
+        66193
+      ],
+      [
+        "2025-12-31",
+        97146.7
+      ]
+    ],
+    "revenueCurrency": "KRW",
+    "revenueSource": "https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/",
+    "revenueSources": {
+      "2022-12-31": "https://news.skhynix.com/en/sk-hynix-announces-4q24-financial-results/",
+      "2023-12-31": "https://news.skhynix.com/en/sk-hynix-announces-4q24-financial-results/",
+      "2024-12-31": "https://news.skhynix.com/en/sk-hynix-announces-4q24-financial-results/",
+      "2025-12-31": "https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/"
+    },
+    "revenueMethod": "Company-reported consolidated annual revenue"
+  },
+  "elicit": {
+    "type": "Public benefit corporation",
+    "summary": "Elicit develops research tools for finding, screening, and extracting evidence from papers.",
+    "funding": [
+      [
+        "2023-09-25",
+        "Seed",
+        0.009,
+        null,
+        "Fifty Years (lead)",
+        "https://elicit.com/blog/elicit-raises-9-million-and-becomes-a-public-benefit-corporation"
+      ],
+      [
+        "2025-02-26",
+        "Series A",
+        0.022,
+        0.1,
+        "Spark Capital and Footwork (leads)",
+        "https://elicit.com/blog/series-a/"
+      ]
+    ]
+  },
+  "modal": {
+    "summary": "Modal Labs provides on-demand cloud compute, including serverless GPUs and execution sandboxes.",
+    "funding": [
+      [
+        "2023-10-10",
+        "Series A",
+        0.016,
+        null,
+        "Redpoint Ventures (lead)",
+        "https://modal.com/blog/general-availability-and-series-a-press-release"
+      ],
+      [
+        "2025-09-29",
+        "Series B",
+        0.087,
+        null,
+        null,
+        "https://modal.com/blog/announcing-our-series-b"
+      ],
+      [
+        "2026-05-21",
+        "Series C",
+        0.355,
+        4.65,
+        "General Catalyst and Redpoint (leads)",
+        "https://modal.com/blog/modal-series-c"
+      ],
+      [
+        "2026-10-14",
+        "Series D",
+        0.75,
+        null,
+        null,
+        "https://modal.com/blog/1-billion-annualized-run-rate-series-d"
+      ]
+    ]
+  },
+  "replicate": {
+    "summary": "Replicate provides an API for running and deploying machine learning models.",
+    "funding": [
+      [
+        "2023-12-05",
+        "Series B",
+        0.04,
+        null,
+        "Andreessen Horowitz (lead)",
+        "https://replicate.com/blog/series-b"
+      ]
+    ]
   }
 }

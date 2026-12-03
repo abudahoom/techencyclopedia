@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refresh public-domain Wikimedia readership observations for the committed catalog."""
-import concurrent.futures, datetime, json, pathlib, sys, urllib.parse, urllib.request
+import concurrent.futures, datetime, json, pathlib, sys, urllib.error, urllib.parse, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "pageviews.json"
 START = "20231201"
@@ -12,13 +12,18 @@ previous = json.loads(OUT.read_text()) if OUT.exists() else {}
 tasks = [line.split("\t") for line in (ROOT / "research" / "companies.tsv").read_text().splitlines() if line]
 def run(fields):
     slug, title = fields[0], fields[8]
+    if not title:
+        return slug, None
     url = template.format(urllib.parse.quote(title,safe=""), START, end)
+    old = previous.get(slug, {})
+    if old.get("source") == url and old.get("observations"):
+        return slug, {**old, "article": title.replace("_", " ")}
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Tech Encyclopedia FirmIndex (https://github.com/abudahoom/techencyclopedia)"})
         with urllib.request.urlopen(req, timeout=12) as response:
             items = json.load(response)["items"]
         observations = [[x["timestamp"][:4]+"-"+x["timestamp"][4:6]+"-01", x["views"]] for x in items if x["access"]=="all-access"]
-        return slug, {"source":url, "observations":observations}
+        return slug, {"source":url, "article":title.replace("_", " "), "observations":observations}
     except Exception as err:
         print(f"{slug}: {err}", file=sys.stderr)
         return slug, previous.get(slug)
