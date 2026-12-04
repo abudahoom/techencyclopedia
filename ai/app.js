@@ -25,7 +25,7 @@
     guideChat:["Chatbots: ask or brainstorm","الدردشة: اسأل أو ناقش الأفكار"],
     guideAgent:["Personal agents: delegate a task","الوكلاء الشخصيون: فوّض مهمة"],
     guideBuild:["Coding agents: build or fix software","وكلاء البرمجة: ابنِ البرامج أو أصلحها"],
-    related:["Compare with","قارن مع"],
+    related:["Compare with","قارن مع"],guideLink:["Read the technical guide","اقرأ الدليل التقني"],firmLink:["View company in FirmIndex","اعرض الشركة في FirmIndex"],
     empty:["No matches. Try a product name or another category.","لا توجد نتائج. جرّب اسم منتج أو فئة أخرى."],
     missing:["Catalog data isn't available. Reload to try again.","بيانات الدليل غير متوفرة. أعد تحميل الصفحة."],
     resets:["Clear filters","مسح عوامل التصفية"],more:["Show more","عرض المزيد"],
@@ -154,6 +154,15 @@
       const box=make("section",undefined,"box");
       box.append(make("h2",t(title)),make("p",Array.isArray(content)?content.join(" · "):content));
       reader.append(box);
+    }
+    const routeSlug=/^[a-z0-9-]+$/;
+    if((entry.guide&&routeSlug.test(entry.guide))||(entry.company&&routeSlug.test(entry.company))){
+      const nav=make("div",null,"references");
+      for(const [id,label,path] of [[entry.guide,"guideLink","./guides/"],[entry.company,"firmLink","../firmindex/#company-"]]){
+        if(!id||!routeSlug.test(id))continue;
+        const a=make("a",t(label),"source-btn");a.href=path+id+(label==="guideLink"?"/":"");nav.append(a);
+      }
+      reader.append(nav);
     }
     const references=make("div",undefined,"references");
     replaceOrAppend(references,

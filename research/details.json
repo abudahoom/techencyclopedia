@@ -2669,5 +2669,76 @@
         "https://replicate.com/blog/series-b"
       ]
     ]
+  },
+  "langchain": {
+    "summary": "Builds open-source frameworks for developing applications with language models and LangSmith, a commercial platform for testing, monitoring, and deploying agents.",
+    "about": "Harrison Chase started the open-source LangChain project in late 2022. Chase and Ankush Gola founded the company in early 2023. LangChain Inc. is headquartered in San Francisco and also develops LangGraph and Deep Agents.",
+    "aliases": [
+      "Lang Chain",
+      "LangChain Inc",
+      "LangSmith"
+    ],
+    "legalSource": "https://www.langchain.com/standard-terms-of-service",
+    "hq": "San Francisco, California, United States",
+    "hqSource": "https://www.langchain.com/about",
+    "encyclopediaId": "langchain",
+    "people": [
+      [
+        "Harrison Chase",
+        "Co-founder and CEO",
+        "https://www.langchain.com/about"
+      ],
+      [
+        "Ankush Gola",
+        "Co-founder",
+        "https://www.langchain.com/about"
+      ]
+    ],
+    "funding": [
+      [
+        "2023-04-04",
+        "Seed",
+        0.01,
+        null,
+        "Benchmark (lead)",
+        "https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark"
+      ],
+      [
+        "2024-02-15",
+        "Series A",
+        0.025,
+        null,
+        "Sequoia Capital (lead)",
+        "https://www.langchain.com/blog/langsmith-ga"
+      ],
+      [
+        "2025-10-20",
+        "Series B",
+        0.125,
+        1.25,
+        "IVP (lead); Sequoia, Benchmark, Amplify, CapitalG, Sapphire Ventures",
+        "https://www.langchain.com/blog/series-b"
+      ],
+      [
+        "2026-11-13",
+        "Series C",
+        0.3,
+        3,
+        "CapitalG (lead); GIC, DFJ Growth, IVP, Sapphire Ventures, Salesforce Ventures, Insight Venture Partners, QuantumLight, MongoDB Ventures, Sequoia, Amplify, Benchmark",
+        "https://www.langchain.com/blog/series-c"
+      ]
+    ],
+    "events": [
+      [
+        "2024-02-15",
+        "LangSmith general availability",
+        "https://www.langchain.com/blog/langsmith-ga"
+      ],
+      [
+        "2025-10-20",
+        "Expanded LangSmith agent development platform",
+        "https://www.langchain.com/blog/series-b"
+      ]
+    ]
   }
 }

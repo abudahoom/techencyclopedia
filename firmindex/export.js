@@ -186,7 +186,7 @@
       plot(revenue,'Annual reported revenue  /  '+currency+' billions',n=>revenueAmount(n,currency));
       plot(attention,'English Wikipedia article reads  /  not company traffic',n=>digits.format(n));
       plot(funding.map(([dt,,a])=>[dt,a]),'Funding per indexed round  /  USD billions',money);
-      for(const [dt,n,a,v,i,s] of funding) labelValue(dt+'  '+display(n),money(a)+' announced'+(v==null||v===''?'':'  /  '+money(v)+' post-money')+(i?'  /  '+i:''),s);
+      for(const [dt,n,a,v,i,s] of funding) labelValue(dt+'  '+display(n),money(a)+' announced'+(v==null||v===''?'':'  /  '+money(v)+' reported valuation')+(i?'  /  '+i:''),s);
       for(const [dt,a,s] of revenue)labelValue(dt+' annual revenue',revenueAmount(a,currency),s);
       if(attention.length){
         para('Monthly research attention (English Wikipedia article reads)',{weight:700});
