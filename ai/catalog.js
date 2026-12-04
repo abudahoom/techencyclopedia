@@ -1110,6 +1110,7 @@ window.AI_CATALOG = [
   {
     "id": "ollama",
     "cat": [
+      "local-ai",
       "tools"
     ],
     "name": "Ollama",
@@ -1128,16 +1129,20 @@ window.AI_CATALOG = [
       "offline",
       "تشغيل محلي"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "aliases": [],
     "related": [
+      "local-ai-guide",
+      "open-webui",
       "lm-studio",
+      "llama-cpp",
       "dgx-spark"
     ]
   },
   {
     "id": "lm-studio",
     "cat": [
+      "local-ai",
       "tools"
     ],
     "name": "LM Studio",
@@ -1156,10 +1161,14 @@ window.AI_CATALOG = [
       "offline",
       "محلي"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "aliases": [],
     "related": [
+      "local-ai-guide",
       "ollama",
+      "jan",
+      "llama-cpp",
+      "mlx-lm",
       "dgx-spark"
     ]
   },

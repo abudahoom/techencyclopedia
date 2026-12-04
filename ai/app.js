@@ -3,7 +3,7 @@
   const $=s=>document.querySelector(s);
   const entries=[...(window.AI_CATALOG||[]),...(window.AI_CATALOG_MORE||[])];
   const grid=$("#entries"), reader=$("#reading"), search=$("#search"), categories=$("#categories");
-  const groups=["all","new","chatbots","agents","coding","builders","dictation","transcribers","tools","research","creative","hardware","chips","companies","models","skills","plugins"];
+  const groups=["all","new","automation","local-ai","ai-data","chatbots","agents","coding","builders","dictation","transcribers","tools","research","creative","hardware","chips","companies","models","skills","plugins"];
   const featured=["claude","claude-cowork","gemini","chatgpt-work","dot","meta-ai","grok","claude-code","codex","muse-ai","wispr-flow","consensus","prompt-cowboy","chatgpt"];
   const legacyHashes = new Set(["library","tokens","transformers","training-inference","embeddings",
     "rag","consensus","papers","source-check","local-cloud","gpu-vram","quantization","open-weights",
@@ -16,12 +16,14 @@
     eyebrow:["THE TECH ENCYCLOPEDIA / AI CATALOG","موسوعة التقنية / دليل الذكاء الاصطناعي"],
     heading:["Find the right AI","اختر أداة الذكاء الاصطناعي المناسبة"],
     intro:["Find a chatbot to ask, an agent to delegate to, or a tool to build with. Every entry links to its maker.","ابحث عن مساعد للدردشة، أو وكيل تفوّض له المهام، أو أداة للبناء. تجد رابط المطوّر في كل إدخال."],
-    searchLabel:["Search the catalog","ابحث في الدليل"],searchHint:["Search Claude Cowork, Gemini, Prompt Cowboy…","ابحث مثلًا عن Claude Cowork أو Gemini أو Prompt Cowboy…"],
+    searchLabel:["Search the catalog","ابحث في الدليل"],searchHint:["Search OpenClaw, n8n, Claude, or vector databases…","ابحث مثلًا عن OpenClaw أو n8n أو Claude أو قواعد المتجهات…"],
     all:["All","الكل"],chips:["Chip makers","مصنّعو الشرائح"],companies:["AI companies","شركات الذكاء الاصطناعي"],
     models:["Models","النماذج"],tools:["AI tools","الأدوات"],skills:["Skills","المهارات"],plugins:["Plugins","الإضافات"],
     dictation:["Voice dictation","الإملاء الصوتي"],transcribers:["Transcription","التفريغ الصوتي"],agents:["Personal & work agents","وكلاء شخصيون وللعمل"],
     new:["New entries","الإضافات الجديدة"],chatbots:["Chatbots","مساعدات الدردشة"],coding:["Coding agents","وكلاء البرمجة"],builders:["DIY agent builders","أدوات بناء الوكلاء"],
     research:["Research","البحث"],creative:["Creative tools","أدوات إبداعية"],hardware:["AI hardware","عتاد الذكاء الاصطناعي"],
+    automation:["Automation","الأتمتة"],"local-ai":["Local AI","الذكاء الاصطناعي المحلي"],"ai-data":["AI data & storage","بيانات وتخزين الذكاء الاصطناعي"],
+    guideAutomation:["Compare automation tools","قارن أدوات الأتمتة"],guideLocal:["Run AI locally","شغّل الذكاء الاصطناعي محليًا"],guideData:["Understand AI data storage","تعرّف على تخزين بيانات الذكاء الاصطناعي"],
     guideChat:["Chatbots: ask or brainstorm","الدردشة: اسأل أو ناقش الأفكار"],
     guideAgent:["Personal agents: delegate a task","الوكلاء الشخصيون: فوّض مهمة"],
     guideBuild:["Coding agents: build or fix software","وكلاء البرمجة: ابنِ البرامج أو أصلحها"],
@@ -140,7 +142,8 @@
     const back=make("a",t("back"),"back");back.href="#catalog";
     const plan=lookup(entry.id);
     if(active!=="all")back.href="#category-"+active;
-    reader.replaceChildren(back,badges(entry),make("h1",local(entry,"name")),make("p",local(entry,"summary"),"intro-text"),makeFacts(entry));
+    reader.replaceChildren(back,badges(entry),make("h1",local(entry,"name")),make("p",local(entry,"summary"),"intro-text"));
+    if(!cat(entry).includes("skills")||cat(entry).includes("tools")&&!entry.referenceOnly)reader.append(makeFacts(entry));
     const capabilities=local(entry,"capabilities");
     if(Array.isArray(capabilities)&&capabilities.length){
       const section=make("section");
@@ -194,7 +197,7 @@
     const category=hash.match(/^#category-([a-z-]+)$/)?.[1];
     if(groups.includes(category)&&category!==active){active=category;max=24;paintSelection();display();}
     if(hash==="#catalog"&&active!=="all"){active="all";max=24;paintSelection();display();}
-    const aliases={"grok-build":"cursor","gemini-notebook":"notebooklm","dots":"dot"};
+    const aliases={"grok-build":"cursor","gemini-notebook":"notebooklm","dots":"dot","flowiseai":"flowise","sim-studio":"sim","clawdbot":"openclaw","moltbot":"openclaw","openclaude":"openclaw","airflow":"apache-airflow"};
     const row=match&&entries.find(x=>x.id===(aliases[match[1]]||match[1]));
     reader.hidden=!row;$("#catalog").hidden=Boolean(row);
     document.title=(row?local(row,"name")+" · ":"")+t("brand");
