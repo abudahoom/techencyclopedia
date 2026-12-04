@@ -16,6 +16,27 @@
   <script defer src="./app.js?v=4"></script>
   <script defer src="./pricing.js?v=2"></script>
   <script defer src="./game-evidence.js?v=2"></script>
+  <style>
+    :root:lang(ar) .faq-en, :root:not(:lang(ar)) .faq-ar {display:none}
+    #faq {margin-block:32px; scroll-margin-top:110px}
+    #faq h2 {margin:0 0 12px; color:var(--navy); font-size:clamp(1.35rem,3vw,1.9rem)}
+    .faq-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+    .faq-grid details {min-width:0;border:1px solid var(--stroke);border-radius:9px;background:var(--paper)}
+    .faq-grid details:first-child {grid-column:1/-1}
+    .faq-grid details[open] {border-color:var(--accent)}
+    .faq-grid summary {display:grid;grid-template-columns:1.6rem minmax(0,1fr) 1.55rem;gap:8px;align-items:center;min-height:48px;padding:10px 12px;font-weight:710;list-style:none;cursor:pointer;border-radius:8px}
+    .faq-grid summary::-webkit-details-marker {display:none}
+    .faq-grid summary:hover {background:var(--wash)}
+    .faq-num {font-size:.76rem;color:var(--accent);font-variant-numeric:tabular-nums}
+    .faq-chevron {display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1px solid var(--stroke);border-radius:50%;background:var(--wash);color:var(--accent)}
+    .faq-chevron::before {content:"";width:.35rem;height:.35rem;border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;transform:translateY(-1px) rotate(45deg);direction:ltr}
+    .faq-grid details[open] .faq-chevron::before {transform:translateY(1px) rotate(225deg)}
+    .faq-answer {margin-inline:calc(20px + 1.6rem) 12px;padding-block:9px 13px;border-block-start:1px solid var(--stroke);color:var(--muted);font-size:.94rem;overflow-wrap:anywhere}
+    .faq-answer p {margin:0;line-height:1.55}
+    .faq-link {display:inline-block;margin-block-start:8px;padding:4px 10px;border:1px solid var(--stroke);border-radius:999px;background:var(--wash);color:var(--accent);font-weight:670;text-decoration:none}
+    .faq-link:hover {text-decoration:underline}
+    @media(max-width:640px) {.faq-grid {grid-template-columns:minmax(0,1fr)}.faq-answer {margin-inline:12px}}
+  </style>
 </head>
 <body>
 <a class="skip" href="#catalog" data-t="skip">Skip to catalog</a>
@@ -27,6 +48,7 @@
   <nav class="suite" aria-label="Research apps">
     <a href="#catalog" data-t="catalog">Catalog</a>
     <a href="#ai-pricing" data-t="calculator">Pricing &amp; calculator</a>
+    <a href="#faq"><span class="faq-en" lang="en">FAQ</span><span class="faq-ar" lang="ar">الأسئلة الشائعة</span></a>
     <a href="../firmindex/" data-t="firms">FirmIndex</a>
     <a href="../" data-t="tech">Tech Encyclopedia</a>
     <a href="./legacy/" data-t="previousEdition">Previous edition</a>
@@ -65,6 +87,55 @@
   <section id="reading" hidden tabindex="-1" aria-label="Catalog entry"></section>
   <section class="pricing-section" id="ai-pricing" aria-label="AI pricing and game prompt estimator"></section>
   <section id="ai-game-evidence" aria-labelledby="ai-game-evidence-title"></section>
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title"><span class="faq-en" lang="en">Frequently asked questions</span><span class="faq-ar" lang="ar">الأسئلة الشائعة</span></h2>
+    <div class="faq-grid">
+      <details open>
+        <summary><span class="faq-num" aria-hidden="true">01</span><span><span class="faq-en" lang="en">What is the AI Encyclopedia?</span><span class="faq-ar" lang="ar">ما موسوعة الذكاء الاصطناعي؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">It’s a free directory for looking up AI chatbots, agents, models, tools, and hardware. Each entry explains what it does and links to the maker so you can check the details yourself.</span><span class="faq-ar" lang="ar">دليل مجاني لمساعدات الدردشة والوكلاء والنماذج والأدوات والأجهزة. يشرح كل إدخال وظيفة المنتج ويضع رابط المطوّر لتراجع التفاصيل بنفسك.</span></p><a class="faq-link" href="#catalog"><span class="faq-en" lang="en">Browse the catalog</span><span class="faq-ar" lang="ar">تصفّح الدليل</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">02</span><span><span class="faq-en" lang="en">What’s the difference between a model and a tool?</span><span class="faq-ar" lang="ar">ما الفرق بين النموذج والأداة؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">A model is the engine that processes inputs and produces outputs. A tool is the app you actually use. One tool can offer several models, and the same model can power more than one tool.</span><span class="faq-ar" lang="ar">النموذج هو المحرّك الذي يعالج المدخلات وينتج المخرجات. أما الأداة فهي التطبيق الذي تستخدمه. قد تضم الأداة عدة نماذج، وقد يعمل النموذج نفسه في أكثر من أداة.</span></p><a class="faq-link" href="#category-models"><span class="faq-en" lang="en">Browse models</span><span class="faq-ar" lang="ar">تصفّح النماذج</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">03</span><span><span class="faq-en" lang="en">What’s the difference between a chatbot and an agent?</span><span class="faq-ar" lang="ar">ما الفرق بين مساعد الدردشة والوكيل؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">A chatbot is mainly for asking, writing, and brainstorming. An agent can also take steps on your behalf using tools you give it access to. Some products do both, depending on the mode and permissions.</span><span class="faq-ar" lang="ar">مساعد الدردشة مخصص بالدرجة الأولى للأسئلة والكتابة والعصف الذهني. أما الوكيل فيستطيع أيضًا تنفيذ خطوات نيابةً عنك باستخدام الأدوات التي تسمح له بالوصول إليها. بعض المنتجات تؤدي الدورين بحسب الوضع والصلاحيات.</span></p><a class="faq-link" href="#category-agents"><span class="faq-en" lang="en">Browse agents</span><span class="faq-ar" lang="ar">تصفّح الوكلاء</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">04</span><span><span class="faq-en" lang="en">Where should I start if I’m new to AI?</span><span class="faq-ar" lang="ar">من أين أبدأ إذا كنت جديدًا على الذكاء الاصطناعي؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Pick something you already do: explain a topic, clean up a voice note, or fix a small piece of code. Browse that category and compare a couple of options on the same task. There’s no single best tool for everything.</span><span class="faq-ar" lang="ar">اختر مهمة تقوم بها أصلًا: فهم موضوع، أو تنقيح ملاحظة صوتية، أو إصلاح جزء صغير من الكود. تصفّح الفئة المناسبة وقارن بين أداتين على المهمة نفسها. لا توجد أداة واحدة هي الأفضل لكل شيء.</span></p><a class="faq-link" href="#category-chatbots"><span class="faq-en" lang="en">Browse chatbots</span><span class="faq-ar" lang="ar">تصفّح مساعدات الدردشة</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">05</span><span><span class="faq-en" lang="en">Is it free, and do I need an account?</span><span class="faq-ar" lang="ar">هل الموسوعة مجانية؟ وهل أحتاج إلى حساب؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">The encyclopedia is free to browse, with no account or API key needed. The tools it lists have their own rules. Some are free, some have free tiers with limits, and others charge for use.</span><span class="faq-ar" lang="ar">تصفّح الموسوعة مجاني ولا يحتاج إلى حساب أو مفتاح API. أما الأدوات المدرجة فلها شروطها الخاصة: بعضها مجاني، وبعضها يقدم خطة مجانية بحدود، وبعضها مدفوع.</span></p></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">06</span><span><span class="faq-en" lang="en">How much will an API prompt cost?</span><span class="faq-ar" lang="ar">كم يكلف إرسال طلب عبر واجهة API؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">The calculator estimates cost from input and output tokens, model rates, and the number of calls. It doesn’t send the prompt to a model or ask for an API key. A chat subscription and API billing are usually separate, so check the provider’s terms.</span><span class="faq-ar" lang="ar">تقدّر الحاسبة التكلفة حسب رموز الإدخال والإخراج وسعر النموذج وعدد الطلبات. لا ترسل النص إلى أي نموذج ولا تطلب مفتاح API. اشتراك الدردشة وفوترة الواجهة منفصلان عادةً؛ تحقّق من شروط المزوّد.</span></p><a class="faq-link" href="#ai-pricing"><span class="faq-en" lang="en">Open the calculator</span><span class="faq-ar" lang="ar">افتح الحاسبة</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">07</span><span><span class="faq-en" lang="en">How is dictation different from transcription?</span><span class="faq-ar" lang="ar">ما الفرق بين الإملاء والتفريغ الصوتي؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Dictation turns what you say into text as you write and may clean up spoken corrections, like keeping “8 PM” when you say “6, actually 8 PM.” Transcription usually turns a recording or meeting into a written record.</span><span class="faq-ar" lang="ar">يحوّل الإملاء كلامك إلى نص أثناء الكتابة، وقد يطبّق تصحيحك أثناء الحديث؛ مثل إبقاء «٨ مساءً» إذا قلت «٦، بل ٨ مساءً». أما التفريغ الصوتي فعادةً يحوّل تسجيلًا أو اجتماعًا إلى نص مكتوب.</span></p><a class="faq-link" href="#category-dictation"><span class="faq-en" lang="en">Browse dictation tools</span><span class="faq-ar" lang="ar">تصفّح أدوات الإملاء</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">08</span><span><span class="faq-en" lang="en">How do I find tools that help me write code?</span><span class="faq-ar" lang="ar">كيف أجد أدوات تساعدني في كتابة الكود؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Browse coding agents for tools that work with codebases, editors, or terminals. Browse DIY agent builders if you want to connect tools and design your own workflow instead. Check the code and review permissions before using either on a real project.</span><span class="faq-ar" lang="ar">تصفّح وكلاء البرمجة للأدوات التي تعمل مع قواعد الكود أو المحررات أو الطرفية. وإذا أردت ربط الأدوات وتصميم سير عملك، تصفّح أدوات بناء الوكلاء. راجع الكود والصلاحيات قبل استخدامها في مشروع حقيقي.</span></p><a class="faq-link" href="#category-coding"><span class="faq-en" lang="en">Browse coding agents</span><span class="faq-ar" lang="ar">تصفّح وكلاء البرمجة</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">09</span><span><span class="faq-en" lang="en">Can I run AI on my own computer?</span><span class="faq-ar" lang="ar">هل يمكنني تشغيل الذكاء الاصطناعي على جهازي؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Some models can run locally with compatible software. Check the model’s memory and hardware requirements first, and look at what the tool actually does offline. An app installed on your PC can still send requests to the cloud.</span><span class="faq-ar" lang="ar">يمكن تشغيل بعض النماذج محليًا ببرامج متوافقة. راجع متطلبات الذاكرة والعتاد أولًا، وتحقّق مما تعمل عليه الأداة دون اتصال. تثبيت تطبيق على جهازك لا يعني أنه لا يرسل طلبات إلى السحابة.</span></p><a class="faq-link" href="#category-hardware"><span class="faq-en" lang="en">Browse AI hardware</span><span class="faq-ar" lang="ar">تصفّح أجهزة الذكاء الاصطناعي</span></a></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">10</span><span><span class="faq-en" lang="en">How do I verify pricing, features, or limits?</span><span class="faq-ar" lang="ar">كيف أتحقّق من الأسعار والمزايا والحدود؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Open the maker’s link on the entry. Pricing, availability, and limits can change by plan or region. Use the encyclopedia to narrow down your options, then check the provider before signing up or paying.</span><span class="faq-ar" lang="ar">افتح رابط المطوّر في صفحة الأداة. قد تتغيّر الأسعار والتوافر والحدود بحسب الخطة أو البلد. استخدم الموسوعة لتضييق الخيارات، ثم تحقّق من المزوّد قبل التسجيل أو الدفع.</span></p></div>
+      </details>
+      <details>
+        <summary><span class="faq-num" aria-hidden="true">11</span><span><span class="faq-en" lang="en">Where can I suggest a tool or report a mistake?</span><span class="faq-ar" lang="ar">أين أقترح أداة أو أبلّغ عن خطأ؟</span></span><span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p><span class="faq-en" lang="en">Open a GitHub issue with the tool’s name and official link. For a correction, include the entry and a source that shows what should change.</span><span class="faq-ar" lang="ar">افتح بلاغًا على GitHub وأرفق اسم الأداة ورابطها الرسمي. وإذا أردت تصحيح معلومة، أرفق رابط الإدخال ومصدرًا يوضّح التصحيح.</span></p><a class="faq-link" href="https://github.com/abudahoom/techencyclopedia/issues"><span class="faq-en" lang="en">Open GitHub Issues</span><span class="faq-ar" lang="ar">افتح البلاغات على GitHub</span></a></div>
+      </details>
+    </div>
+  </section>
   <aside class="previous"><div><h2 data-t="learnTitle">Learn how AI works</h2><p data-t="learnDesc">Keep reading the original bilingual articles about local models, GPU memory, research and responsible use.</p></div><a href="./legacy/" data-t="legacy">Original AI Encyclopedia ↗</a></aside>
   <noscript><p>Turn on JavaScript to search this static catalog. The <a href="./legacy/">previous edition</a> is still available.</p></noscript>
 </main>
