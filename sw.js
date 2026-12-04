@@ -1,7 +1,7 @@
 /* The Tech Encyclopedia — offline support.
    Pages: network first (so updates show up), cached copy when offline.
    Photos from Wikimedia: cached as you view them. The PDF: cached after the first download. */
-const VERSION = 'te-v7';
+const VERSION = 'te-v8';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './research/research.css', './research/research.js', './research/companies.tsv', './research/details.json', './research/pageviews.json', './firmindex/', './firmindex/firmindex.css', './firmindex/export.js', './firmindex/icon.svg', './firmindex/manifest.webmanifest', './assets/fonts.css', './assets/source-sans-3.woff2', './assets/encyclopedia.css', './ai/', './ai/style.css', './ai/app.js', './ai/catalog.js', './ai/catalog-more.js', './ai/guides/langchain/', './ai/guides/langchain/guide.css', './ai/guides/langchain/guide.js', './ai/pricing.js', './ai/pricing.css', './ai/game-evidence.js', './ai/game-evidence.css', './ai/legacy/', './ai/legacy/app.js', './ai/legacy/style.css', './ai/legacy/contents.js'];
 const MAX_PHOTOS = 600;
 

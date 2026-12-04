@@ -64,7 +64,8 @@
         "OpenAI Foundation and OpenAI Group PBC structure announced",
         "https://openai.com/our-structure/"
       ]
-    ]
+    ],
+    "encyclopediaId": "openai"
   },
   "anthropic": {
     "summary": "Anthropic develops the Claude family of AI models and products.",
@@ -106,7 +107,8 @@
         "Altimeter Capital, Dragoneer, Greenoaks, Sequoia Capital (leads)",
         "https://www.anthropic.com/news/series-h"
       ]
-    ]
+    ],
+    "encyclopediaId": "anthropic"
   },
   "nvidia": {
     "summary": "NVIDIA designs GPUs and accelerated computing systems for gaming, AI, and data centers.",
@@ -137,7 +139,8 @@
         "Founder, president and CEO",
         "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
       ]
-    ]
+    ],
+    "encyclopediaId": "nvidia"
   },
   "amd": {
     "summary": "AMD designs processors, graphics chips, and data-center accelerators.",
@@ -2169,7 +2172,8 @@
         "Research Agent through API and MCP",
         "https://help.consensus.app/en/articles/11954907-consensus-product-changelog"
       ]
-    ]
+    ],
+    "encyclopediaId": "consensus"
   },
   "deepmind": {
     "aliases": [
@@ -2181,7 +2185,8 @@
     "parent": "Google (Alphabet)",
     "parentId": "alphabet",
     "parentSource": "https://deepmind.google/about/",
-    "summary": "Google’s AI research organization develops Gemini, AlphaFold and other machine learning systems."
+    "summary": "Google’s AI research organization develops Gemini, AlphaFold and other machine learning systems.",
+    "encyclopediaId": "google-deepmind"
   },
   "hf": {
     "aliases": [
@@ -2198,7 +2203,8 @@
         "Lux Capital (lead)",
         "https://huggingface.co/blog/series-c"
       ]
-    ]
+    ],
+    "encyclopediaId": "hugging-face"
   },
   "perplexity": {
     "aliases": [
@@ -2206,7 +2212,8 @@
       "Sonar",
       "Comet"
     ],
-    "summary": "Perplexity produces a web research and answer engine, and offers search and model APIs."
+    "summary": "Perplexity produces a web research and answer engine, and offers search and model APIs.",
+    "encyclopediaId": "perplexity"
   },
   "cohere": {
     "aliases": [
@@ -2618,7 +2625,8 @@
         "Spark Capital and Footwork (leads)",
         "https://elicit.com/blog/series-a/"
       ]
-    ]
+    ],
+    "encyclopediaId": "elicit"
   },
   "modal": {
     "summary": "Modal Labs provides on-demand cloud compute, including serverless GPUs and execution sandboxes.",
@@ -2740,5 +2748,592 @@
         "https://www.langchain.com/blog/series-b"
       ]
     ]
+  },
+  "hailo": {
+    "summary": "Develops low-power processors for running vision and machine-learning models on edge devices.",
+    "legalSource": "https://hailo.ai/wp-content/uploads/2024/01/Hailo-Evaluation-Development-Platform-Product-brief.pdf",
+    "hq": "Tel Aviv, Israel",
+    "hqSource": "https://www.microchip.com/en-us/about/corporate-overview/acquisitions/hailo",
+    "parent": "Microchip Technology",
+    "parentSource": "https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo",
+    "people": [
+      [
+        "Orr Danon",
+        "Co-founder",
+        "https://hailo.ai/company-overview/"
+      ],
+      [
+        "Avi Baum",
+        "Co-founder",
+        "https://hailo.ai/company-overview/"
+      ]
+    ],
+    "funding": [
+      [
+        "2020-03-05",
+        "Series B",
+        0.06,
+        null,
+        null,
+        "https://www.prnewswire.com/news-releases/ai-chipmaker-hailo-raises-60-million-in-series-b-funding-301015609.html"
+      ],
+      [
+        "2021-10-12",
+        "Series C",
+        0.136,
+        null,
+        null,
+        "https://www.prnewswire.com/news-releases/leading-ai-chipmaker-hailo-raises-136-million-to-expand-edge-ai-solutions-as-global-demand-surges-301397699.html"
+      ],
+      [
+        "2024-04-02",
+        "Series C extension",
+        0.12,
+        null,
+        null,
+        "https://hailo.ai/de/company-overview/newsroom/news-de/hailo-closes-new-120-million-funding-round-and-debuts-hailo-10-a-new-powerful-ai-accelerator-bringing-generative-ai-to-edge-devices/"
+      ]
+    ],
+    "events": [
+      [
+        "2026-09-21",
+        "Microchip announced completion of its acquisition of Hailo",
+        "https://ir.microchip.com/news-events/press-releases/detail/1415/microchip-technology-completes-acquisition-of-hailo"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "hailo"
+  },
+  "lightmatter": {
+    "summary": "Develops silicon-photonics interconnects and laser systems for moving data between AI accelerators.",
+    "legalSource": "https://www.sec.gov/Archives/edgar/data/1768622/000176862224000001/xslFormDX01/primary_doc.xml",
+    "hq": "Mountain View, California, United States",
+    "hqSource": "https://lightmatter.com/contact-us/",
+    "people": [
+      [
+        "Nick Harris",
+        "Co-founder",
+        "https://lightmatter.co/about/"
+      ],
+      [
+        "Darius Bunandar",
+        "Co-founder",
+        "https://lightmatter.co/about/"
+      ],
+      [
+        "Thomas Graham",
+        "Co-founder",
+        "https://lightmatter.co/about/"
+      ]
+    ],
+    "funding": [
+      [
+        "2023-05-31",
+        "Funding round",
+        0.154,
+        null,
+        null,
+        "https://lightmatter.co/press-release/the-future-is-bright-lightmatter-raises-154m-to-deliver-photonic-products-to-customers/"
+      ],
+      [
+        "2023-12-19",
+        "New funding",
+        0.155,
+        1.2,
+        null,
+        "https://lightmatter.co/press-release/lightmatter-accelerates-growth-and-expands-photonic-chip-deployments-with-155m-in-new-funding-now-valued-at-1-2b/"
+      ],
+      [
+        "2024-10-16",
+        "Series D",
+        0.4,
+        4.4,
+        null,
+        "https://lightmatter.co/press-release/lightmatter-raises-400m-series-d-quadruples-valuation-to-4-4b-as-photonics-leader-for-next-gen-ai-data-centers/"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "lightmatter"
+  },
+  "axelera-ai": {
+    "summary": "Designs accelerators and software for running AI models on edge devices and systems.",
+    "legalSource": "https://axelera.ai/news/page/3",
+    "hq": "Eindhoven, Netherlands",
+    "hqSource": "https://axelera.ai/our-story",
+    "funding": [
+      [
+        "2022-10-25",
+        "Series A",
+        0.027,
+        null,
+        null,
+        "https://axelera.ai/news/european-ai-startup-axelera-ai-closes-27-million-series-a"
+      ],
+      [
+        "2024-06-27",
+        "Series B",
+        0.068,
+        null,
+        null,
+        "https://axelera.ai/news/axelera-ai-raises-68-million-series-b-funding-to-accelerate-next-generation-ai"
+      ]
+    ],
+    "fundingNotes": [
+      [
+        "2026-02-24",
+        "Series C: company reported more than $250M; no exact amount published in the announcement.",
+        "https://axelera.ai/news/axelera-ai-secures-more-than-250-million-funding-on-global-commercial-growth"
+      ]
+    ],
+    "people": [
+      [
+        "Fabrizio Del Maffeo",
+        "Co-founder and CEO",
+        "https://axelera.ai/our-team"
+      ],
+      [
+        "Evangelos Eleftheriou",
+        "Co-founder and CTO",
+        "https://axelera.ai/our-team"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "axelera-ai"
+  },
+  "sima-ai": {
+    "summary": "Makes embedded machine-learning chips and deployment software for on-device inference.",
+    "hq": "San Jose, California, United States",
+    "hqSource": "https://sima.ai/our-story/",
+    "people": [
+      [
+        "Krishna Rangasayee",
+        "Founder and CEO",
+        "https://sima.ai/our-story/"
+      ]
+    ],
+    "funding": [
+      [
+        "2024-04-04",
+        "Funding round",
+        0.07,
+        null,
+        null,
+        "https://sima.ai/press-release/sima-ai-secures-funds-and-readies-new-generative-edge-ai-platform/"
+      ],
+      [
+        "2025-08-01",
+        "Funding round",
+        0.085,
+        null,
+        null,
+        "https://sima.ai/press-release/sima-ai-raises-85m-to-scale-physical-ai-bringing-total-funding-to-355m/"
+      ],
+      [
+        "2026-09-28",
+        "Series C",
+        0.15,
+        1.45,
+        null,
+        "https://sima.ai/press-release/sima-ai-reaches-1-45b-valuation-with-500-million-in-total-funding-to-scale-physical-ai-in-humanoids-automotive-and-drones/"
+      ]
+    ],
+    "fundingNotes": [
+      [
+        "2026-09-28",
+        "The company reported $500M in cumulative financing. The chart covers only the individually indexed rounds.",
+        "https://sima.ai/press-release/sima-ai-reaches-1-45b-valuation-with-500-million-in-total-funding-to-scale-physical-ai-in-humanoids-automotive-and-drones/"
+      ]
+    ],
+    "legalSource": "https://sima.ai/privacy-policy/",
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "sima-ai"
+  },
+  "etched": {
+    "summary": "Builds hardware and software optimized for running transformer models.",
+    "funding": [
+      [
+        "2026-07-23",
+        "Series C",
+        0.3,
+        10.3,
+        null,
+        "https://www.globenewswire.com/news-release/2026/07/23/3332366/0/en/Etched-raises-300M-at-a-10-3B-Valuation.html"
+      ],
+      [
+        "2026-08-18",
+        "Funding round",
+        0.7,
+        21,
+        null,
+        "https://www.globenewswire.com/news-release/2026/08/18/3347095/0/en/Etched-Raises-700M-at-a-21B-Valuation-and-Completes-First-Customer-Delivery-to-Jane-Street.html"
+      ]
+    ],
+    "legalSource": "https://www.etched.com/privacy-notice",
+    "hq": "San Jose, California, United States",
+    "hqSource": "https://www.etched.com/",
+    "people": [
+      [
+        "Gavin Uberti",
+        "Co-founder and CEO",
+        "https://www.etched.com/"
+      ],
+      [
+        "Robert Wachen",
+        "Co-founder and President",
+        "https://www.etched.com/"
+      ],
+      [
+        "Chris Zhu",
+        "Co-founder",
+        "https://www.etched.com/"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "etched"
+  },
+  "wispr-ai": {
+    "summary": "Makes Wispr Flow for voice dictation across apps and Notetaker for meeting transcription.",
+    "legalSource": "https://wisprflow.ai/terms-of-service",
+    "hq": "San Francisco, California, United States",
+    "hqSource": "https://wisprflow.ai/media-kit",
+    "aliases": [
+      "Wispr Flow",
+      "Wispr"
+    ],
+    "people": [
+      [
+        "Tanay Kothari",
+        "Co-founder and CEO",
+        "https://wisprflow.ai/media-kit"
+      ],
+      [
+        "Sahaj Garg",
+        "Co-founder and CTO",
+        "https://wisprflow.ai/media-kit"
+      ]
+    ],
+    "funding": [
+      [
+        "2025-06-24",
+        "Series A",
+        0.03,
+        null,
+        "Menlo Ventures (lead)",
+        "https://www.siliconlegal.com/sls-client-wispr-flow-raises-30m-series-a-round-led-by-menlo-ventures/"
+      ],
+      [
+        "2025-11-20",
+        "Additional funding",
+        0.025,
+        null,
+        "Notable Capital (lead)",
+        "https://wisprflow.ai/new-funding"
+      ],
+      [
+        "2026-08-17",
+        "Series B",
+        0.28,
+        2,
+        "Menlo Ventures and Notable Capital (co-leads)",
+        "https://wisprflow.ai/post/series-b"
+      ]
+    ],
+    "productSource": "https://menlovc.com/team/deedy-das/",
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "wispr-ai"
+  },
+  "glean": {
+    "summary": "Develops workplace search and AI agents that use information from connected company systems.",
+    "people": [
+      [
+        "Arvind Jain",
+        "Co-founder",
+        "https://www.glean.com/about"
+      ],
+      [
+        "T.R. Vishwanath",
+        "Co-founder",
+        "https://www.glean.com/about"
+      ],
+      [
+        "Piyush Prahladka",
+        "Co-founder",
+        "https://www.glean.com/about"
+      ],
+      [
+        "Tony Gentilcore",
+        "Co-founder",
+        "https://www.glean.com/about"
+      ]
+    ],
+    "funding": [
+      [
+        "2025-06-10",
+        "Series F",
+        0.15,
+        7.2,
+        "Wellington Management (lead)",
+        "https://www.glean.com/press/glean-raises-150m-series-f-at-7-2b-valuation-to-accelerate-enterprise-ai-agent-innovation-globally"
+      ]
+    ],
+    "fundingNotes": [
+      [
+        "2024-02-27",
+        "Series D: Glean reported more than $200M at a $2.2B valuation. The disclosed amount is a lower bound.",
+        "https://www.glean.com/press/glean-announces-over-200m-series-d-to-accelerate-secure-deployment-of-generative-ai-in-the-enterprise"
+      ],
+      [
+        "2024-09-10",
+        "Series E: Glean reported more than $260M at a $4.6B valuation. The amount is a lower bound.",
+        "https://www.glean.com/press/glean-announces-over-260-million-series-e-and-next-generation-prompting-as-it-brings-work-ai-to-the-enterprise"
+      ]
+    ],
+    "legalSource": "https://www.glean.com/website-terms",
+    "productSource": "https://www.glean.com/press/glean-launches-glean-apps-and-glean-apis-empowering-businesses-to-build-custom-generative-ai-apps-and-agents-securely-at-scale",
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "glean"
+  },
+  "harvey": {
+    "summary": "Builds AI software for legal research, drafting, document review, and matter workflows.",
+    "legalSource": "https://www.harvey.ai/legal/uk-modern-slavery-act-transparency-statement",
+    "hq": "San Francisco, California, United States",
+    "hqSource": "https://www.harvey.ai/legal/uk-modern-slavery-act-transparency-statement",
+    "people": [
+      [
+        "Winston Weinberg",
+        "Co-founder",
+        "https://www.harvey.ai/blog/landing-a-job-at-harvey"
+      ],
+      [
+        "Gabe Pereyra",
+        "Co-founder",
+        "https://www.harvey.ai/blog/landing-a-job-at-harvey"
+      ]
+    ],
+    "funding": [
+      [
+        "2026-03-25",
+        "Growth round",
+        0.2,
+        11,
+        "GIC and Sequoia (co-leads)",
+        "https://www.harvey.ai/blog/harvey-raises-at-dollar11-billion-valuation-to-scale-agents-across-law-firms-and-enterprises"
+      ],
+      [
+        "2026-09-09",
+        "Funding round",
+        0.55,
+        15.5,
+        "Diffusion and Lightspeed",
+        "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+      ],
+      [
+        "2026-09-24",
+        "Round extension",
+        0.05,
+        null,
+        "Ontario Teachers’ Venture Growth",
+        "https://www.harvey.ai/blog/harvey-announces-investment-from-ontario-teachers-pension-plan-and-deepens-its-commitment-to-canada"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "harvey"
+  },
+  "sierra": {
+    "summary": "Builds conversational AI agents for enterprise customer service and tools for configuring and testing those agents.",
+    "legalSource": "https://sierra.ai/terms-and-conditions",
+    "people": [
+      [
+        "Bret Taylor",
+        "Co-founder",
+        "https://sierra.ai/about"
+      ],
+      [
+        "Clay Bavor",
+        "Co-founder",
+        "https://sierra.ai/about"
+      ]
+    ],
+    "aliases": [
+      "Sierra AI"
+    ],
+    "funding": [
+      [
+        "2025-09-04",
+        "Funding round",
+        0.35,
+        10,
+        "Greenoaks (lead)",
+        "https://sierra.ai/blog/theres-an-agent-for-that-and-it-runs-on-sierra"
+      ]
+    ],
+    "fundingNotes": [
+      [
+        "2026-05-04",
+        "Sierra said it was raising $950M at a valuation above $15B. The post describes a raise in progress.",
+        "https://sierra.ai/blog/better-customer-experiences-built-on-sierra"
+      ],
+      [
+        "2026-11-23",
+        "Series F: Sierra said it was raising $1.75B at a $30B valuation, led by Greenoaks and Lightspeed. The post describes a raise in progress.",
+        "https://sierra.ai/blog/series-f-30b"
+      ]
+    ],
+    "events": [
+      [
+        "2024-02-13",
+        "Public launch of Sierra",
+        "https://sierra.ai/uk/blog/introducing-sierra"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "sierra"
+  },
+  "synthesia": {
+    "summary": "Makes a video platform that turns scripts into presenter videos for training and communication.",
+    "legalSource": "https://www.synthesia.io/about",
+    "hq": "London, United Kingdom",
+    "hqSource": "https://www.synthesia.io/about",
+    "people": [
+      [
+        "Victor Riparbelli",
+        "Co-founder",
+        "https://www.synthesia.io/about"
+      ],
+      [
+        "Steffen Tjerrild",
+        "Co-founder",
+        "https://www.synthesia.io/about"
+      ],
+      [
+        "Matt Niessner",
+        "Co-founder",
+        "https://www.synthesia.io/about"
+      ],
+      [
+        "Lourdes Agapito",
+        "Co-founder",
+        "https://www.synthesia.io/about"
+      ]
+    ],
+    "funding": [
+      [
+        "2023-06-13",
+        "Series C",
+        0.09,
+        null,
+        "Accel (lead)",
+        "https://www.accel.com/news/ai-generated-video-for-the-enterprise-our-investment-in-synthesia"
+      ],
+      [
+        "2025-01-15",
+        "Series D",
+        0.18,
+        2.1,
+        "NEA (lead)",
+        "https://www.synthesia.io/post/synthesia-secures-180m-in-series-d-funding"
+      ],
+      [
+        "2026-01-26",
+        "Series E",
+        0.2,
+        4,
+        "GV (lead)",
+        "https://www.synthesia.io/post/series-e-200-million-4-billion-valuation-future-work"
+      ]
+    ],
+    "addedOn": "2026-12-04",
+    "preferredMetric": "funding",
+    "encyclopediaId": "synthesia"
+  },
+  "thermalright": {
+    "summary": "Makes CPU coolers and PC cooling accessories, including the Phantom Spirit and Peerless Assassin air coolers.",
+    "hq": "Taipei, Taiwan",
+    "hqSource": "https://www.thermalright.com/tw/contact-us/",
+    "contact": "https://www.thermalright.com/contact-us/",
+    "productSource": "https://www.thermalright.com/product/phantom-spirit-120-se/",
+    "events": [
+      [
+        "2022-10-20",
+        "Announced AMD AM5 mounting upgrade",
+        "https://www.thermalright.com/2022/10/20/thermalright-amd-am5-cpu-mount-upgrade/"
+      ],
+      [
+        "2024-11-27",
+        "Confirmed Intel LGA1851 compatibility for existing cooler models",
+        "https://www.thermalright.com/2024/11/27/thermalright-cooling-model-supports-intel-lga1851/"
+      ]
+    ],
+    "addedOn": "2026-12-04"
+  },
+  "arctic": {
+    "summary": "Produces CPU air and liquid coolers, case fans and thermal compounds. The brand began in Switzerland; today the operating company is based in Germany.",
+    "legalSource": "https://www.arctic.de/en/service/contact/",
+    "hq": "Braunschweig, Germany",
+    "hqSource": "https://www.arctic.de/en/service/contact/",
+    "contact": "https://www.arctic.de/en/service/contact/",
+    "events": [
+      [
+        "2023-03-02",
+        "Announced P12 Max fan",
+        "https://www.arctic.de/en/blog/p12-max"
+      ],
+      [
+        "2025-03-28",
+        "Announced Liquid Freezer III Pro",
+        "https://www.arctic.de/en/blog/arctic-liquid-freezer-III-pro-cooling-performance-redefined?p=1"
+      ]
+    ],
+    "addedOn": "2026-12-04"
+  },
+  "silverstone": {
+    "summary": "Makes PC cases, power supplies, coolers, and accessories, including products for compact builds.",
+    "legalSource": "https://public-inspection.federalregister.gov/2025-09655.pdf#page=2",
+    "hq": "New Taipei City, Taiwan",
+    "hqSource": "https://dunscertified.dnb.com.tw/en/DUNSCertifiedProfile/DCP658608794",
+    "contact": "https://www.silverstonetek.com/en/RMA/",
+    "events": [
+      [
+        "2023-08-02",
+        "Announced IceMyst liquid CPU coolers",
+        "https://www.silverstonetek.com/en/press-release/icemyst?location=US&page=1"
+      ]
+    ],
+    "addedOn": "2026-12-04"
+  },
+  "puget-systems": {
+    "summary": "Builds custom desktop and rackmount workstations, mobile systems, and servers for professional workloads.",
+    "hq": "Auburn, Washington, United States",
+    "hqSource": "https://www.pugetsystems.com/contact/",
+    "contact": "https://www.pugetsystems.com/contact/",
+    "people": [
+      [
+        "Jon Bach",
+        "Founder",
+        "https://www.pugetsystems.com/about-us/"
+      ]
+    ],
+    "events": [
+      [
+        "2024-04-10",
+        "Announced Puget Mobile 17 availability",
+        "https://www.pugetsystems.com/press/press-release-puget-systems-at-nab/"
+      ],
+      [
+        "2026-11-10",
+        "Announced a Puget Server powered by Comino",
+        "https://www.pugetsystems.com/press/press-release-puget-systems-at-supercomputing-2026/"
+      ]
+    ],
+    "addedOn": "2026-12-04"
   }
 }

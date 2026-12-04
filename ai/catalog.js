@@ -55,8 +55,10 @@ window.AI_CATALOG = [
       "canto-2",
       "wispr-notetaker",
       "superwhisper",
-      "macwhisper"
-    ]
+      "macwhisper",
+      "wispr-ai"
+    ],
+    "company": "wispr-ai"
   },
   {
     "id": "chatgpt",
@@ -295,7 +297,8 @@ window.AI_CATALOG = [
       "elicit",
       "scite",
       "researchrabbit"
-    ]
+    ],
+    "company": "consensus"
   },
   {
     "id": "elicit",
@@ -324,7 +327,8 @@ window.AI_CATALOG = [
     "related": [
       "consensus",
       "scite"
-    ]
+    ],
+    "company": "elicit"
   },
   {
     "id": "notebooklm",
@@ -386,7 +390,8 @@ window.AI_CATALOG = [
     "related": [
       "consensus",
       "gemini-deep-research"
-    ]
+    ],
+    "company": "perplexity"
   },
   {
     "id": "nvidia",
@@ -411,7 +416,8 @@ window.AI_CATALOG = [
       "Blackwell",
       "بطاقة رسوميات"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "company": "nvidia"
   },
   {
     "id": "rtx-5090",
@@ -549,7 +555,8 @@ window.AI_CATALOG = [
       "organization",
       "شركة"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "company": "openai"
   },
   {
     "id": "anthropic",
@@ -571,7 +578,8 @@ window.AI_CATALOG = [
       "Claude Code",
       "AI lab"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "company": "anthropic"
   },
   {
     "id": "google-deepmind",
@@ -593,7 +601,8 @@ window.AI_CATALOG = [
       "research lab",
       "مختبر"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "company": "deepmind"
   },
   {
     "id": "hugging-face",
@@ -617,7 +626,8 @@ window.AI_CATALOG = [
       "model card",
       "مستودع"
     ],
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "company": "hf"
   },
   {
     "id": "gpt-5-6",
