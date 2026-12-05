@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Open Tech Encyclopedia, AI Encyclopedia and FirmIndex side by side in one tab.">
+  <meta name="color-scheme" content="light dark">
+  <title>Split screen | Tech Encyclopedia</title>
+  <link rel="icon" href="../icon-192.png">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="8"/><rect x="7" y="9" width="18" height="14" rx="2"/><path d="M16 9v14"/></svg>
+    <span data-copy="title">Split screen</span>
+  </a>
+  <p class="hint" data-copy="hint">Pick two apps. Each scrolls on its own.</p>
+  <div class="controls">
+    <label class="resize"><span data-copy="balance">Pane width</span><input id="balance" type="range" min="30" max="70" value="50" step="5"></label>
+    <button id="swap" type="button"><svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M2 5h12m0 0-2.5-2.5M14 11H2m0 0 2.5 2.5"/></svg><span data-copy="swap">Swap panes</span></button>
+    <a class="leave" id="leave" href="../" data-copy="leave">Exit split screen</a>
+  </div>
+</header>
+<main id="panes" class="panes" aria-label="Split screen research" dir="ltr">
+  <section class="pane" aria-labelledby="pane-label-0">
+    <div class="pane-bar"><label id="pane-label-0" for="pane-select-0">Left pane</label><select id="pane-select-0"></select><a id="pane-open-0" href="../ai/">Open full page</a></div>
+    <iframe id="pane-frame-0" title="Left pane: AI Encyclopedia" referrerpolicy="same-origin"></iframe>
+  </section>
+  <section class="pane" aria-labelledby="pane-label-1">
+    <div class="pane-bar"><label id="pane-label-1" for="pane-select-1">Right pane</label><select id="pane-select-1"></select><a id="pane-open-1" href="../firmindex/">Open full page</a></div>
+    <iframe id="pane-frame-1" title="Right pane: FirmIndex" referrerpolicy="same-origin"></iframe>
+  </section>
+</main>
+<p id="change" class="sr" role="status"></p>
+<noscript><p>Enable JavaScript to choose two apps, or open the <a href="../">Tech Encyclopedia</a>, <a href="../ai/">AI Encyclopedia</a> or <a href="../firmindex/">FirmIndex</a> directly.</p></noscript>
+</body>
+</html>

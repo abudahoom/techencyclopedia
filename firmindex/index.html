@@ -11,8 +11,10 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../research/research.css?v=4">
 <link rel="stylesheet" href="firmindex.css?v=4">
+<style>.fx-split-launch{color:inherit;display:inline-flex;align-items:center;min-height:34px;padding:4px 8px;border:1px solid var(--fx-stroke,#d7e0ec);border-radius:7px;white-space:nowrap;text-decoration:none;font-size:.86rem;font-weight:700}.fx-split-launch:hover{text-decoration:underline}.fx-split-launch:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 <script defer src="export.js?v=2"></script>
-<script defer src="../research/research.js?v=6"></script>
+<script defer src="../research/research.js?v=7"></script>
+<script defer src="../split/launch.js"></script>
 </head>
 <body class="firmindex-app">
 <a class="fx-skip" href="#research">Skip to company research</a>
@@ -20,6 +22,7 @@
 <div class="fx-bar-inner">
 <a class="fx-brand" href="#research" aria-label="FirmIndex home"><span class="fx-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V7l7-4 7 4v12M3 19h18M8 15h2m4 0h2m-8-4h2m4 0h2"/></svg></span><strong>FirmIndex</strong></a>
 <div class="fx-actions">
+<a href="../split/?left=firm&amp;right=ai&amp;from=firm" target="_top" data-split-launch data-split-label class="fx-split-launch">Split screen</a>
 <button type="button" id="fx-theme" aria-label="Switch to dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11A8.8 8.8 0 1 0 20 15Z"/></svg></button>
 <button type="button" id="fx-language" aria-label="Switch between English and Arabic" title="EN / AR"><span data-code>EN</span><span class="fx-language-other" aria-hidden="true"> / AR</span></button>
 <button type="button" id="fx-export" aria-label="Export company report" title="Export PDF, CSV or ZIP" aria-expanded="false" aria-controls="fx-export-menu" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span data-copy="Export">Export</span></button>
